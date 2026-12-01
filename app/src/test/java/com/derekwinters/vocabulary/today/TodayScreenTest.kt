@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.today
 
 import android.app.Application
+import android.os.Looper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +45,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -253,8 +255,22 @@ class TodayScreenTest : ShowcaseComposeTest() {
         BackupService(db, repo, clock, appVersion = "0.1.0").restore(file)
     }
 
+    /**
+     * Waits for [condition], idling the main looper while polling (as OnboardingFlowTest does): on
+     * Robolectric's paused looper the compose rule only advances its own clock, so the view
+     * model's coroutines, which resume on the main thread after each Room call, would otherwise
+     * never run, and a condition that reads only the database never sees their writes.
+     */
+    private fun waitUntilIdle(condition: () -> Boolean) {
+        composeRule.waitUntil(TIMEOUT) {
+            shadowOf(Looper.getMainLooper()).idle()
+            condition()
+        }
+        composeRule.waitForIdle()
+    }
+
     private fun waitForQuizOf(vm: TodayViewModel, record: WordRecordEntity) =
-        composeRule.waitUntil(TIMEOUT) { (vm.state.value as? WordUiState.Quiz)?.quiz?.recordId == record.id }
+        waitUntilIdle { (vm.state.value as? WordUiState.Quiz)?.quiz?.recordId == record.id }
 
     // TODAY-013 invariant, backup.md BACKUP-008: a restore replaces today's word record with a
     // file that has none for today, while Today's quiz is shown. Today re-reads the day from the
@@ -268,7 +284,7 @@ class TodayScreenTest : ShowcaseComposeTest() {
         val before = checkNotNull(record(today))
 
         restoreYesterdaysBackup()
-        composeRule.waitUntil(TIMEOUT) { record(today) != null }
+        waitUntilIdle { record(today) != null }
         val chosen = checkNotNull(record(today))
         assertNotEquals(before.id, chosen.id)
         waitForQuizOf(vm, chosen)
@@ -294,7 +310,7 @@ class TodayScreenTest : ShowcaseComposeTest() {
         composeRule.onNodeWithTag(WordTags.QUIZ).assertExists()
 
         restoreYesterdaysBackup()
-        composeRule.waitUntil(TIMEOUT) { record(tomorrow) != null }
+        waitUntilIdle { record(tomorrow) != null }
         val next = checkNotNull(record(tomorrow))
         waitForQuizOf(vm, next)
         assertNull(record(today))
