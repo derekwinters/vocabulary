@@ -9,7 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.derekwinters.vocabulary.notifications.ReminderNotifications
-import com.derekwinters.vocabulary.ui.VocabularyNavHost
+import com.derekwinters.vocabulary.ui.onboarding.AppStart
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 
 class MainActivity : ComponentActivity() {
@@ -22,7 +22,9 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) pendingRoute = routeFrom(intent)
         setContent {
             VocabularyTheme {
-                VocabularyNavHost(
+                // HOME-006: onboarding until it is complete, then the tabs; a notification's
+                // route opens over Today once it is (NOTIF-007).
+                AppStart(
                     pendingRoute = pendingRoute,
                     onPendingRouteHandled = { pendingRoute = null },
                 )
