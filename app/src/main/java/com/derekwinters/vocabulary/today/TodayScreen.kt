@@ -24,6 +24,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.VocabularyApp
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.notifications.ReminderNotifications
+import java.time.LocalDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -36,7 +38,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 
 /**
  * The Today tab's state (TODAY-001 to TODAY-011). The date shown is read from the app clock
@@ -118,7 +119,7 @@ class TodayViewModel(
 
         fun factory(app: VocabularyApp): ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                TodayViewModel(app.repository, cancelReminder = { ReminderCancel.cancelShowingReminder(app) })
+                TodayViewModel(app.repository, cancelReminder = { ReminderNotifications.cancel(app) })
             }
         }
     }

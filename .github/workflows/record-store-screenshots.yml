@@ -7,7 +7,7 @@ name: record-store-screenshots
 #
 # Invariant: this workflow never pushes to the pull request's branch. A push made with
 # GITHUB_TOKEN starts no pr.yml run, so a commit pushed there would leave the pull request's head
-# unverified. Instead the recording is committed (images only) onto the pull request's head and
+# unverified. Instead the recording is committed (the images and the exported Room schema only) onto the pull request's head and
 # force-pushed to the bot-owned side branch `store-screenshots/pr-<number>`. A person brings that
 # commit into the pull request with their own push, which runs pr.yml (verify only) and shows the
 # new images in the pull request's diff. The side branch is deleted when the pull request closes
@@ -16,6 +16,10 @@ name: record-store-screenshots
 # It is triggered by pull_request (labeled), not workflow_dispatch or issue_comment, so it runs the
 # workflow file of the pull request itself. The label is always removed at the end, so applying it
 # again records again.
+#
+# CORE-SCHEMA-001 (docs/spec/core.md): the same build exports the Room schema to app/schemas/, and
+# any new or changed file there is committed in the same side-branch commit as the images, so the
+# schema that pr.yml checks can be committed without a local Android build.
 
 on:
   pull_request:
@@ -41,11 +45,12 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
-      # The store images, the only paths this workflow commits: the screenshots' folder, the
-      # store icon and the feature graphic.
+      # The only paths this workflow commits: the store images (the screenshots' folder, the
+      # store icon and the feature graphic) and the exported Room schema (CORE-SCHEMA-001).
       SHOTS_DIR: fastlane/metadata/android/en-US/images/phoneScreenshots
       ICON: fastlane/metadata/android/en-US/images/icon.png
       FEATURE_GRAPHIC: fastlane/metadata/android/en-US/images/featureGraphic.png
+      SCHEMAS_DIR: app/schemas
       SIDE_BRANCH: store-screenshots/pr-${{ github.event.pull_request.number }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
       HEAD_REF: ${{ github.event.pull_request.head.ref }}
@@ -73,26 +78,30 @@ jobs:
       - name: Record the store images
         run: ./gradlew recordRoborazziDebug --stacktrace
 
-      # Only the store images are committed (the phoneScreenshots folder, icon.png and
-      # featureGraphic.png); anything else the build touched is left out. Nothing is pushed when
-      # no image changed.
-      - name: Commit the images to the side branch
+      # Only the store images (the phoneScreenshots folder, icon.png and featureGraphic.png) and
+      # the Room schema the build exported to app/schemas/ are committed; anything else the build
+      # touched is left out. Nothing is pushed when neither an image nor the schema changed.
+      - name: Commit the images and the Room schema to the side branch
         id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           images=("$SHOTS_DIR" "$ICON" "$FEATURE_GRAPHIC")
-          git add -- "${images[@]}"
-          if git diff --cached --quiet -- "${images[@]}"; then
+          paths=("${images[@]}")
+          # Before the first schema is committed the folder may not exist in the index; add it
+          # only when the build exported it.
+          if [ -d "$SCHEMAS_DIR" ]; then paths+=("$SCHEMAS_DIR"); fi
+          git add -- "${paths[@]}"
+          if git diff --cached --quiet -- "${paths[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             {
               echo "## Store images"
               echo
-              echo "Recorded on \`$HEAD_REF\` at \`$(git rev-parse --short HEAD)\`: no image changed, so nothing was pushed."
+              echo "Recorded on \`$HEAD_REF\` at \`$(git rev-parse --short HEAD)\`: no image and no Room schema changed, so nothing was pushed."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git commit -q -m "test(store): record the store images" -- "${images[@]}"
+          git commit -q -m "test(store): record the store images and the Room schema" -- "${paths[@]}"
           git push --force origin "HEAD:refs/heads/$SIDE_BRANCH"
           sha="$(git rev-parse HEAD)"
           echo "changed=true" >> "$GITHUB_OUTPUT"

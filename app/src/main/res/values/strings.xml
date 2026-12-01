@@ -30,4 +30,9 @@
     <string name="navigate_back">Back</string>
     <!-- TODAY-007, WORD-007 -->
     <string name="word_list_unavailable">The word list could not be loaded</string>
+    <!-- NOTIF-001: the notification channel's name. -->
+    <string name="notification_channel_daily_word">Daily word</string>
+    <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->
+    <string name="notification_daily_title">Word of the day</string>
+    <string name="notification_daily_text">Your word of the day is ready — level %1$d</string>
 </resources>

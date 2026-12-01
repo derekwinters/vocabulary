@@ -49,6 +49,21 @@ jobs:
           fi
           echo "OK: outside $clock_file, nothing under app/src/main reads the system clock directly."
 
+      # NOTIF-003 invariant: the app never uses exact alarms. The reminder is armed with
+      # setAndAllowWhileIdle; no setExact or setExactAndAllowWhileIdle may appear under
+      # app/src/main (and ManifestPermissionsTest rejects the exact-alarm permissions).
+      - name: Check that no exact alarm is used
+        run: |
+          hits="$(grep -rnE --include='*.kt' --include='*.java' 'setExact' app/src/main || true)"
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            echo "::error title=Exact alarm (NOTIF-003)::Code under app/src/main uses setExact*." \
+              "The reminder is inexact: use AlarmManager.setAndAllowWhileIdle(RTC_WAKEUP, ...);" \
+              "see NOTIF-003 in docs/spec/notifications.md."
+            exit 1
+          fi
+          echo "OK: nothing under app/src/main uses setExact."
+
       # STORE-LIST-006 (docs/spec/store-listing.md): the Google Play listing text is hand-written
       # in docs/store/listing.md, each claim citing the requirement IDs it rests on, and compiled
       # into fastlane/metadata/android/en-US/*.txt. Fails when a claim cites a missing or retired
@@ -120,6 +135,35 @@ jobs:
           path: app/schemas/
           if-no-files-found: warn
           retention-days: 3
+
+      # CORE-SCHEMA-001 (docs/spec/core.md): the Room schema the build just exported must match
+      # the one committed under app/schemas/. No Android SDK is needed to fix a mismatch: apply
+      # the `record-store-screenshots` label, whose run commits the exported schema to the side
+      # branch store-screenshots/pr-<number> with the store images, and bring that commit into
+      # the pull request with your own push. Until the first schema is committed (no file under
+      # app/schemas/ is tracked yet) a difference is only a warning.
+      - name: Check that the committed Room schema matches the exported one
+        run: |
+          changes="$(git status --porcelain --untracked-files=all -- app/schemas)"
+          if [ -z "$changes" ]; then
+            echo "OK: the Room schema under app/schemas/ matches the committed one."
+            exit 0
+          fi
+          echo "$changes"
+          fix="Apply the record-store-screenshots label to this pull request; its run commits"
+          fix="$fix the exported schema to the side branch store-screenshots/pr-<number>. Bring"
+          fix="$fix that commit into the pull request with your own push (git fetch origin"
+          fix="$fix store-screenshots/pr-<number> && git merge --ff-only FETCH_HEAD; see the run's"
+          fix="$fix summary). See CORE-SCHEMA-001 in docs/spec/core.md."
+          if [ -z "$(git ls-files -- app/schemas)" ]; then
+            echo "::warning title=Room schema not committed yet (CORE-SCHEMA-001)::No Room schema" \
+              "is committed under app/schemas/ yet, so the exported one is not checked. $fix"
+            exit 0
+          fi
+          echo "::error title=Room schema changed (CORE-SCHEMA-001)::The Room schema the build" \
+            "exported under app/schemas/ differs from the committed one, or a new schema file is" \
+            "not committed. $fix"
+          exit 1
 
       - name: Assemble the debug APK
         run: ./gradlew assembleDebug

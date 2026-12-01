@@ -66,6 +66,52 @@ class ManifestPermissionsTest {
         )
     }
 
+    // notifications.md NOTIF-003 invariant: the app never declares exact alarms.
+    @Test
+    fun exactAlarmPermissionsAreNotDeclared() {
+        val declared = declaredPermissions()
+        for (exact in listOf("android.permission.SCHEDULE_EXACT_ALARM", "android.permission.USE_EXACT_ALARM")) {
+            assertFalse("$exact must not be declared (NOTIF-003)", exact in declared)
+        }
+    }
+
+    private fun receivers(): Map<String, Element> {
+        val nodes = parseManifest().getElementsByTagName("receiver")
+        return (0 until nodes.length).map { nodes.item(it) as Element }
+            .associateBy { it.getAttributeNS(androidNs, "name") }
+    }
+
+    private fun actionsOf(receiver: Element): Set<String> {
+        val nodes = receiver.getElementsByTagName("action")
+        return (0 until nodes.length).map { (nodes.item(it) as Element).getAttributeNS(androidNs, "name") }.toSet()
+    }
+
+    // notifications.md NOTIF-004: the alarm receiver is reachable only by the app's own alarm.
+    @Test
+    fun alarmReceiverIsNotExported() {
+        val receiver = receivers()[".notifications.ReminderAlarmReceiver"]
+        assertNotNull("ReminderAlarmReceiver must be declared (NOTIF-004)", receiver)
+        assertEquals("false", receiver!!.getAttributeNS(androidNs, "exported"))
+        assertEquals(emptySet<String>(), actionsOf(receiver))
+    }
+
+    // notifications.md NOTIF-008: the alarm is re-armed after boot, time and zone changes and an update.
+    @Test
+    fun rescheduleReceiverHearsTheNotif008Broadcasts() {
+        val receiver = receivers()[".notifications.ReminderRescheduleReceiver"]
+        assertNotNull("ReminderRescheduleReceiver must be declared (NOTIF-008)", receiver)
+        assertEquals("false", receiver!!.getAttributeNS(androidNs, "exported"))
+        assertEquals(
+            setOf(
+                "android.intent.action.BOOT_COMPLETED",
+                "android.intent.action.TIME_SET",
+                "android.intent.action.TIMEZONE_CHANGED",
+                "android.intent.action.MY_PACKAGE_REPLACED",
+            ),
+            actionsOf(receiver),
+        )
+    }
+
     // PRIV-004: the policy says Android's device backup covers all of the app's data. That holds
     // only while allowBackup is "true" with no backup rules; changing either changes the policy.
     @Test
