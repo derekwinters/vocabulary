@@ -121,6 +121,35 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+      # CORE-SCHEMA-001 (docs/spec/core.md): the Room schema the build just exported must match
+      # the one committed under app/schemas/. No Android SDK is needed to fix a mismatch: apply
+      # the `record-store-screenshots` label, whose run commits the exported schema to the side
+      # branch store-screenshots/pr-<number> with the store images, and bring that commit into
+      # the pull request with your own push. Until the first schema is committed (no file under
+      # app/schemas/ is tracked yet) a difference is only a warning.
+      - name: Check that the committed Room schema matches the exported one
+        run: |
+          changes="$(git status --porcelain --untracked-files=all -- app/schemas)"
+          if [ -z "$changes" ]; then
+            echo "OK: the Room schema under app/schemas/ matches the committed one."
+            exit 0
+          fi
+          echo "$changes"
+          fix="Apply the record-store-screenshots label to this pull request; its run commits"
+          fix="$fix the exported schema to the side branch store-screenshots/pr-<number>. Bring"
+          fix="$fix that commit into the pull request with your own push (git fetch origin"
+          fix="$fix store-screenshots/pr-<number> && git merge --ff-only FETCH_HEAD; see the run's"
+          fix="$fix summary). See CORE-SCHEMA-001 in docs/spec/core.md."
+          if [ -z "$(git ls-files -- app/schemas)" ]; then
+            echo "::warning title=Room schema not committed yet (CORE-SCHEMA-001)::No Room schema" \
+              "is committed under app/schemas/ yet, so the exported one is not checked. $fix"
+            exit 0
+          fi
+          echo "::error title=Room schema changed (CORE-SCHEMA-001)::The Room schema the build" \
+            "exported under app/schemas/ differs from the committed one, or a new schema file is" \
+            "not committed. $fix"
+          exit 1
+
       - name: Assemble the debug APK
         run: ./gradlew assembleDebug
 
