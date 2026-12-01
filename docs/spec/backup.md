@@ -28,7 +28,29 @@ device backup and phone-to-phone transfer also carry the app's data.
   | `traces` | Selection traces (SELECT-009); present only if included (BACKUP-004). |
 
   Every reference to a word is `{"id", "word", "pos", "level", "definition"}`: its id plus its
-  snapshot (WORD-010). Dates are `yyyy-MM-dd`, times `HH:mm`.
+  snapshot (WORD-010). Dates are `yyyy-MM-dd`, times `HH:mm`, and every date-time (`exportedAt`
+  and the others below) is ISO-8601 with the exporting phone's offset, e.g.
+  `2026-12-04T09:40:00-05:00`. A null value is left out.
+
+  The fields of each part, in the order they are written:
+
+  | Part | Fields |
+  | --- | --- |
+  | top level | also `createdAt`, the date-time the install was first made |
+  | `settings` | `reminderEnabled`, `reminderTime` (`HH:mm`), `contexts` (tag ids), `onboardingDone`, `tagResetAt` |
+  | `level` | `level` (*L*), `score` (*s*), `lastChangeDate` |
+  | `levelEvents[]` | `at`, `date`, `source`, `word`, `outcome`, `expected`, `scoreBefore`, `scoreAfter`, `levelBefore`, `levelAfter`, `heldByWeeklyLimit` |
+  | `placements[]` | `at`, `date`, `source`, `algorithmVersion`, `placedLevel`, `rule`, `questions[]`: `number`, `word`, `askedLevel`, `options`, `correctOption`, `chosenOption`, `correct` |
+  | `days[]` | `date`, `word`, `options`, `correctOption`, `chosenAt`, `answeredAt`, `chosenOption`, `correct` |
+  | `practice[]` | `date`, `purpose` (`practice-<n>`), then as `days[]` |
+  | `votes[]` | `word`, `up`, `notRelevantTags`, `firstCastAt`, `lastChangedAt`, `source` |
+  | `review[]` | `word`, `box`, `dueDate`, `enteredDate`, `answers[]`: `date`, `answeredAt`, `options`, `correctOption`, `chosenOption`, `correct`, `boxBefore`, `boxAfter`, `dueAfter` |
+  | `traces[]` | `date`, `purpose`, `at`, `algorithmVersion`, `level`, `levelScore`, `targetLevel`, `rangeMin`, `rangeMax`, `poolSize`, `poolExhausted`, `seed`, `r`, `scoreSum`, `tagWeights` (tag id to weight), `chosen`, `candidates[]`: `poolRank`, `word`, `levelFit`, `tags` (`tag`, `weight`), `tagFactor`, `noveltyFactor`, `score`, `probability`, `chosen` |
+
+  `word`, `chosen` (in a trace) and each entry of `options` are word references. `chosenOption`
+  is the index into `options`, left out for "I don't know"; an answer is `answeredAt` present. A
+  word of the day is linked to its trace by `date` and `purpose` (`daily` for `days[]`).
+  Database row ids are never written.
 - **BACKUP-002** The app reads any `formatVersion` from 1 up to its own, and ignores unknown
   fields at every level, so a backup from a newer app of the same format version restores in
   an older one. `formatVersion` is raised only for a change an older reader would misread, and
@@ -40,26 +62,43 @@ device backup and phone-to-phone transfer also carry the app's data.
 - **BACKUP-003** "Back up to a file" (SETTINGS-006) opens the system save dialog
   (`ACTION_CREATE_DOCUMENT`, type `application/json`) with the name
   `simple-vocabulary-backup-<yyyy-MM-dd>.json`, and writes the file there. Success shows "Backup
-  saved"; failure shows the error and leaves no partial file reported as saved.
-- **BACKUP-004** Before the dialog, a checkbox "Include the reasoning behind each word (larger
-  file)" decides whether `traces` is included; it is checked by default.
+  saved"; failure shows the error and leaves no partial file reported as saved. The whole file
+  is built before the document is opened, and a document whose write failed is deleted where
+  its provider allows.
+- **BACKUP-004** Before the dialog, a full-window "Back up to a file" screen (HOME-004) shows a
+  checkbox "Include the reasoning behind each word (larger file)" that decides whether `traces`
+  is included; it is checked by default. Its "Save backup" button opens the dialog.
 
 ## Import
 
-- **BACKUP-005** "Restore from a file" opens the system file picker (`ACTION_OPEN_DOCUMENT`,
-  types `application/json` and `*/*`, since some providers mislabel JSON). The file is read and
-  fully validated before anything changes: `format`, `formatVersion`, required fields and
-  types, dates, and that word references have an `id` or `word`. Files over 20 MB are refused.
+- **BACKUP-005** "Restore from a file" opens a full-window "Restore from a file" screen
+  (HOME-004) that opens the system file picker at once (`ACTION_OPEN_DOCUMENT`, types
+  `application/json` and `*/*`, since some providers mislabel JSON); cancelling the picker goes
+  back. The file is read and fully validated before anything changes: `format`,
+  `formatVersion`, required fields and types, dates, and that word references have an `id` or
+  `word`. Files over 20 MB are refused.
   An invalid file shows "This file isn't a Simple Vocabulary backup" (or the BACKUP-002 message)
   and changes nothing.
+
+  The full check also refuses: a date, time or date-time that does not parse; text that is not
+  UTF-8; a word reference with neither `id` nor `word`, or without `pos`, `level` or
+  `definition`; an option index outside its `options`; *L* outside 1 to 10 or a review box
+  outside 1 to 5; and two entries the database keeps one of (two `days` on one date, two
+  `practice` or two `traces` with one `date` and `purpose`, two `votes` or two `review` entries
+  for one word). An oversize file shows the invalid-file message.
 - **BACKUP-006** A valid file shows a preview: export date, app version, level, and the number
   of days, practice words, votes and review words, and how many word references do not match
-  this app's word list (WORD-011). "Replace everything on this phone" asks "Replace all your
-  data with this backup? This can't be undone." before restoring; Cancel changes nothing.
+  this app's word list (WORD-011), counted once per word over every reference in the file.
+  "Replace everything on this phone" asks "Replace all your data with this backup? This can't
+  be undone." before restoring; Cancel changes nothing.
 - **BACKUP-007** Restoring replaces all user data (everything in BACKUP-001, including
   `installId`, so the restored phone draws the same words) with the file's. Word references
   are matched to the current word list by WORD-011; unmatched ones are kept from their
-  snapshot. A restore records a level event with source "restore".
+  snapshot. A reference without an `id` takes the id of its WORD-011 match (or its `word` when
+  none matches); one without a `word` takes the text of the word with its `id` (or empty text).
+  `onboardingDone` false restores onboarding at its first step. A restore records a level event
+  with source "restore", after the file's events: the date-time of the restore, *s* and *L*
+  before from this phone just before it, and after from the file.
 
   **Invariant — A restore never leaves a half-applied state.** All user data, settings
   included, lives in Room, and the restore is one transaction that deletes and inserts every
@@ -68,7 +107,8 @@ device backup and phone-to-phone transfer also carry the app's data.
 - **BACKUP-008** After a restore the reminder alarm is recomputed (NOTIF-008) and the app shows
   Today.
 - **BACKUP-009** **Invariant — Export then import is lossless.** Restoring a file into an empty
-  app and exporting again gives the same JSON apart from `exportedAt`.
+  app and exporting again gives the same JSON apart from `exportedAt` and the one level event
+  the restore itself records (BACKUP-007).
 
 ## Android backup
 
@@ -78,11 +118,11 @@ device backup and phone-to-phone transfer also carry the app's data.
 
 ## Build checklist
 
-- [ ] Serializer and validator are pure Kotlin, unit tested with fixtures: unknown fields, a
+- [x] Serializer and validator are pure Kotlin, unit tested with fixtures: unknown fields, a
       higher `formatVersion`, missing fields, an unmatched word (BACKUP-002, BACKUP-005).
-- [ ] Round-trip test (BACKUP-009 invariant).
-- [ ] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
+- [x] Round-trip test (BACKUP-009 invariant).
+- [x] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
       finds every table unchanged (BACKUP-007 invariant).
-- [ ] No storage permission in the manifest; SAF only (PRIV-003).
-- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+- [x] No storage permission in the manifest; SAF only (PRIV-003).
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

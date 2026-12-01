@@ -3,14 +3,30 @@ package com.derekwinters.vocabulary.ui.backup
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
+import com.derekwinters.vocabulary.ui.Routes
 
 /**
- * BACKUP-003, BACKUP-005: the backup screens. Placeholders until the backup feature replaces this
- * file; their motion is the navigation host's shared default (HOME-005).
+ * Registers the backup screens (SETTINGS-006). They set no motion of their own, so they take the
+ * navigation host's, which is the shared NavMotion definition (HOME-005).
  */
-@Suppress("UNUSED_PARAMETER")
 fun NavGraphBuilder.backupGraph(navController: NavController) {
-    composable(BackupRoutes.EXPORT) { PlaceholderScreen("Back up to a file") }
-    composable(BackupRoutes.RESTORE) { PlaceholderScreen("Restore from a file") }
+    composable(BackupRoutes.EXPORT) {
+        BackupExportScreen(onBack = { navController.popBackStack() })
+    }
+    composable(BackupRoutes.RESTORE) {
+        BackupRestoreScreen(
+            onBack = { navController.popBackStack() },
+            onRestored = { navController.showTodayAfterRestore() },
+        )
+    }
+}
+
+/** BACKUP-008: after a restore the app shows Today, with nothing above it. */
+internal fun NavController.showTodayAfterRestore() {
+    if (!popBackStack(Routes.TODAY, inclusive = false)) {
+        navigate(Routes.TODAY) {
+            popUpTo(graph.id) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
 }
