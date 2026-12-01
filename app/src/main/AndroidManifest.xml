@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- PRIV-003: the whole permission set. POST_NOTIFICATIONS shows the word-of-the-day reminder;
          RECEIVE_BOOT_COMPLETED re-arms it after a restart. No INTERNET (PRIV-001).
          ManifestPermissionsTest checks this list. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- PRIV-003: androidx.core merges in this signature permission (declared and used) for
+         ContextCompat.registerReceiver(..., RECEIVER_NOT_EXPORTED) on API < 33. The app never
+         makes that call, so both are removed and the APK keeps exactly the two above. CI checks
+         the built APK with aapt2. -->
+    <permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
 
     <!-- PRIV-004: allowBackup with no backup rules, so Android's backup and device-to-device
          transfer cover all of the app's data. -->

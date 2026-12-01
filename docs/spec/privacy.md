@@ -24,6 +24,13 @@ data safety form" answers, in the same pull request.
   - `RECEIVE_BOOT_COMPLETED`: re-arm the reminder after a restart.
 
   Adding or removing a permission is a change to this requirement and to the policy.
+
+  **Invariant — The set is checked on the built APK, not only the source manifest.** Libraries
+  merge their own manifest entries in; androidx.core adds a signature permission,
+  `<applicationId>.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (declared and used), needed only
+  by `ContextCompat.registerReceiver(..., RECEIVER_NOT_EXPORTED)` on Android 12L and older,
+  which the app never calls. The manifest removes both with `tools:node="remove"`, and the
+  APK declares no `<permission>` of its own.
 - **PRIV-004** The privacy policy page covers PRIV-001 to PRIV-003 in plain words, and also:
   that Android's device backup may copy all of the app's data to the user's Google account,
   and device-to-device transfer may copy it to a new phone, both handled by Android and Google
@@ -42,6 +49,12 @@ data safety form" answers, in the same pull request.
       rules (PRIV-004).
 - [x] The policy page lists what is stored, each permission, backup, the export file,
       deletion, children, changes and contact, and the data safety answers (PRIV-002, PRIV-004).
-- [ ] The merged manifest is not checked: a library could in theory merge in a permission.
+- [x] `ManifestPermissionsTest` also asserts the manifest removes androidx.core's
+      `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (both entries) and declares no `<permission>`
+      (PRIV-003).
+- [x] `pr.yml` reads the built debug APK with `aapt2 dump permissions` and fails unless it uses
+      exactly the two permissions above and declares none (PRIV-003). The debug build's
+      dependencies are the release ones plus tooling that adds no permissions, so a library
+      permission in a release build fails here too.
 - [x] Store listing reviewed: this page is `store: omit`, and any claim in
       `docs/store/listing.md` that cites it is still true (STORE-LIST-002, STORE-LIST-003).
