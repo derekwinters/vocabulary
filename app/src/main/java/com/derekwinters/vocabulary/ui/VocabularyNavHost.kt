@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NamedNavArgument
@@ -27,6 +28,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
 
 object Routes {
@@ -50,10 +52,13 @@ interface VocabularyScreens {
     @Composable fun Settings()
 }
 
-/** The app's screens. Each tab is a titled placeholder until its own screen is built. */
+/**
+ * The app's screens. Each tab is a titled placeholder until its own screen is built; Today's
+ * title is the app's name and every other tab's its label (HOME-003).
+ */
 object AppScreens : VocabularyScreens {
     @Composable
-    override fun Today() = PlaceholderScreen(TopTab.TODAY.label)
+    override fun Today() = PlaceholderScreen(stringResource(R.string.app_name))
 
     @Composable
     override fun Review() = PlaceholderScreen(TopTab.REVIEW.label)
@@ -66,7 +71,7 @@ object AppScreens : VocabularyScreens {
 }
 
 /**
- * HOME-001: opens [tab] the standard bottom-bar way: everything above Today is popped (its state
+ * HOME-002: opens [tab] the standard bottom-bar way: everything above Today is popped (its state
  * saved), so Back from any tab returns to Today and tabs never stack; the tab's own saved state
  * is restored; and re-selecting the shown tab opens no second copy.
  */
@@ -78,7 +83,7 @@ fun NavHostController.navigateToTab(tab: TopTab) {
     }
 }
 
-/** HOME-002: [NavMotion.SLIDE] in this window's pixels. */
+/** HOME-005: [NavMotion.SLIDE] in this window's pixels. */
 @Composable
 private fun slidePx(): Int = with(LocalDensity.current) { NavMotion.SLIDE.roundToPx() }
 
@@ -88,8 +93,8 @@ private class Kept<T>(var value: T)
 /**
  * HOME-001: the bar under the top-level screens ([selected] is the shown tab, or null for a
  * screen opened above one, which has no bar). The bar is drawn once, here, outside the screens,
- * so a tab switch never moves or fades it (HOME-002 second invariant); it leaves and returns with
- * the shared axis X motion of the tab screen it belongs to (HOME-002).
+ * so a tab switch never moves or fades it (HOME-005 second invariant); it leaves and returns with
+ * the shared axis X motion of the tab screen it belongs to (HOME-005).
  *
  * [content] fills the whole window, so it never changes height when the bar goes, and is handed
  * the padding a tab screen reserves for the bar ([TabPane]), kept while the bar is away.
@@ -143,7 +148,7 @@ fun TabScaffold(selected: TopTab, onSelect: (TopTab) -> Unit, content: @Composab
 }
 
 /**
- * HOME-002: a destination with its enter, exit, pop-enter and pop-exit motion set explicitly
+ * HOME-005: a destination with its enter, exit, pop-enter and pop-exit motion set explicitly
  * from [NavMotion], never the library's default cross-fade.
  */
 private fun NavGraphBuilder.destination(
@@ -194,7 +199,7 @@ fun VocabularyNavHost(
                 navController = nav,
                 startDestination = Routes.TODAY,
                 modifier = Modifier.fillMaxSize(),
-                // HOME-002: the same motion as every destination's own, so nothing falls back to
+                // HOME-005: the same motion as every destination's own, so nothing falls back to
                 // the library's cross-fade.
                 enterTransition = { NavMotion.of(this, pop = false).enter(slide) },
                 exitTransition = { NavMotion.of(this, pop = false).exit(slide) },

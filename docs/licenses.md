@@ -14,8 +14,12 @@ frequency data it adapts.
 
 | Dataset | Used for | Author | Licence |
 | --- | --- | --- | --- |
-| [wordfreq](https://github.com/rspeer/wordfreq) 3.1 | How common each English word is, which places it on the app's level scale | Robyn Speer | Data: CC BY-SA 4.0 |
-| [Open English WordNet](https://en-word.net/) 2024 | Definitions, parts of speech and example sentences | The Open English WordNet community, building on Princeton WordNet 3.0 | CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>) |
+| [wordfreq](https://github.com/rspeer/wordfreq) 3.1 | How common each English word is, which places it on the app's level scale | Robyn Speer; its data includes data derived from SUBTLEX and OpenSubtitles | Data: CC BY-SA 4.0 |
+| [Open English WordNet](https://en-word.net/) 2024 | Definitions, parts of speech and example sentences | The Open English WordNet community | CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>) |
+| [Princeton WordNet](https://wordnet.princeton.edu/) 3.0 | The base Open English WordNet is built on | Princeton University | WordNet 3.0 License (<https://wordnet.princeton.edu/license-and-commercial-use>) |
+
+The app shows these credits, with the dataset's own attribution lines, in Settings → About and
+licences (SETTINGS-009).
 
 Changes made to them: words are filtered and grouped into levels by frequency, joined with their
 definitions, and reduced to the fields the app uses. The scripts in `tools/wordlist/` are the

@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Requirement IDs refer to docs/spec/screens.md (HOME-002). */
+/** Requirement IDs refer to docs/spec/screens.md (HOME-005). */
 class NavMotionTest {
 
     private val tabs = TopTab.entries.map { it.route }
@@ -12,7 +12,7 @@ class NavMotionTest {
     /** Routes of screens opened above a tab. None is built yet; any route that is not a tab is one. */
     private val fullWindow = listOf("placement", "word/{wordId}")
 
-    // HOME-002: every tab-to-tab move, either way, is a fade through.
+    // HOME-005: every tab-to-tab move, either way, is a fade through.
     @Test
     fun tabToTabFadesThrough() {
         for (from in tabs) for (to in tabs) for (pop in listOf(false, true)) {
@@ -20,7 +20,7 @@ class NavMotionTest {
         }
     }
 
-    // HOME-002: opening a full-window screen, from a tab or from another full-window screen, is
+    // HOME-005: opening a full-window screen, from a tab or from another full-window screen, is
     // shared axis X forward.
     @Test
     fun openingAFullWindowScreenIsSharedAxisForward() {
@@ -29,7 +29,7 @@ class NavMotionTest {
         }
     }
 
-    // HOME-002: Back from a full-window screen plays shared axis X in reverse.
+    // HOME-005: Back from a full-window screen plays shared axis X in reverse.
     @Test
     fun backFromAFullWindowScreenIsSharedAxisBack() {
         for (from in fullWindow) for (to in tabs + fullWindow) {
@@ -37,7 +37,7 @@ class NavMotionTest {
         }
     }
 
-    // HOME-002 first invariant: the outgoing screen has fully faded out before the incoming one
+    // HOME-005 first invariant: the outgoing screen has fully faded out before the incoming one
     // starts to fade in, so no two screens are ever part-transparent at once; and the whole
     // motion takes Material's 300 ms, well inside the library's 700 ms cross-fade.
     @Test

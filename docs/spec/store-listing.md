@@ -318,7 +318,8 @@ rewrites or records listing text or screenshots.
   Vocabulary". It is the `app_name` string resource (`app/src/main/res/values/strings.xml`), which
   the manifest's `<application android:label>` names; the launcher activity declares no label of
   its own, so it inherits it. Android shows this label under the launcher icon, in the app's
-  system settings and in its notifications' header.
+  system settings and in its notifications' header, and the app shows it as the title of the
+  Today screen's top bar (HOME-003).
 
   **Invariant — The app's name is written once, in `app_name`, and equals the compiled
   `title.txt`.** The manifest names the resource, never a literal, and a test fails when

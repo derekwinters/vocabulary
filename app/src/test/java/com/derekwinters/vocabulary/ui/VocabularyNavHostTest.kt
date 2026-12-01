@@ -25,6 +25,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.DpRect
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
@@ -40,7 +41,7 @@ import org.robolectric.annotation.Config
 /**
  * Requirement IDs refer to docs/spec/screens.md (HOME-). Drives the real [VocabularyNavHost] and
  * bottom bar with the app's own tab screens ([AppScreens]), each wrapped in a full-size box tagged
- * [screenTag], so the motion tests (HOME-002) can follow where each screen is while the clock is
+ * [screenTag], so the motion tests (HOME-005) can follow where each screen is while the clock is
  * paused. No database or VocabularyApp is involved.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -68,7 +69,7 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
     }
 
     /**
-     * HOME-002: these tests time the navigation motion, so animations run at their own speed
+     * HOME-005: these tests time the navigation motion, so animations run at their own speed
      * here, not at the store shots' duration scale of 0 (STORE-SHOT-006).
      */
     @Before
@@ -123,7 +124,8 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         composeRule.onNodeWithTag(TopTab.testTag(TopTab.REVIEW)).assertIsNotSelected()
     }
 
-    // HOME-001: each top-level screen is one tap from every other, and shows its title.
+    // HOME-001 / HOME-002: each top-level screen is one tap from every other, and tabs never
+    // stack. HOME-003: each shows its title, Today the app's name.
     @Test
     fun everyTabIsOneTapFromEveryOther() {
         show()
@@ -134,14 +136,15 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
                 tap(to)
                 assertEquals("$from -> $to", to.route, route())
                 composeRule.onNodeWithTag(TopTab.testTag(to)).assertIsSelected()
-                // The placeholder's title, inside the tab's own screen (the bar has the label too).
-                composeRule.onNode(hasText(to.label) and hasAnyAncestor(hasTestTag(screenTag(to.route))))
+                // The top bar's title, inside the tab's own screen (the bar has the label too).
+                val title = if (to == TopTab.TODAY) context.getString(R.string.app_name) else to.label
+                composeRule.onNode(hasText(title) and hasAnyAncestor(hasTestTag(screenTag(to.route))))
                     .assertIsDisplayed()
             }
         }
     }
 
-    // HOME-001: Back on any other tab returns to Today, never to the tab before it.
+    // HOME-002: Back on any other tab returns to Today, never to the tab before it.
     @Test
     fun backOnAnotherTabReturnsToToday() {
         show()
@@ -153,7 +156,7 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         }
     }
 
-    // HOME-001: on Today the navigation host holds no Back callback, so Back goes to the system
+    // HOME-002: on Today the navigation host holds no Back callback, so Back goes to the system
     // and leaves the app; on another tab it does.
     @Test
     fun backOnTodayLeavesTheApp() {
@@ -166,7 +169,7 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         assertFalse(composeRule.activity.onBackPressedDispatcher.hasEnabledCallbacks())
     }
 
-    // HOME-001: a tab requested from outside the UI opens as its bar item would, with Today
+    // HOME-004 / HOME-002: a tab requested from outside the UI opens as its bar item would, with Today
     // underneath, and the request is reported handled.
     @Test
     fun pendingTabRouteOpensThatTab() {
@@ -186,8 +189,8 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         assertEquals(Routes.TODAY, route())
     }
 
-    // HOME-002 (first invariant): a tab switch is a fade through, over in 300 ms, not the
-    // library's 700 ms cross-fade; the outgoing tab neither moves nor changes size. HOME-002
+    // HOME-005 (first invariant): a tab switch is a fade through, over in 300 ms, not the
+    // library's 700 ms cross-fade; the outgoing tab neither moves nor changes size. HOME-005
     // (second invariant): the bar holds still throughout.
     @Test
     fun tabSwitchFadesThroughWithTheBarStill() {
@@ -206,10 +209,10 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
     }
 
     private companion object {
-        /** Part-way through a 300 ms navigation motion (HOME-002). */
+        /** Part-way through a 300 ms navigation motion (HOME-005). */
         const val PART_WAY = 100L
 
-        /** Long past HOME-002's 300 ms, yet short of the library's 700 ms cross-fade. */
+        /** Long past HOME-005's 300 ms, yet short of the library's 700 ms cross-fade. */
         const val DONE = 400L
 
         fun screenTag(route: String) = "screen-$route"

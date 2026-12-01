@@ -11,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * HOME-001: a tab screen that has only its title so far: the top app bar with [title] over an
+ * HOME-003: a tab screen that has only its title so far: the top app bar with [title] over an
  * empty page. Each tab's real screen replaces it.
  */
 @OptIn(ExperimentalMaterial3Api::class)

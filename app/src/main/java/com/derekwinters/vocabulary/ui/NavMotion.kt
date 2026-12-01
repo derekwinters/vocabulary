@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 
 /**
- * HOME-002: the one definition of how screens move between one another. Every destination of
+ * HOME-005: the one definition of how screens move between one another. Every destination of
  * [VocabularyNavHost], and the bottom bar, take their motion from here, chosen by [of] from the
  * kinds of the two screens (tab or full-window) and the direction.
  */
@@ -52,7 +52,7 @@ enum class NavMotion {
         /** The outgoing screen fades out over the first 35%... */
         const val OUTGOING_FADE_MILLIS = 105
 
-        /** ...and only then does the incoming one start to fade in (HOME-002 first invariant). */
+        /** ...and only then does the incoming one start to fade in (HOME-005 first invariant). */
         const val INCOMING_FADE_DELAY_MILLIS = OUTGOING_FADE_MILLIS
 
         const val INCOMING_FADE_MILLIS = DURATION_MILLIS - INCOMING_FADE_DELAY_MILLIS

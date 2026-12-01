@@ -31,6 +31,19 @@ nav:
   - Home: index.md
   - Specification:
       - Overview: spec/README.md
+      - Words: spec/words.md
+      - Placement: spec/placement.md
+      - Word selection: spec/selection.md
+      - Steering: spec/steering.md
+      - Today: spec/today.md
+      - Review: spec/review.md
+      - Progress: spec/progress.md
+      - Notifications: spec/notifications.md
+      - Backup: spec/backup.md
+      - Settings: spec/settings.md
+      - How it works: spec/transparency.md
+      - Screens: spec/screens.md
+      - Core: spec/core.md
       - Privacy: spec/privacy.md
       - Store listing: spec/store-listing.md
   - Privacy policy: privacy.md
