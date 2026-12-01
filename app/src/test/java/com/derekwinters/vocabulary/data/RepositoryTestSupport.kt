@@ -2,6 +2,8 @@ package com.derekwinters.vocabulary.data
 
 import com.derekwinters.vocabulary.words.DatasetLimits
 import com.derekwinters.vocabulary.words.WordFixtures
+import org.junit.rules.ExternalResource
+import org.junit.rules.TestRule
 import org.robolectric.RuntimeEnvironment
 import java.time.Clock
 import java.time.Instant
@@ -32,6 +34,20 @@ object RepositoryTestSupport {
     fun clock(): MutableClock = MutableClock(LocalDateTime.of(2026, 12, 4, 9, 40).atZone(zone).toInstant(), zone)
 
     fun database(): AppDatabase = AppDatabase.inMemory(RuntimeEnvironment.getApplication())
+
+    /**
+     * Closes [db] once everything inside this rule has finished. Compose screen tests declare it
+     * with `@get:Rule(order = OUTSIDE_COMPOSE_RULE)` so it wraps the compose rule: the activity is
+     * destroyed and its ViewModels' coroutines (Room flows, writes) are cancelled before the
+     * database closes. An `@After` close runs inside the compose rule, while those coroutines
+     * still use the database, and their failure leaks into the next test.
+     */
+    fun closeAfterTest(db: AppDatabase): TestRule = object : ExternalResource() {
+        override fun after() = db.close()
+    }
+
+    /** A rule order outside every rule with the default order (JUnit's `Rule.DEFAULT_ORDER`, -1). */
+    const val OUTSIDE_COMPOSE_RULE = -2
 
     fun repository(
         db: AppDatabase,

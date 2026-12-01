@@ -10,10 +10,10 @@ import androidx.test.core.app.ApplicationProvider
 import com.derekwinters.vocabulary.ui.TabScaffold
 import com.derekwinters.vocabulary.ui.TopTab
 import com.derekwinters.vocabulary.today.TodayContent
-import com.derekwinters.vocabulary.ui.AppScreens
 import com.derekwinters.vocabulary.ui.review.ReviewContent
 import com.derekwinters.vocabulary.ui.progress.ChartRange
 import com.derekwinters.vocabulary.ui.progress.ProgressContent
+import com.derekwinters.vocabulary.ui.settings.SettingsContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.After
 import org.junit.Before
@@ -50,7 +50,7 @@ fun ShowcaseShotScreen(shot: StoreShot, context: Context) {
                 TopTab.TODAY -> TodayContent(ShowcaseFixture.todayState, onAnswer = {}, onWhy = {}, onPractice = {})
                 TopTab.REVIEW -> ReviewContent(ShowcaseFixture.review, onStartReview = {}, onOpenWord = {})
                 TopTab.PROGRESS -> ProgressContent(ShowcaseFixture.progress, ChartRange.DEFAULT, onRange = {})
-                TopTab.SETTINGS -> AppScreens.Settings()
+                TopTab.SETTINGS -> SettingsContent(ShowcaseFixture.settings)
             }
         }
     }
