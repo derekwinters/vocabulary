@@ -28,6 +28,9 @@ import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
+import com.derekwinters.vocabulary.today.TodayContent
+import com.derekwinters.vocabulary.today.WordUiState
+import com.derekwinters.vocabulary.today.navigateIfPresent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,8 +43,8 @@ import org.robolectric.annotation.Config
 
 /**
  * Requirement IDs refer to docs/spec/screens.md (HOME-). Drives the real [VocabularyNavHost] and
- * bottom bar with the app's own tab screens ([AppScreens]), each wrapped in a full-size box tagged
- * [screenTag], so the motion tests (HOME-005) can follow where each screen is while the clock is
+ * bottom bar with the app's own tab screens ([AppScreens]; Today as its stateless content), each
+ * wrapped in a full-size box tagged [screenTag], so the motion tests (HOME-005) can follow where each screen is while the clock is
  * paused. No database or VocabularyApp is involved.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -51,8 +54,12 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
     private lateinit var nav: NavHostController
 
     private object TaggedScreens : VocabularyScreens {
+        // The real Today screen needs the database (VocabularyApp), so its stateless content is
+        // shown here while the word is being chosen: the same top bar and title (HOME-003).
         @Composable
-        override fun Today() = Screen(TopTab.TODAY.route) { AppScreens.Today() }
+        override fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit) = Screen(TopTab.TODAY.route) {
+            TodayContent(WordUiState.Loading, onAnswer = {}, onWhy = onWhy, onPractice = onPractice)
+        }
 
         @Composable
         override fun Review() = Screen(TopTab.REVIEW.route) { AppScreens.Review() }
@@ -186,6 +193,16 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         composeRule.onNodeWithTag(TopTab.testTag(TopTab.REVIEW)).assertIsSelected()
         assertEquals(1, handled)
         pressBack()
+        assertEquals(Routes.TODAY, route())
+    }
+
+    // HOME-004, WHY-002: a full-window route the graph does not have (yet) is ignored, never a
+    // crash; Today stays shown.
+    @Test
+    fun anUnregisteredRouteIsIgnored() {
+        show()
+        composeRule.runOnIdle { assertFalse(nav.navigateIfPresent("nowhere/1")) }
+        composeRule.waitForIdle()
         assertEquals(Routes.TODAY, route())
     }
 

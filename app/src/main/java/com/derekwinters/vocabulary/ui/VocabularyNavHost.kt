@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NamedNavArgument
@@ -28,7 +27,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.derekwinters.vocabulary.R
+import com.derekwinters.vocabulary.today.TodayRoute
+import com.derekwinters.vocabulary.today.TodayRoutes
+import com.derekwinters.vocabulary.today.navigateIfPresent
+import com.derekwinters.vocabulary.today.practiceDestination
 import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
 
 object Routes {
@@ -43,7 +45,8 @@ object Routes {
  * is the app's own; the navigation tests pass their own, so they run without the database.
  */
 interface VocabularyScreens {
-    @Composable fun Today()
+    /** [onPractice] opens practice (TODAY-012); [onWhy] a word's selection trace (WHY-002). */
+    @Composable fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit)
 
     @Composable fun Review()
 
@@ -58,7 +61,7 @@ interface VocabularyScreens {
  */
 object AppScreens : VocabularyScreens {
     @Composable
-    override fun Today() = PlaceholderScreen(stringResource(R.string.app_name))
+    override fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit) = TodayRoute(onPractice, onWhy)
 
     @Composable
     override fun Review() = PlaceholderScreen(TopTab.REVIEW.label)
@@ -151,7 +154,7 @@ fun TabScaffold(selected: TopTab, onSelect: (TopTab) -> Unit, content: @Composab
  * HOME-005: a destination with its enter, exit, pop-enter and pop-exit motion set explicitly
  * from [NavMotion], never the library's default cross-fade.
  */
-private fun NavGraphBuilder.destination(
+internal fun NavGraphBuilder.destination(
     route: String,
     slidePx: Int,
     arguments: List<NamedNavArgument> = emptyList(),
@@ -189,6 +192,8 @@ fun VocabularyNavHost(
     val nav = navController
     val entry by nav.currentBackStackEntryAsState()
     val slide = slidePx()
+    // WHY-002: a word's trace; ignored while no How it works destination is registered.
+    val openWhy: (Long) -> Unit = { traceId -> nav.navigateIfPresent(TodayRoutes.whyTrace(traceId)) }
     BarScaffold(
         selected = TopTab.forRoute(entry?.destination?.route),
         onSelect = { nav.navigateToTab(it) },
@@ -206,10 +211,13 @@ fun VocabularyNavHost(
                 popEnterTransition = { NavMotion.of(this, pop = true).enter(slide) },
                 popExitTransition = { NavMotion.of(this, pop = true).exit(slide) },
             ) {
-                tab(TopTab.TODAY, slide) { screens.Today() }
+                tab(TopTab.TODAY, slide) {
+                    screens.Today(onPractice = { nav.navigate(TodayRoutes.PRACTICE) { launchSingleTop = true } }, onWhy = openWhy)
+                }
                 tab(TopTab.REVIEW, slide) { screens.Review() }
                 tab(TopTab.PROGRESS, slide) { screens.Progress() }
                 tab(TopTab.SETTINGS, slide) { screens.Settings() }
+                practiceDestination(slide, onDone = { nav.popBackStack(TodayRoutes.PRACTICE, inclusive = true) }, onWhy = openWhy)
             }
         }
     }
