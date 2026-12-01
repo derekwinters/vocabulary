@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- the launcher icon's speech bubble, with a capital A inside -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M10,17 L18,17 A2.5,2.5 0 0,0 20.5,14.5 L20.5,6 A2.5,2.5 0 0,0 18,3.5 L6,3.5 A2.5,2.5 0 0,0 3.5,6 L3.5,14.5 A2.5,2.5 0 0,0 6,17 L7,17 L6.5,21 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M9,14 L12,6.5 L15,14 M10,11.5 L14,11.5" />
+</vector>

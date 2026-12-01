@@ -1,0 +1,418 @@
+name: release-please
+
+# Versioning is release-please's, derived from Conventional Commits on main. The VERSION_NAME line
+# in gradle.properties and the manifest are rewritten by it and by nothing else.
+#
+# build-and-attach builds the versioned release APK (for sideloading) and release AAB (for Google
+# Play) and attaches both to the release in this same run. A separate tag-triggered workflow would
+# never fire: release-please pushes its tag with the default GITHUB_TOKEN, and GitHub does not
+# start workflow runs from events that token initiated.
+#
+# The release APK and AAB are signed with the stable release keystore (docs/adr/0002). The four
+# keystore secrets are required; the job fails before building if any is missing, and refuses to
+# attach an APK or AAB that is unsigned, debug-signed, or (when ANDROID_KEYSTORE_SHA256 is set)
+# signed by any certificate other than the pinned one.
+#
+# The release's versionCode, derived from its version name (docs/adr/0003), must be higher than the
+# previous GitHub release's: .github/scripts/check_version_code.py compares the two APKs before
+# anything is attached. release-pr-guard runs the same check on the open release PR after every
+# push to main and posts the result as the `release-version-code` commit status on its head.
+#
+# It also attaches store-listing-<version>.zip, the committed fastlane/metadata/android folder (the
+# Google Play listing text and screenshots) as it is at the tag, after re-running the listing's
+# drift check there (STORE-LIST-007, docs/spec/store-listing.md). The listing is never generated
+# here: it is written and reviewed in pull requests, and this run only verifies and packages it.
+#
+# workflow_dispatch with `backfill_tag` rebuilds and re-attaches the APK and AAB for an existing
+# release tag (for example one published before signing was wired up); release-please itself is
+# skipped. A backfill of the newest published release is guarded like a release, so it cannot
+# attach what the guard refused; a backfill of an older release skips the version-code guard (it
+# is lower than newer releases by design).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      backfill_tag:
+        description: Existing release tag to rebuild, sign and (re)attach the APK and AAB for.
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # Pinned to a SHA, not a tag: a tag can move, and this runs with this repository's token.
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        with:
+          config-file: .github/release-please/config.json
+          manifest-file: .github/release-please/manifest.json
+
+  build-and-attach:
+    name: build and attach the release APK and AAB
+    needs: release-please
+    # always() so a manual backfill still runs when release-please was skipped.
+    if: >-
+      always() && !cancelled() &&
+      ((github.event_name == 'push' && needs.release-please.outputs.release_created == 'true') ||
+       (github.event_name == 'workflow_dispatch' && inputs.backfill_tag != ''))
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ needs.release-please.outputs.tag_name || inputs.backfill_tag }}
+    steps:
+      # Fail before anything is built if a required signing secret is missing. Names only, never
+      # values. ANDROID_KEYSTORE_SHA256 is optional and checked by the signature gate below.
+      - name: Check the release signing secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_ALIAS_PASSWORD: ${{ secrets.ANDROID_KEY_ALIAS_PASSWORD }}
+        run: |
+          missing=0
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD \
+                      ANDROID_KEY_ALIAS ANDROID_KEY_ALIAS_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error title=Release signing::Repository secret $name is missing or empty."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Refusing to build a release without the stable release keystore (docs/adr/0002)."
+            exit 1
+          fi
+
+      # The exact commit release-please tagged, with its own version bump already applied.
+      - name: Check out the release tag
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      # STORE-LIST-007: the tag's own listing check, before anything is built. It writes nothing
+      # (--check): the listing text and screenshots were reviewed in pull requests and are only
+      # packaged here. A backfill of a tag older than the listing text skips it (and the zip)
+      # with a notice; a release without it fails.
+      - name: Check the store listing text at the release tag
+        id: listing
+        run: |
+          if [ ! -f docs/store/listing.md ] || [ ! -f .github/scripts/store_listing.py ]; then
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+              echo "::notice title=Store listing::$RELEASE_TAG predates the store listing text" \
+                "(STORE-LIST-007), so no store listing is checked or attached."
+              echo "attach=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error title=Store listing::$RELEASE_TAG has no docs/store/listing.md or" \
+              ".github/scripts/store_listing.py (STORE-LIST-007)."
+            exit 1
+          fi
+          python3 .github/scripts/store_listing.py --check
+          echo "attach=true" >> "$GITHUB_OUTPUT"
+
+      # The signature gate runs from main, so backfilling an older tag still runs the current gate.
+      - name: Check out main for the release-signature gate
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: main
+          path: verification-gate
+
+      - name: Set up the JDK
+        uses: actions/setup-java@1bcf9fb12cf4aa7d266a90ae39939e61372fe520 # v5.4.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # build-tools also provides apksigner for the signature gate and aapt2 for the version-code
+      # guard.
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
+
+      # Gradle needs a keystore file, not the base64 secret. The decoded file lives only in the
+      # runner temp directory, readable by this user alone, is never logged, and is removed below.
+      - name: Decode the release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          keystore_path="$RUNNER_TEMP/release.keystore"
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+          echo "ANDROID_KEYSTORE_PATH=$keystore_path" >> "$GITHUB_ENV"
+
+      # app/build.gradle.kts signs release from these env vars plus ANDROID_KEYSTORE_PATH, with
+      # v1/v2/v3 stated for the APK (an AAB is JAR-signed only), and never falls back to the debug
+      # key. Both are built here, while the decoded keystore exists.
+      - name: Build the signed release APK and AAB
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_ALIAS_PASSWORD: ${{ secrets.ANDROID_KEY_ALIAS_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease
+
+      - name: Remove the decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      # AGP names the bundle app-release.aab and ignores the APK's outputFileName hook, so it is
+      # renamed to match the APK. VERSION_NAME is read from the checked-out tag's gradle.properties
+      # (so a backfill gets that tag's version), without release-please's trailing marker comment.
+      # Kept identical to the same step in pr.yml; both export the version for later steps.
+      # Unlike pr.yml's copy it has no `if:`, on purpose: this job requires the signing secrets and
+      # has already failed above without them, whereas pr.yml skips its signed steps when the
+      # secrets are absent (fork PRs). Do not add one to make the two "consistent".
+      - name: Name the release AAB
+        run: |
+          version_name="$(sed -n 's/^VERSION_NAME=\([^#]*\).*$/\1/p' gradle.properties | head -n 1 | tr -d '[:space:]')"
+          bundle_dir=app/build/outputs/bundle/release
+          if [ -z "$version_name" ]; then
+            echo "::error title=Release AAB::VERSION_NAME is missing or empty in gradle.properties."
+            exit 1
+          fi
+          if [ ! -f "$bundle_dir/app-release.aab" ]; then
+            echo "::error title=Release AAB::$bundle_dir/app-release.aab was not built."
+            exit 1
+          fi
+          mv "$bundle_dir/app-release.aab" "$bundle_dir/simple-vocabulary-$version_name-release.aab"
+          echo "RELEASE_VERSION_NAME=$version_name" >> "$GITHUB_ENV"
+
+      # Refuses anything unsigned, debug-signed, multi-signed, or (when the optional pin secret is
+      # set) signed by a certificate other than the pinned one, for the APK (apksigner) and the AAB
+      # (jarsigner and keytool) alike. Runs before the upload, so an unsigned or debug-signed AAB is
+      # never attached: a failure here ends the job.
+      - name: Verify the release signatures of the APK and AAB
+        env:
+          ANDROID_KEYSTORE_SHA256: ${{ secrets.ANDROID_KEYSTORE_SHA256 }}
+        run: >-
+          python3 verification-gate/.github/scripts/verify_release_signature.py
+          app/build/outputs/apk/release/*.apk
+          app/build/outputs/bundle/release/*.aab
+
+      # The versionCode of the APK just built (read with aapt2, never recomputed from the formula)
+      # must be higher than that of the previous release's APK: the newest published release by
+      # publish time, other than RELEASE_TAG, that is neither a draft nor a pre-release
+      # (docs/adr/0003). Runs from the main checkout like the signature gate, and before the
+      # upload, so a release with a lower or equal code gets nothing attached. With no earlier
+      # release it passes with a notice; an earlier release with no APK, or more than one, fails
+      # and names the tag to backfill. Only the APK is read: the AAB is covered because the one
+      # Gradle invocation above builds both with one versionCode, so keep them in one build.
+      # On a backfill, --backfill-tag makes the script decide (with the same release selection):
+      # the newest published release is guarded exactly as with --exclude-tag, so re-attaching
+      # cannot bypass a guard that failed on release; an older release, lower than newer ones by
+      # design, is skipped with a notice.
+      - name: Check the version code is higher than the previous release's
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            tag_option=--backfill-tag
+          else
+            tag_option=--exclude-tag
+          fi
+          python3 verification-gate/.github/scripts/check_version_code.py \
+            --repo "$GITHUB_REPOSITORY" "$tag_option" "$RELEASE_TAG" \
+            app/build/outputs/apk/release/*.apk
+
+      # STORE-LIST-007: zips the committed fastlane/metadata/android folder, paths kept from the
+      # repository root, exactly as checked out at the tag. The build above must not have
+      # touched it; a changed or untracked file there fails instead of being packaged.
+      - name: Package the store listing
+        if: steps.listing.outputs.attach == 'true'
+        run: |
+          changed="$(git status --porcelain --untracked-files=all -- fastlane/metadata/android)"
+          if [ -n "$changed" ]; then
+            printf '%s\n' "$changed"
+            echo "::error title=Store listing::fastlane/metadata/android differs from the" \
+              "release tag; only committed, reviewed files are packaged (STORE-LIST-007)."
+            exit 1
+          fi
+          listing_zip="$RUNNER_TEMP/store-listing-$RELEASE_VERSION_NAME.zip"
+          rm -f "$listing_zip"
+          zip -r -X -q "$listing_zip" fastlane/metadata/android
+          unzip -l "$listing_zip"
+          echo "LISTING_ZIP=$listing_zip" >> "$GITHUB_ENV"
+
+      # Uses the runner's pre-installed gh CLI rather than another pinned action. --clobber lets a
+      # backfill replace an earlier (debug-signed) asset of the same name.
+      - name: Attach the release APK, AAB and store listing to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=(app/build/outputs/apk/release/*.apk app/build/outputs/bundle/release/*.aab)
+          if [ -n "${LISTING_ZIP:-}" ]; then
+            assets+=("$LISTING_ZIP")
+          fi
+          gh release upload "$RELEASE_TAG" "${assets[@]}" \
+            --clobber \
+            --repo "${{ github.repository }}"
+
+      # Reads back what the release actually carries: every asset, by its exact name.
+      - name: Check the release carries the named APK, AAB and store listing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LISTING_ATTACHED: ${{ steps.listing.outputs.attach }}
+        run: |
+          assets="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' \
+            --repo "${{ github.repository }}")"
+          expected=("simple-vocabulary-$RELEASE_VERSION_NAME-release.apk"
+                    "simple-vocabulary-$RELEASE_VERSION_NAME-release.aab")
+          if [ "$LISTING_ATTACHED" = "true" ]; then
+            expected+=("store-listing-$RELEASE_VERSION_NAME.zip")
+          fi
+          missing=0
+          for name in "${expected[@]}"; do
+            if ! printf '%s\n' "$assets" | grep -Fxq -- "$name"; then
+              echo "::error title=Release assets::$RELEASE_TAG does not carry $name."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            printf 'Assets on %s:\n%s\n' "$RELEASE_TAG" "$assets"
+            exit 1
+          fi
+
+  # Checks the open release PR before it is merged: builds its head and runs the same version-code
+  # guard, then posts the `release-version-code` commit status on the PR's head commit. Runs on
+  # every push to main, after release-please has updated its PR: release-please pushes the PR with
+  # the default GITHUB_TOKEN, which starts no pull_request workflow, so pr.yml never sees it.
+  # Debug and release builds share the derived versionCode, so the debug APK is checked and no
+  # signing secret is needed.
+  release-pr-guard:
+    name: check the release PR's version code
+    needs: release-please
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # A newer push re-checks the release PR; an older run still in progress is no longer needed.
+    concurrency:
+      group: release-pr-guard
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    env:
+      # release-please's branch for this repository's single component.
+      RELEASE_PR_BRANCH: release-please--branches--main--components--simple-vocabulary-android
+    steps:
+      - name: Find the open release PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prs="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main \
+            --head "$RELEASE_PR_BRANCH" --json number,headRefOid)"
+          count="$(printf '%s' "$prs" | jq 'length')"
+          if [ "$count" -eq 0 ]; then
+            echo "No open release PR; nothing to check."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$count" -ne 1 ]; then
+            echo "::error title=Release version code::$count open PRs from $RELEASE_PR_BRANCH; expected one."
+            exit 1
+          fi
+          {
+            echo "found=true"
+            echo "number=$(printf '%s' "$prs" | jq -r '.[0].number')"
+            echo "sha=$(printf '%s' "$prs" | jq -r '.[0].headRefOid')"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Mark the check as pending
+        if: steps.pr.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=pending -f context=release-version-code \
+            -f description="Checking the versionCode against the previous release" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Check out the release PR's head
+        if: steps.pr.outputs.found == 'true'
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+
+      # The guard runs from main, as on release.
+      - name: Check out main for the version-code guard
+        if: steps.pr.outputs.found == 'true'
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.sha }}
+          path: verification-gate
+
+      - name: Set up the JDK
+        if: steps.pr.outputs.found == 'true'
+        uses: actions/setup-java@1bcf9fb12cf4aa7d266a90ae39939e61372fe520 # v5.4.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # build-tools also provides aapt2 for the version-code guard.
+      - name: Set up the Android SDK
+        if: steps.pr.outputs.found == 'true'
+        uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+
+      - name: Set up Gradle
+        if: steps.pr.outputs.found == 'true'
+        uses: gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
+
+      - name: Assemble the release PR's debug APK
+        if: steps.pr.outputs.found == 'true'
+        run: ./gradlew assembleDebug
+
+      # No --exclude-tag: the release PR's own tag does not exist until it is merged.
+      - name: Check the version code is higher than the previous release's
+        id: guard
+        if: steps.pr.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 verification-gate/.github/scripts/check_version_code.py \
+            --repo "$GITHUB_REPOSITORY" app/build/outputs/apk/debug/*.apk \
+            | tee "$RUNNER_TEMP/version-code-guard.log"
+
+      # success when the guard passed; failure, with the guard's reason, when it ran and failed;
+      # error when it never ran (the build failed first).
+      - name: Post the release-version-code status
+        if: ${{ !cancelled() && steps.pr.outputs.found == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
+          GUARD_OUTCOME: ${{ steps.guard.outcome }}
+        run: |
+          case "$GUARD_OUTCOME" in
+            success)
+              state=success
+              description="versionCode is higher than that of the previous release" ;;
+            failure)
+              state=failure
+              # The guard's first error, up to its first sentence; the run log has the rest.
+              description="$(sed -n 's/^::error title=[^:]*:://p' "$RUNNER_TEMP/version-code-guard.log" | head -n 1)"
+              description="${description%%. *}"
+              description="${description:-versionCode is not higher than that of the previous release}" ;;
+            *)
+              state=error
+              description="The versionCode could not be checked: the release PR did not build" ;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state="$state" -f context=release-version-code \
+            -f description="${description:0:140}" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

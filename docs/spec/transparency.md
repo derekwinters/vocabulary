@@ -1,0 +1,56 @@
+<!-- store: headline -->
+
+# How it works
+
+A read-only "How it works" screen shows the reasoning behind everything the app decides: why
+each word was chosen, what the tag weights are and which votes made them, how the level moved,
+and every placement question. It is there so the user, and whoever tunes the algorithm next,
+can see exactly what happened.
+
+- **WHY-001** "How it works" (Settings → Advanced) is a full-window screen with five entries:
+  **Word choices** (WHY-003), **Tag weights** (WHY-004), **Level history** (WHY-005),
+  **Placement tests** (WHY-005) and **The rules** (WHY-006).
+- **WHY-002** "Why this word?" on a revealed word (TODAY-004, REVIEW-002) opens that word's
+  trace (WHY-003). It is never shown before the word is answered.
+
+  **Invariant — The transparency screens never spoil an unanswered word.** While today's word
+  of the day, or an open practice word, is unanswered, its trace is listed as "Answer today's
+  word to see why it was chosen" and cannot be opened.
+- **WHY-003** **Word choices** lists every selection trace (SELECT-009), newest first, with date,
+  purpose and chosen word. A trace shows, with each value labelled in plain words:
+  - your level *L* and score *s*; target level *T* and the level range;
+  - pool size, and "pool exhausted" if so;
+  - the seed, *r* and the score sum;
+  - a table of the top 10 candidates and the chosen word (highlighted): word, level,
+    levelFit, tagFactor, noveltyFactor, score and probability %, each row expandable to its
+    tags and their weights;
+  - one sentence, e.g. "*word* was drawn with a 3.1% chance. It is one level above your target
+    (levelFit 0.5) and its tags weigh slightly above average (tagFactor 1.08).";
+  - the algorithm version.
+- **WHY-004** **Tag weights**: a table of every tag with group, current weight (TAG-003),
+  counted ups *u* and downs *d*, sorted by weight; tapping a tag lists the votes that produced
+  it (word, date, up/down), with votes before the last reset shown as "not counted (before
+  reset on *date*)".
+- **WHY-005** **Level history**: every level event (TODAY-010), newest first, showing source,
+  word and level, outcome, *p*, *s* before → after, *L* before → after, and "held by the weekly
+  limit" where it applies. **Placement tests**: every placement record (PLACE-013); a record
+  shows the per-level table and every question with the word, level asked at, the four
+  options, the answer chosen, correct or not, and the placed level with the rule that gave it
+  (highest level at ≥ 2/3, or the fallback).
+- **WHY-006** **The rules** shows the current formulas and constants in words, generated from
+  the same constants the code uses: SELECT-001 to SELECT-006, TAG-003, TODAY-008, TODAY-009,
+  PLACE-005, PLACE-009 and REVIEW-003, with the selection and placement algorithm versions.
+
+  **Invariant — The rules page cannot drift from the code.** Its numbers are read from the
+  constants the algorithms use, never typed into strings.
+- **WHY-007** Every screen here is read-only: nothing on it changes data.
+
+## Build checklist
+
+- [ ] Trace and rules text are built by pure functions from stored traces and the algorithm
+      constants, unit tested (WHY-003, WHY-006 invariant).
+- [ ] Robolectric test: an unanswered day's trace cannot be opened; after answering it can
+      (WHY-002 invariant).
+- [ ] The screens' ViewModels expose no write methods (WHY-007).
+- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+      still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

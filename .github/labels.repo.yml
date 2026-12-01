@@ -1,0 +1,9 @@
+# Labels specific to this repository, synced by labels-sync alongside labels.core.yml (which owns
+# the shared vocabulary and is never edited here).
+
+labels:
+  # STORE-SHOT-009 (docs/spec/store-listing.md): applied by a person to start
+  # record-store-screenshots.yml; the workflow removes it when it finishes.
+  - name: record-store-screenshots
+    color: "1361A7"
+    description: Re-record the store screenshots, icon and feature graphic in CI; reviewed in this PR

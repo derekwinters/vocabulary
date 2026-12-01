@@ -1,0 +1,59 @@
+# The documentation site, built with plain MkDocs and published to GitHub Pages by
+# .github/workflows/docs.yml. Every page is a Markdown file committed under docs/; nothing is
+# generated or copied at build time. The store images page (store/images.md) links the images by
+# their fastlane paths, so github.com renders them; for the site, hooks/store_images.py rewrites
+# those links onto the symlink docs/store/images (pointing at
+# fastlane/metadata/android/en-US/images/), which MkDocs follows, so nothing is copied
+# (STORE-DOCS-001). The symlink is committed with the first recorded images (STORE-SHOT-016). CHANGELOG.md, CLAUDE.md and .ai-sdlc/ are deliberately not part of the site.
+site_name: Simple Vocabulary
+site_description: A small Android app that teaches you one new word a day, at your level.
+repo_url: https://github.com/derekwinters/vocabulary
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: mkdocs
+
+# MkDocs' built-in hooks (no plugin is installed). See STORE-DOCS-001.
+hooks:
+  - hooks/store_images.py
+
+# A broken internal link, a link to a missing anchor, or a page left out of the nav fails the
+# build (strict turns these warnings into errors).
+strict: true
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Specification:
+      - Overview: spec/README.md
+      - Words: spec/words.md
+      - Placement: spec/placement.md
+      - Word selection: spec/selection.md
+      - Steering: spec/steering.md
+      - Today: spec/today.md
+      - Review: spec/review.md
+      - Progress: spec/progress.md
+      - Notifications: spec/notifications.md
+      - Backup: spec/backup.md
+      - Settings: spec/settings.md
+      - How it works: spec/transparency.md
+      - Screens: spec/screens.md
+      - Core: spec/core.md
+      - Privacy: spec/privacy.md
+      - Store listing: spec/store-listing.md
+  - Privacy policy: privacy.md
+  - Licences and attributions: licenses.md
+  - Store listing text: store/listing.md
+  - Play Console listing details: store/play-console.md
+  - Store screenshot captions: store/captions.md
+  - Store images: store/images.md
+  - Decisions:
+      - 0001 Never debug-sign a release: adr/0001-no-debug-signed-releases.md
+      - 0002 Release signing with a stable keystore: adr/0002-release-signing-with-a-stable-keystore.md
+      - 0003 Version code derived from the version name: adr/0003-version-code-derived-from-version-name.md
+      - 0004 Play App Signing and publishing: adr/0004-play-app-signing-and-publishing.md

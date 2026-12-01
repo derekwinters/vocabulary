@@ -1,0 +1,27 @@
+# Gradle / build output
+build/
+.gradle/
+.kotlin/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Locally built APKs
+dist/
+*.apk
+
+# Signing material: never committed (docs/adr/0002)
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+
+# MkDocs build output
+site/

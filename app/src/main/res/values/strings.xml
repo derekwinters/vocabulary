@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- STORE-LIST-008: the app's name, equal to the store title (title.txt). -->
+    <string name="app_name">Simple Vocabulary</string>
+</resources>
