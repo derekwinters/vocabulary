@@ -17,7 +17,7 @@ tests reference these IDs. Change the spec before the code.
 | [settings.md](settings.md) | SETTINGS-001 … SETTINGS-009 | Settings tab items, theme, About and the dataset's licence and attribution |
 | [transparency.md](transparency.md) | WHY-001 … WHY-007 | "How it works": selection traces, tag weights and their votes, level history, placement records, the rules |
 | [screens.md](screens.md) | HOME-001 … HOME-007 | Bottom navigation bar, full-window screens, navigation motion, first-run routing |
-| [core.md](core.md) | CORE-CLOCK-001 | The one injected app clock, and the check that nothing else reads the system clock |
+| [core.md](core.md) | CORE-CLOCK-001, CORE-SCHEMA-001 | The one injected app clock, and the check that nothing else reads the system clock; the committed Room schema and the check that it matches the exported one |
 | [privacy.md](privacy.md) | PRIV-001 … PRIV-004 | No internet access, on-device data, the permission set, the privacy policy |
 | [store-listing.md](store-listing.md) | STORE-SHOT-001 … STORE-SHOT-004, STORE-SHOT-006 … STORE-SHOT-016, STORE-ICON-001 … STORE-ICON-005, STORE-GRAPHIC-001 … STORE-GRAPHIC-007, STORE-LIST-001 … STORE-LIST-008, STORE-DOCS-001 | Google Play phone screenshots: the shots, their frozen inputs, layout, recording (on a deliberate label) and verifying; the store icon rendered from the launcher icon and the feature graphic's text and two showcase phones; the listing text, its claims' requirement IDs, the drift check and the release's listing zip; the app's launcher label matching the store title |
 

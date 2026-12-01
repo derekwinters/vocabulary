@@ -47,6 +47,9 @@ feedback, fully offline. See docs/index.md for features and docs/spec/ for behav
   guard) every release's version code; their tests run with
   `python3 -m unittest discover -s .github/scripts/tests`.
 - Room schemas are exported to `app/schemas/`; commit changes to them with the entity change.
+  `pr.yml` fails when the exported schema differs from the committed one (only warns while none
+  is committed; CORE-SCHEMA-001). Without a local Android SDK, apply the `record-store-screenshots`
+  label: its run commits the exported schema to the side branch with the store images.
 - The app reads the current time only from `AppClock` (CORE-CLOCK-001), handed out by
   `VocabularyApp.clock`; `pr.yml` greps `app/src/main` for any other read of the system clock.
 - The app has no network access and declares exactly `POST_NOTIFICATIONS` and
@@ -68,7 +71,7 @@ feedback, fully offline. See docs/index.md for features and docs/spec/ for behav
   the diffs; it never records. Until the first recording no image is committed and the
   comparison is skipped (STORE-SHOT-016). Recording is always
   deliberate: apply the `record-store-screenshots` label to the PR (`record-store-screenshots.yml`
-  records and pushes the images to the side branch `store-screenshots/pr-<number>`, never to the
+  records and pushes the images, with any new or changed Room schema, to the side branch `store-screenshots/pr-<number>`, never to the
   PR branch, and `delete-store-screenshots-branch.yml` deletes it when the PR closes; bring that
   commit into the PR with your own push so `pr.yml` verifies it), or run
   `./gradlew recordRoborazziDebug` locally on Linux with JDK 17. Either way the images reach
