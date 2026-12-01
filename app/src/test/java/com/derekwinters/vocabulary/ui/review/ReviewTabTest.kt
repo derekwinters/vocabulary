@@ -69,8 +69,8 @@ class ReviewTabTest : ShowcaseComposeTest() {
         val right = context.getString(R.string.review_result_right)
         val wrong = context.getString(R.string.review_result_wrong)
         val dontKnow = context.getString(R.string.review_result_dont_know)
-        val up = context.getString(R.string.review_vote_up)
-        val down = context.getString(R.string.review_vote_down)
+        val up = context.getString(R.string.vote_up)
+        val down = context.getString(R.string.vote_down)
 
         val amusing = item("amusing")
         row(amusing).assert(hasText("amusing"))
