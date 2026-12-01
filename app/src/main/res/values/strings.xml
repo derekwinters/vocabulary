@@ -51,4 +51,9 @@
     <string name="session_nothing_due">Nothing is due for review.</string>
     <string name="session_option_right">Right answer</string>
     <string name="session_option_chosen">Your answer</string>
+    <!-- NOTIF-001: the notification channel's name. -->
+    <string name="notification_channel_daily_word">Daily word</string>
+    <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->
+    <string name="notification_daily_title">Word of the day</string>
+    <string name="notification_daily_text">Your word of the day is ready — level %1$d</string>
 </resources>
