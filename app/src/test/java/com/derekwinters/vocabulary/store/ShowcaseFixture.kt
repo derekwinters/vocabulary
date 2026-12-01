@@ -193,7 +193,7 @@ object ShowcaseFixture {
         reminderEnabled = true,
         reminderTime = "9:00 AM",
         notificationsBlocked = false,
-        contexts = "Family, Food, Work",
+        contexts = "Entertainment, Family",
         level = "Level 6 · B2",
         tagReset = "Every tag at equal weight until you vote",
         versionName = "0.1.0",

@@ -18,11 +18,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.data.RepositoryTestSupport
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.backup.BackupRoutes
-import com.derekwinters.vocabulary.ui.common.contextChipTag
+import com.derekwinters.vocabulary.ui.onboarding.PlacementRoutes
+import com.derekwinters.vocabulary.ui.onboarding.PlacementTags
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import com.derekwinters.vocabulary.ui.why.WhyRoutes
 import com.derekwinters.vocabulary.words.TagGroup
@@ -192,10 +194,10 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         show()
         click(SettingsItem.RETAKE)
         assertTrue(opened.isEmpty())
-        composeRule.onNodeWithText(RETAKE_CONFIRM_TEXT).assertIsDisplayed()
+        composeRule.onNodeWithText(context.getString(R.string.retake_confirm_text)).assertIsDisplayed()
         composeRule.onNodeWithText("Retake").performClick()
         composeRule.waitForIdle()
-        assertEquals(listOf(SettingsRoutes.PLACEMENT_RETAKE), opened)
+        assertEquals(listOf(PlacementRoutes.RETAKE), opened)
     }
 
     // SETTINGS-004, TAG-005: the reset confirms first; cancel changes nothing, confirm stores the
@@ -225,15 +227,15 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         composeRule.setContent {
             VocabularyTheme(darkTheme = false, dynamicColor = false) { ContextsScreen(repo, onBack = {}) }
         }
-        waitForTag(contextChipTag(topic.id))
-        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected().performClick()
+        waitForTag(PlacementTags.context(topic.id))
+        composeRule.onNodeWithTag(PlacementTags.context(topic.id)).assertIsNotSelected().performClick()
         waitUntilSaved { runBlocking { repo.currentProfile().contexts } == listOf(topic.id) }
         // The saved choice is shown selected (SETTINGS-003: the current choice is selected).
-        waitUntilSelected(contextChipTag(topic.id), selected = true)
-        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsSelected().performClick()
+        waitUntilSelected(PlacementTags.context(topic.id), selected = true)
+        composeRule.onNodeWithTag(PlacementTags.context(topic.id)).assertIsSelected().performClick()
         waitUntilSaved { runBlocking { repo.currentProfile().contexts }.isEmpty() }
-        waitUntilSelected(contextChipTag(topic.id), selected = false)
-        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected()
+        waitUntilSelected(PlacementTags.context(topic.id), selected = false)
+        composeRule.onNodeWithTag(PlacementTags.context(topic.id)).assertIsNotSelected()
     }
 
     private companion object {

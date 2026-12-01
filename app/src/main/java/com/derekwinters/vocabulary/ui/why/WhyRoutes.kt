@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.ui.why
 
 import android.net.Uri
+import com.derekwinters.vocabulary.ui.onboarding.PlacementRecordRoute
 
 /** "How it works" and its pages (WHY-001 to WHY-006), each a full-window screen (HOME-004). */
 object WhyRoutes {
@@ -15,7 +16,8 @@ object WhyRoutes {
     const val TAG_ARG = "tagId"
     const val LEVEL_HISTORY = "why/levels"
     const val PLACEMENTS = "why/placements"
-    const val PLACEMENT = "why/placements/{placementId}"
+    /** WHY-005: one placement record, at the route the placement result links to (PLACE-009). */
+    const val PLACEMENT = PlacementRecordRoute.PATTERN
     const val PLACEMENT_ARG = "placementId"
     const val RULES = "why/rules"
 
@@ -24,5 +26,5 @@ object WhyRoutes {
 
     fun tagVotes(tagId: String): String = "why/tags/${Uri.encode(tagId)}"
 
-    fun placement(placementId: Long): String = "why/placements/$placementId"
+    fun placement(placementId: Long): String = PlacementRecordRoute.of(placementId)
 }

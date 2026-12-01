@@ -46,6 +46,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.data.VocabularyRepository
 import com.derekwinters.vocabulary.notifications.ReminderNotifications
 import com.derekwinters.vocabulary.notifications.rememberNotificationPermissionRequester
+import com.derekwinters.vocabulary.ui.onboarding.RetakePlacementDialog
 import com.derekwinters.vocabulary.ui.TopTab
 import com.derekwinters.vocabulary.ui.backup.BackupRoutes
 import com.derekwinters.vocabulary.ui.why.WhyRoutes
@@ -69,10 +70,6 @@ enum class SettingsItem(val key: String, val title: String) {
 
     val testTag: String get() = "settings-item-$key"
 }
-
-/** SETTINGS-004, PLACE-012: the retake confirm. */
-const val RETAKE_CONFIRM_TEXT =
-    "Retake the placement test? Your level will be replaced by the new result. Your history, votes and review are kept."
 
 /** SETTINGS-004, TAG-005: the reset confirm. */
 const val RESET_TAGS_CONFIRM_TEXT =
@@ -269,9 +266,7 @@ fun SettingsScreen(
                 vm.setReminderTime(minute)
             },
         )
-        SettingsDialog.RETAKE -> ConfirmDialog(
-            text = RETAKE_CONFIRM_TEXT,
-            confirmLabel = "Retake",
+        SettingsDialog.RETAKE -> RetakePlacementDialog(
             onDismiss = { dialog = SettingsDialog.NONE },
             onConfirm = {
                 dialog = SettingsDialog.NONE
