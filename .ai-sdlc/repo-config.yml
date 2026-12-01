@@ -22,9 +22,8 @@ profiles:
 owners:
   - derekwinters
 
-# The dashboard issue is to be created. Until it exists and its number is set
-# here, the dashboard workflow has nothing to render into.
-# dashboard_issue: <number>
+# Dashboard issue #18; the dashboard workflow renders into it.
+dashboard_issue: 18
 
 # Milestones are named after versions, so they sort as semver.
 milestone_ordering: semver
