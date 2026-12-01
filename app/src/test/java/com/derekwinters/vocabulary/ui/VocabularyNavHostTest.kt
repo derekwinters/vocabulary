@@ -27,7 +27,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
+import com.derekwinters.vocabulary.store.ShowcaseFixture
 import com.derekwinters.vocabulary.store.StoreShotDevice
+import com.derekwinters.vocabulary.ui.settings.SettingsContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -61,7 +63,10 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         override fun Progress() = Screen(TopTab.PROGRESS.route) { AppScreens.Progress() }
 
         @Composable
-        override fun Settings() = Screen(TopTab.SETTINGS.route) { AppScreens.Settings() }
+        // The real Settings tab needs VocabularyApp's database; its stateless content, on the
+        // showcase fixture, has the same title (HOME-003).
+        override fun Settings(onOpen: (route: String) -> Unit) =
+            Screen(TopTab.SETTINGS.route) { SettingsContent(ShowcaseFixture.settings) }
 
         @Composable
         private fun Screen(route: String, content: @Composable () -> Unit) =

@@ -10,6 +10,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.derekwinters.vocabulary.ui.TabScaffold
 import com.derekwinters.vocabulary.ui.TopTab
 import com.derekwinters.vocabulary.ui.AppScreens
+import com.derekwinters.vocabulary.ui.settings.SettingsContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.After
 import org.junit.Before
@@ -28,8 +29,8 @@ import java.util.TimeZone
  * the same screen as its shot. [context] is the application context, for screens that format
  * text with it.
  *
- * Each tab is still its titled placeholder (HOME-003); a tab's real content composable, fed from
- * [ShowcaseFixture], replaces it here when the tab is built.
+ * A tab not built yet is still its titled placeholder (HOME-003); a tab's real content
+ * composable, fed from [ShowcaseFixture], replaces it here when the tab is built.
  */
 @Suppress("UNUSED_PARAMETER")
 @Composable
@@ -46,7 +47,7 @@ fun ShowcaseShotScreen(shot: StoreShot, context: Context) {
                 TopTab.TODAY -> AppScreens.Today()
                 TopTab.REVIEW -> AppScreens.Review()
                 TopTab.PROGRESS -> AppScreens.Progress()
-                TopTab.SETTINGS -> AppScreens.Settings()
+                TopTab.SETTINGS -> SettingsContent(ShowcaseFixture.settings)
             }
         }
     }

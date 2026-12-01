@@ -29,7 +29,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
+import com.derekwinters.vocabulary.ui.backup.backupGraph
 import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
+import com.derekwinters.vocabulary.ui.settings.SettingsRoute
+import com.derekwinters.vocabulary.ui.settings.openFromSettings
+import com.derekwinters.vocabulary.ui.settings.settingsGraph
+import com.derekwinters.vocabulary.ui.why.whyGraph
 
 object Routes {
     const val TODAY = "today"
@@ -49,12 +54,13 @@ interface VocabularyScreens {
 
     @Composable fun Progress()
 
-    @Composable fun Settings()
+    /** [onOpen] opens a full-window screen by route (SETTINGS-001). */
+    @Composable fun Settings(onOpen: (route: String) -> Unit)
 }
 
 /**
- * The app's screens. Each tab is a titled placeholder until its own screen is built; Today's
- * title is the app's name and every other tab's its label (HOME-003).
+ * The app's screens. Each tab not built yet is a titled placeholder; Today's title is the app's
+ * name and every other tab's its label (HOME-003).
  */
 object AppScreens : VocabularyScreens {
     @Composable
@@ -67,7 +73,7 @@ object AppScreens : VocabularyScreens {
     override fun Progress() = PlaceholderScreen(TopTab.PROGRESS.label)
 
     @Composable
-    override fun Settings() = PlaceholderScreen(TopTab.SETTINGS.label)
+    override fun Settings(onOpen: (route: String) -> Unit) = SettingsRoute(onOpen)
 }
 
 /**
@@ -151,7 +157,7 @@ fun TabScaffold(selected: TopTab, onSelect: (TopTab) -> Unit, content: @Composab
  * HOME-005: a destination with its enter, exit, pop-enter and pop-exit motion set explicitly
  * from [NavMotion], never the library's default cross-fade.
  */
-private fun NavGraphBuilder.destination(
+internal fun NavGraphBuilder.destination(
     route: String,
     slidePx: Int,
     arguments: List<NamedNavArgument> = emptyList(),
@@ -209,7 +215,10 @@ fun VocabularyNavHost(
                 tab(TopTab.TODAY, slide) { screens.Today() }
                 tab(TopTab.REVIEW, slide) { screens.Review() }
                 tab(TopTab.PROGRESS, slide) { screens.Progress() }
-                tab(TopTab.SETTINGS, slide) { screens.Settings() }
+                tab(TopTab.SETTINGS, slide) { screens.Settings(onOpen = { nav.openFromSettings(it) }) }
+                settingsGraph(nav, slide)
+                whyGraph(nav, slide)
+                backupGraph(nav)
             }
         }
     }
