@@ -13,7 +13,11 @@ which words are drawn (SELECT-004), slowly and never to zero.
   each of the word's tags as an unselected filter chip (topic tags first, then register tags,
   each by label), and Done. Done saves the down vote with the tapped tags (zero or more);
   dismissing the sheet saves it with none. Tapping a current down vote's tag list (shown as
-  "Not for me: work, formal") reopens the sheet to change the tags.
+  "Not for me: work, formal", labels in the sheet's order and lower case, or "Not for me: no
+  tags chosen") reopens the sheet to change the tags, with the current ones selected; dismissing
+  a reopened sheet keeps them. The down vote itself is saved, with no tags, when the thumb is
+  tapped; Done then sets its tags. Tags of the vote that the word no longer carries
+  (TAG-006) are not shown and are kept when Done saves.
 - **TAG-003** A tag's weight is computed from the current votes cast after the last reset
   (TAG-005):
 
@@ -32,7 +36,8 @@ which words are drawn (SELECT-004), slowly and never to zero.
   last-changed date-times, and where it was cast (today, practice, history). Clearing a vote
   deletes it. Votes never change the level (TODAY-008) or review state.
 - **TAG-005** "Reset tag preferences" in Settings asks "Reset all tag preferences? Every tag goes
-  back to equal weight. Your votes stay in history." and on confirm stores the reset date-time.
+  back to equal weight. Your votes stay in history." (buttons "Reset" and "Cancel") and on
+  confirm stores the reset date-time.
   Votes whose last-changed time is at or before it are kept and shown, but not counted; a vote
   changed after the reset counts again.
 - **TAG-006** Tag ids in a vote that no longer exist in the word list are kept in the log and
@@ -45,7 +50,7 @@ which words are drawn (SELECT-004), slowly and never to zero.
 - [x] A test casts, changes and clears votes in random orders and checks the weights equal a
       fresh computation from the final votes (TAG-003 invariant).
 - [x] No stored column holds a tag weight; weights are derived on read (TAG-003 invariant).
-- [ ] Robolectric test: thumbs down opens the sheet with the word's tags; Done saves the chosen
+- [x] Robolectric test: thumbs down opens the sheet with the word's tags; Done saves the chosen
       tags (TAG-002).
-- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

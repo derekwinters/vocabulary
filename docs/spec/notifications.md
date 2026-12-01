@@ -11,7 +11,8 @@ so the app needs no exact-alarm permission.
 - **NOTIF-002** Onboarding's last step (PLACE-001) shows "Get a reminder for your daily word"
   with the time (default 09:00, changeable with a time picker), "Turn on" and "Not now". "Turn
   on" enables the reminder and, on Android 13+, then asks for `POST_NOTIFICATIONS`; the
-  reminder stays enabled whatever the answer (NOTIF-009). "Not now" leaves it disabled. The
+  reminder stays enabled whatever the answer (NOTIF-009), and onboarding completes once it is
+  given. "Not now" leaves it disabled and does not save the time. The
   permission is asked nowhere else automatically.
 - **NOTIF-003** While the reminder is enabled one alarm is armed, with
   `AlarmManager.setAndAllowWhileIdle(RTC_WAKEUP, …)`, at the next local date-time strictly
@@ -42,7 +43,7 @@ so the app needs no exact-alarm permission.
 - **NOTIF-008** The alarm is recomputed at app start, when the reminder is turned on or off or
   its time changes, after a restore (BACKUP-008), after each delivery, and on
   `BOOT_COMPLETED`, `TIME_SET`, `TIMEZONE_CHANGED` and `MY_PACKAGE_REPLACED`. Turning the
-  reminder off cancels the alarm.
+  reminder off cancels the alarm; a delivery that still arrives after that posts nothing.
 - **NOTIF-009** When notifications are blocked (permission denied on Android 13+, or turned off
   for the app or the channel) while the reminder is enabled, Settings shows under the reminder
   "Notifications are blocked for this app" with "Open settings", which opens the app's system
@@ -53,15 +54,15 @@ so the app needs no exact-alarm permission.
 
 ## Build checklist
 
-- [ ] Next trigger time is a pure function of now, zone and reminder time, unit tested for
+- [x] Next trigger time is a pure function of now, zone and reminder time, unit tested for
       "strictly after now", the DST gap and overlap, and a zone change (NOTIF-003).
-- [ ] A unit test parses the manifest: no `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`; and a grep
+- [x] A unit test parses the manifest: no `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`; and a grep
       step in CI finds no `setExact` under `app/src/main` (NOTIF-003 invariant).
-- [ ] The notification text is built by a pure function from the level only; its signature
+- [x] The notification text is built by a pure function from the level only; its signature
       takes no word (NOTIF-006 invariant).
-- [ ] Receiver checks answered, staleness and last-notified date, and always re-arms first
+- [x] Receiver checks answered, staleness and last-notified date, and always re-arms first
       (NOTIF-004, NOTIF-005 invariant, NOTIF-010).
-- [ ] Robolectric test for notification content, channel and tap intent (NOTIF-001, NOTIF-006,
+- [x] Robolectric test for notification content, channel and tap intent (NOTIF-001, NOTIF-006,
       NOTIF-007).
-- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

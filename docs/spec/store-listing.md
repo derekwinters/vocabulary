@@ -30,9 +30,16 @@ While a tab is still its titled placeholder, its shot shows the placeholder; whe
 screen is built, its shot shows that screen with the showcase data, and this list says what is
 on it.
 
-- **STORE-SHOT-001** The Today tab (HOME-001). Light theme.
-- **STORE-SHOT-002** The Review tab (HOME-001). Dark theme.
-- **STORE-SHOT-003** The Progress tab (HOME-001). Light theme.
+- **STORE-SHOT-001** The Today tab (HOME-001): the word of the day "amusing" revealed after a
+  correct answer (TODAY-003, TODAY-004), its examples ranked for the contexts Family and
+  Entertainment (TODAY-005). Light theme.
+- **STORE-SHOT-002** The Review tab (HOME-001). Dark theme. The "Review 3 due words" button
+  (REVIEW-001) over a history of three days:
+  today's word of the day answered right with a thumbs up, a practice word answered wrong with
+  a thumbs down, and earlier words with each result and no vote.
+- **STORE-SHOT-003** The Progress tab (HOME-001). Light theme. Level 6 (score 6.3) after a
+  placement at level 5 two months earlier and one step up since, a 12-day streak (longest 21),
+  48 words learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
 - **STORE-SHOT-004** The Settings tab (HOME-001). Dark theme.
 
 ## Inputs

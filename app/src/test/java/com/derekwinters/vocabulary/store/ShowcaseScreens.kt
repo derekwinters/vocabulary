@@ -9,7 +9,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import com.derekwinters.vocabulary.ui.TabScaffold
 import com.derekwinters.vocabulary.ui.TopTab
+import com.derekwinters.vocabulary.today.TodayContent
 import com.derekwinters.vocabulary.ui.AppScreens
+import com.derekwinters.vocabulary.ui.review.ReviewContent
+import com.derekwinters.vocabulary.ui.progress.ChartRange
+import com.derekwinters.vocabulary.ui.progress.ProgressContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.After
 import org.junit.Before
@@ -28,8 +32,8 @@ import java.util.TimeZone
  * the same screen as its shot. [context] is the application context, for screens that format
  * text with it.
  *
- * Each tab is still its titled placeholder (HOME-003); a tab's real content composable, fed from
- * [ShowcaseFixture], replaces it here when the tab is built.
+ * A built tab is drawn by its stateless content composable fed from [ShowcaseFixture]; a tab not
+ * yet built is its titled placeholder (HOME-003).
  */
 @Suppress("UNUSED_PARAMETER")
 @Composable
@@ -41,11 +45,11 @@ fun ShowcaseShotScreen(shot: StoreShot, context: Context) {
             StoreShot.PROGRESS -> TopTab.PROGRESS
             StoreShot.SETTINGS -> TopTab.SETTINGS
         }
-        TabScaffold(selected = tab, onSelect = {}) {
+        TabScaffold(selected = tab, onSelect = {}, reviewDueCount = ShowcaseFixture.REVIEW_DUE) {
             when (tab) {
-                TopTab.TODAY -> AppScreens.Today()
-                TopTab.REVIEW -> AppScreens.Review()
-                TopTab.PROGRESS -> AppScreens.Progress()
+                TopTab.TODAY -> TodayContent(ShowcaseFixture.todayState, onAnswer = {}, onWhy = {}, onPractice = {})
+                TopTab.REVIEW -> ReviewContent(ShowcaseFixture.review, onStartReview = {}, onOpenWord = {})
+                TopTab.PROGRESS -> ProgressContent(ShowcaseFixture.progress, ChartRange.DEFAULT, onRange = {})
                 TopTab.SETTINGS -> AppScreens.Settings()
             }
         }

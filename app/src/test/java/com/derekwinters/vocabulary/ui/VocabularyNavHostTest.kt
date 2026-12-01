@@ -28,6 +28,14 @@ import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
+import com.derekwinters.vocabulary.today.TodayContent
+import com.derekwinters.vocabulary.today.WordUiState
+import com.derekwinters.vocabulary.today.navigateIfPresent
+import com.derekwinters.vocabulary.ui.review.ReviewButton
+import com.derekwinters.vocabulary.ui.review.ReviewContent
+import com.derekwinters.vocabulary.ui.review.ReviewTabState
+import com.derekwinters.vocabulary.ui.progress.ChartRange
+import com.derekwinters.vocabulary.ui.progress.ProgressContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,7 +48,8 @@ import org.robolectric.annotation.Config
 
 /**
  * Requirement IDs refer to docs/spec/screens.md (HOME-). Drives the real [VocabularyNavHost] and
- * bottom bar with the app's own tab screens ([AppScreens]), each wrapped in a full-size box tagged
+ * bottom bar with the app's own tab screens ([AppScreens]; a tab that reads the database through
+ * its stateless content), each wrapped in a full-size box tagged
  * [screenTag], so the motion tests (HOME-005) can follow where each screen is while the clock is
  * paused. No database or VocabularyApp is involved.
  */
@@ -51,14 +60,25 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
     private lateinit var nav: NavHostController
 
     private object TaggedScreens : VocabularyScreens {
+        // The real Today screen needs the database (VocabularyApp), so its stateless content is
+        // shown here while the word is being chosen: the same top bar and title (HOME-003).
         @Composable
-        override fun Today() = Screen(TopTab.TODAY.route) { AppScreens.Today() }
+        override fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit) = Screen(TopTab.TODAY.route) {
+            TodayContent(WordUiState.Loading, onAnswer = {}, onWhy = onWhy, onPractice = onPractice)
+        }
+
+        // The Review tab reads the database, so it is drawn here from an empty state (REVIEW-001).
+        @Composable
+        override fun Review(navigate: (route: String) -> Unit) =
+            Screen(TopTab.REVIEW.route) { ReviewContent(EMPTY_REVIEW, onStartReview = {}, onOpenWord = {}) }
 
         @Composable
-        override fun Review() = Screen(TopTab.REVIEW.route) { AppScreens.Review() }
+        override fun reviewDueCount(): Int = 0
 
+        // The Progress tab reads the database, so it is drawn here while loading (PROG-001).
         @Composable
-        override fun Progress() = Screen(TopTab.PROGRESS.route) { AppScreens.Progress() }
+        override fun Progress() =
+            Screen(TopTab.PROGRESS.route) { ProgressContent(null, ChartRange.DEFAULT, onRange = {}) }
 
         @Composable
         override fun Settings() = Screen(TopTab.SETTINGS.route) { AppScreens.Settings() }
@@ -189,6 +209,16 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         assertEquals(Routes.TODAY, route())
     }
 
+    // HOME-004, WHY-002: a full-window route the graph does not have (yet) is ignored, never a
+    // crash; Today stays shown.
+    @Test
+    fun anUnregisteredRouteIsIgnored() {
+        show()
+        composeRule.runOnIdle { assertFalse(nav.navigateIfPresent("nowhere/1")) }
+        composeRule.waitForIdle()
+        assertEquals(Routes.TODAY, route())
+    }
+
     // HOME-005 (first invariant): a tab switch is a fade through, over in 300 ms, not the
     // library's 700 ms cross-fade; the outgoing tab neither moves nor changes size. HOME-005
     // (second invariant): the bar holds still throughout.
@@ -216,5 +246,7 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         const val DONE = 400L
 
         fun screenTag(route: String) = "screen-$route"
+
+        val EMPTY_REVIEW = ReviewTabState(ReviewButton.NothingYet, days = emptyList(), levels = emptyMap())
     }
 }
