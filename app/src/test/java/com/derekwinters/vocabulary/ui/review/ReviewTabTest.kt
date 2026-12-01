@@ -72,20 +72,20 @@ class ReviewTabTest : ShowcaseComposeTest() {
         val up = context.getString(R.string.vote_up)
         val down = context.getString(R.string.vote_down)
 
-        val amusing = item("amusing")
-        row(amusing).assert(hasText("amusing"))
-            .assert(hasText("Level 5 · B2 · Confident"))
+        val exuberant = item("exuberant")
+        row(exuberant).assert(hasText("exuberant"))
+            .assert(hasText("Level 7 · C1 · Eloquent"))
             .assert(hasContentDescription(right))
             .assert(hasContentDescription(up))
 
-        val frugal = item("frugal")
-        row(frugal).assert(hasText("Level 7 · C1 · Eloquent · Practice"))
+        val lackluster = item("lackluster")
+        row(lackluster).assert(hasText("Level 7 · C1 · Eloquent · Practice"))
             .assert(hasContentDescription(wrong))
             .assert(hasContentDescription(down))
 
-        val meticulous = item("meticulous")
-        scrollTo(meticulous)
-        row(meticulous).assert(hasContentDescription(dontKnow))
+        val inquisitive = item("inquisitive")
+        scrollTo(inquisitive)
+        row(inquisitive).assert(hasContentDescription(dontKnow))
             .assert(!hasContentDescription(up) and !hasContentDescription(down))
 
         composeRule.onNodeWithText("Friday, December 4, 2026").assertIsDisplayed()
@@ -96,9 +96,9 @@ class ReviewTabTest : ShowcaseComposeTest() {
     fun tappingARowOpensIt() {
         var opened: Long? = null
         showReview(ShowcaseFixture.review, onOpen = { opened = it })
-        val amusing = item("amusing")
-        row(amusing).performClick()
-        assertEquals(amusing.record.id, opened)
+        val exuberant = item("exuberant")
+        row(exuberant).performClick()
+        assertEquals(exuberant.record.id, opened)
     }
 
     // REVIEW-001: "Review n due words" enabled; "Nothing due — next review date" and "Nothing to

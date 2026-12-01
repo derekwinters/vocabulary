@@ -56,7 +56,7 @@ fun ReviewTab(onStartReview: () -> Unit, onOpenWord: (recordId: Long) -> Unit) {
 /**
  * REVIEW-001: the Review tab's content for [state] (null while loading): the review button, then
  * the history grouped by date, newest first. Stateless, so the store shots draw it from the
- * showcase fixture (STORE-SHOT-002).
+ * showcase fixture (STORE-SHOT-004).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

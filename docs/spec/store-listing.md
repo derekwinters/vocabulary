@@ -11,7 +11,8 @@ from this repository; they are recorded in [Play Console listing details](../sto
 The phone screenshots are rendered from the app's own screens on the JVM (Robolectric, through
 Roborazzi), never captured by hand from a device, so they change only when the screens or the
 captions do, and every change is reviewed as an image diff in a pull request (STORE-SHOT-001 to
-STORE-SHOT-016). The store icon and the feature graphic are rendered the same way, the icon from
+STORE-SHOT-017). The same showcase data and recording also draw every screen of the app into the
+[screen gallery](screenshots.md) (SCREENS-001 to SCREENS-007). The store icon and the feature graphic are rendered the same way, the icon from
 the app's own launcher icon resources and the graphic from the same showcase screens as the
 shots, and reviewed the same way (STORE-ICON-001 to STORE-ICON-005, STORE-GRAPHIC-001 to
 STORE-GRAPHIC-007). The text is hand-written, one claim
@@ -24,23 +25,30 @@ straight from the committed files (STORE-DOCS-001).
 
 Each shot shows a screen as it exists in the app, with the showcase data of STORE-SHOT-006.
 
-Every shot is a tab, composed with its bottom bar as in the app; at the frame's size the bar
-falls in the part of the screen the bottom edge cuts off (STORE-SHOT-013), so it does not show.
-While a tab is still its titled placeholder, its shot shows the placeholder; when the tab's
-screen is built, its shot shows that screen with the showcase data, and this list says what is
-on it.
+A shot of a tab is composed with its bottom bar as in the app, the Review item badged with the
+due count (REVIEW-005); at the frame's size the bar falls in the part of the screen the bottom
+edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window screen has no bar
+(HOME-004). The shots alternate light and dark, starting light.
 
-- **STORE-SHOT-001** The Today tab (HOME-001): the word of the day "amusing" revealed after a
-  correct answer (TODAY-003, TODAY-004), its examples ranked for the contexts Family and
-  Entertainment (TODAY-005). Light theme.
-- **STORE-SHOT-002** The Review tab (HOME-001). Dark theme. The "Review 3 due words" button
-  (REVIEW-001) over a history of three days:
-  today's word of the day answered right with a thumbs up, a practice word answered wrong with
-  a thumbs down, and earlier words with each result and no vote.
-- **STORE-SHOT-003** The Progress tab (HOME-001). Light theme. Level 6 (score 6.3) after a
-  placement at level 5 two months earlier and one step up since, a 12-day streak (longest 21),
-  48 words learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
-- **STORE-SHOT-004** The Settings tab (HOME-001). Dark theme.
+- **STORE-SHOT-001** The Today tab (HOME-001), light: the word of the day "exuberant" (level 7,
+  the target level of a user at level 6, SELECT-001) revealed after a correct answer (TODAY-003,
+  TODAY-004), its examples ranked for the contexts Family, Social and Entertainment (TODAY-005),
+  with a thumbs up (TAG-001).
+- **STORE-SHOT-002** The Today tab, dark: the same word as a quiz, before it is answered: its
+  four definitions and "I don't know" (TODAY-002).
+- **STORE-SHOT-003** The placement test, light: question 8 of 20, "conspicuous", with its four
+  definitions (PLACE-003, PLACE-008). A full-window onboarding step, with no bar.
+- **STORE-SHOT-004** The Review tab (HOME-001), dark. The "Review 3 due words" button
+  (REVIEW-001) over a history of four days: today's practice word answered wrong with a thumbs
+  down and today's word of the day answered right with a thumbs up, then earlier words answered
+  right or "I don't know", with no vote.
+- **STORE-SHOT-005** The Progress tab (HOME-001), light. Level 6 (score 6.3) after a placement
+  at level 5 two months earlier and one step up since, a 12-day streak (longest 21), 48 words
+  learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
+- **STORE-SHOT-017** "Why this word?", dark: today's trace from "How it works" (WHY-003): why
+  "exuberant" was drawn, with the trace's facts and its top candidates, each tag weighted by
+  the showcase user's votes (TAG-003). A full-window screen, with no bar. (Shot 6; its ID
+  follows STORE-SHOT-016 because STORE-SHOT-006 to STORE-SHOT-016 were already taken.)
 
 ## Inputs
 
@@ -54,18 +62,22 @@ on it.
   - the colour schemes are the app's fixed light and dark schemes, dynamic colour off;
   - animations are off: each screen is composed straight into its final state, the animator
     duration scale is 0, and the capture waits until composition is idle;
-  - the data comes from one `ShowcaseFixture` that builds each screen's state directly; each
-    tab adds its showcase state there when its screen is built.
+  - the data comes from one `ShowcaseFixture` that builds each screen's state directly, with
+    words, definitions, examples and tags copied from the bundled word list (WORD-001); the
+    screen gallery draws from the same fixture (SCREENS-003).
 
   **Invariant — The showcase never touches a database or randomness.** No Room, no
   `VocabularyApp`, no `Random`, no system clock: a screen that only takes a ViewModel is rendered
   through its stateless content composable with state the fixture built.
 - **STORE-SHOT-007** The images are PNGs in `fastlane/metadata/android/en-US/images/phoneScreenshots/`
-  (fastlane supply's layout), named in listing order: `1_today.png`, `2_review.png`,
-  `3_progress.png`, `4_settings.png`. Their caption text lives only in
-  [docs/store/captions.md](../store/captions.md), one entry per shot ID (STORE-SHOT-001 to
-  STORE-SHOT-004), which the screenshot test reads. The file's only other entry is the feature
-  graphic's text (STORE-GRAPHIC-003).
+  (fastlane supply's layout), named in listing order: `1_today.png`, `2_quiz.png`,
+  `3_placement.png`, `4_review.png`, `5_progress.png`, `6_how_it_works.png`. Their caption
+  text lives only in [docs/store/captions.md](../store/captions.md), one entry per shot ID
+  (STORE-SHOT-001 to STORE-SHOT-005, STORE-SHOT-017), which the screenshot test reads. The file's only other entry is the feature
+  graphic's text (STORE-GRAPHIC-003). A caption's two lines are claims, like the feature
+  graphic's: each ends with one `<!-- ID, ID -->` tag naming the requirements it rests on, and a
+  test fails on a missing tag or on a cited ID that is undefined or retired (the rule of
+  STORE-GRAPHIC-003). The tag is not drawn.
 
 ## Layout
 
@@ -170,7 +182,7 @@ frame's bottom centre (the middle of its bottom edge, before rotating).
 
   | Phone | Screen | Theme | Left | Top | Width | Height | Rotation |
   |---|---|---|---|---|---|---|---|
-  | Back | The Review tab (STORE-SHOT-002) | Dark | 720 | 96 | 250 | 447 | +6° |
+  | Back | The Review tab (STORE-SHOT-004) | Dark | 720 | 96 | 250 | 447 | +6° |
   | Front | The Today tab (STORE-SHOT-001) | Light | 520 | 50 | 270 | 485 | −4° |
 
   The heights are the bezel plus the screen's width × 1672 / 886, rounded, so each phone shows
@@ -187,7 +199,7 @@ frame's bottom centre (the middle of its bottom edge, before rotating).
   and fails if either cannot be loaded.
 - **STORE-GRAPHIC-007** The two screens are the app's real composables, rendered the way their
   shots are: the same stateless content composables with the same `ShowcaseFixture` state as
-  STORE-SHOT-001 and STORE-SHOT-002, in the shot's fixed theme with dynamic colour off, and with
+  STORE-SHOT-001 and STORE-SHOT-004, in the shot's fixed theme with dynamic colour off, and with
   every frozen input of STORE-SHOT-006 (clock, zone, locale, 12-hour clock, device, density,
   no animations). They change whenever those screens or the fixture change.
 
@@ -238,7 +250,8 @@ own push.
   - **In CI:** a person applies the `record-store-screenshots` label to a pull request from a
     branch of this repository (never a fork). `record-store-screenshots.yml` runs
     `./gradlew recordRoborazziDebug` on the pull request's head, commits only the store images
-    (the files in the `phoneScreenshots` folder, `icon.png` and `featureGraphic.png`) and any
+    (the files in the `phoneScreenshots` folder, `icon.png` and `featureGraphic.png`), the
+    screen gallery's PNGs in `docs/screens/` (SCREENS-005) and any
     new or changed Room schema the same build exported under `app/schemas/`
     ([CORE-SCHEMA-001](core.md)) as `github-actions[bot]`, and force-pushes that commit to the
     side branch `store-screenshots/pr-<number>`, based on the pull request's head. If neither an
@@ -340,7 +353,7 @@ rewrites or records listing text or screenshots.
 ## Shown in the docs
 
 - **STORE-DOCS-001** The documentation has a "Store images" page in the site's nav,
-  `docs/store/images.md`, that shows the listing's six images inline: the four phone
+  `docs/store/images.md`, that shows the listing's eight images inline: the six phone
   screenshots of STORE-SHOT-007 in listing order, the store icon (STORE-ICON-001) and the
   feature graphic (STORE-GRAPHIC-001). It shows them both on github.com and on the MkDocs site:
   - The page links each image by its real path relative to the page,
@@ -357,9 +370,12 @@ rewrites or records listing text or screenshots.
     `fastlane/metadata/android/en-US/images/` or `hooks/`, so a re-recording republishes the
     site.
 
-  Before the first recording (STORE-SHOT-016) there is no images folder to link: the page says
-  so and links no image, and the symlink and the image links are added in the pull request that
-  commits the first recorded images.
+  Before the first recording (STORE-SHOT-016) the folder holds no image. It is kept in the
+  repository by an empty `.gitkeep` (MkDocs skips dot files), so the symlink always resolves,
+  and while no PNG at all is under it the hook replaces each image on the page with a short
+  "not recorded yet" note naming the file, so the strict build passes. Once any store image is
+  committed the hook leaves every link in place, and a missing image fails the build again
+  (the STORE-SHOT-016 invariant).
 
   **Invariant — The docs show the committed fastlane files themselves, never a hand-made copy.**
   The page names only the fastlane paths, and the site reaches them only through the symlink,
@@ -369,15 +385,16 @@ rewrites or records listing text or screenshots.
 ## Build checklist
 
 - [x] One screenshot test per shot, each naming its STORE-SHOT ID (STORE-SHOT-001 to
-      STORE-SHOT-004), all on one `ShowcaseFixture` with a fixed clock and zone, en-US,
+      STORE-SHOT-005, STORE-SHOT-017), all on one `ShowcaseFixture` with a fixed clock and zone, en-US,
       `w411dp-h891dp-xxhdpi`, native graphics, fixed colour schemes (STORE-SHOT-006).
 - [x] Screens are rendered through stateless composables (STORE-SHOT-006 invariant);
       `VocabularyTheme` takes the dark flag and dynamic colour as parameters, defaulting to the
       system's.
 - [x] Roborazzi's output directory is the fastlane `phoneScreenshots` folder, so verify compares
       against the committed images (STORE-SHOT-007).
-- [x] Captions are parsed from `docs/store/captions.md`; a test checks it holds exactly the four
-      shot IDs and then the feature graphic's entry (STORE-SHOT-007, STORE-GRAPHIC-003).
+- [x] Captions are parsed from `docs/store/captions.md`; a test checks it holds exactly the six
+      shot IDs and then the feature graphic's entry, and that every caption line cites defined
+      IDs (STORE-SHOT-007, STORE-GRAPHIC-003).
 - [x] The canvas is composed at density 3 (1 dp = 3 px) at exactly 1080 x 2340 px; background,
       caption and frame are drawn outside the app theme (STORE-SHOT-010 to STORE-SHOT-013,
       STORE-SHOT-011 invariant).
@@ -386,8 +403,8 @@ rewrites or records listing text or screenshots.
 - [x] `pr.yml` runs `verifyRoborazziDebug` and uploads `app/build/outputs/roborazzi/` (the actual
       and `_compare` images) when it fails; it never records (STORE-SHOT-008).
 - [x] `record-store-screenshots.yml` runs only on the `record-store-screenshots` label on a
-      same-repository pull request, commits only the store images and the exported Room schema
-      (CORE-SCHEMA-001), pushes to
+      same-repository pull request, commits only the store images, the screen gallery's images
+      (SCREENS-005) and the exported Room schema (CORE-SCHEMA-001), pushes to
       `store-screenshots/pr-<number>` and never to the pull request's branch, and always removes
       the label; the label is defined in `.github/labels.repo.yml` (STORE-SHOT-009 and its
       invariant).
@@ -396,7 +413,7 @@ rewrites or records listing text or screenshots.
       (STORE-SHOT-015).
 - [x] The comparison is skipped only while no PNG exists under the images folder, never in a
       recording run (STORE-SHOT-016 and its invariant).
-- [ ] The four screenshots, `icon.png` and `featureGraphic.png` are recorded and committed, and
+- [ ] The six screenshots, `icon.png` and `featureGraphic.png` are recorded and committed, and
       `verifyRoborazziDebug` passes against them (STORE-SHOT-007, STORE-ICON-001,
       STORE-GRAPHIC-001).
 - [x] `StoreArtTest` inflates `@mipmap/ic_launcher` and draws its background and foreground
@@ -430,10 +447,10 @@ rewrites or records listing text or screenshots.
 - [x] A Robolectric test checks that the manifest's application label is `app_name`, the
       launcher activity has no label of its own, and `app_name` equals the compiled `title.txt`
       (STORE-LIST-008 and its first invariant).
-- [ ] Store listing reviewed: the listing text in `docs/store/listing.md` still claims only
-      privacy until the feature pages exist; each feature page adds its claims
-      (STORE-LIST-003, STORE-LIST-004).
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` cites the requirements of
+      a built feature, and every `headline` page has a claim (STORE-LIST-003, STORE-LIST-004).
 - [x] `docs/store/images.md` is in the `mkdocs.yml` nav, and `hooks/store_images.py` rewrites
       the fastlane paths for that page only, with a unit test (STORE-DOCS-001).
-- [ ] The `docs/store/images` symlink and the six image links are added with the first
-      recorded images (STORE-DOCS-001, STORE-SHOT-016).
+- [x] The `docs/store/images` symlink, the folder's `.gitkeep` and the eight image links are
+      committed; the hook notes each image while no PNG is committed, with a unit test
+      (STORE-DOCS-001, STORE-SHOT-016).

@@ -42,9 +42,10 @@ Simple Vocabulary teaches you one new English word a day, at your level, and kee
 
 - Start with a short placement test of 20 questions that finds your level on a 10-level scale built from how often words are used. You can skip it, and retake it any time from Settings. <!-- PLACE-005, PLACE-010, PLACE-012, WORD-002 -->
 - Each day, guess the meaning of your word from four definitions, then see the answer with other meanings, synonyms and a tip on using it. <!-- TODAY-002, TODAY-003, TODAY-004 -->
+- Want more? Practice extra words any time; practice never changes your word of the day. <!-- TODAY-012 -->
 - Examples come from the everyday situations you choose, like work, family or food, so the words fit your own conversations. <!-- PLACE-002, TODAY-005 -->
 - Give each word a thumbs up or down, and mark the topics that aren't relevant to you. Your votes gently steer which words come next. <!-- TAG-001, TAG-002, TAG-003 -->
-- Review the words you have learned with spaced repetition, at growing intervals. <!-- REVIEW-003, REVIEW-004 -->
+- Review the words you have learned with spaced repetition, at growing intervals; a badge shows how many are due. <!-- REVIEW-003, REVIEW-004, REVIEW-005 -->
 - Follow your progress: your level over time, your streak, words learned and accuracy by level. <!-- PROG-001, PROG-003, PROG-004, PROG-005 -->
 - Get a daily reminder at the time you choose. It never gives the word away. <!-- NOTIF-003, NOTIF-006 -->
 - Back up to a file you keep, and restore it on another phone; Android's own backup and phone-to-phone transfer work too. <!-- BACKUP-003, BACKUP-005, BACKUP-010 -->

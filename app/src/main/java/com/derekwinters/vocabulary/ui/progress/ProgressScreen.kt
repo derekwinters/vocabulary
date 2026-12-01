@@ -51,7 +51,7 @@ fun ProgressTab() {
 /**
  * PROG-001: from the top, the level card (PROG-002), the level chart (PROG-003), streak
  * (PROG-004), counts (PROG-005) and accuracy by level (PROG-006), for [state] (null while
- * loading). Stateless, so the store shots draw it from the showcase fixture (STORE-SHOT-003).
+ * loading). Stateless, so the store shots draw it from the showcase fixture (STORE-SHOT-005).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

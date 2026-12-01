@@ -148,6 +148,12 @@ fun WordChoicesScreen(repository: VocabularyRepository, onOpenTrace: (Long) -> U
 fun TraceScreen(repository: VocabularyRepository, traceId: Long, onBack: () -> Unit) {
     val vm: TraceViewModel = viewModel(key = "trace-$traceId", factory = factory { TraceViewModel(repository, traceId) })
     val state by vm.state.collectAsStateWithLifecycle()
+    TraceContent(state, onBack)
+}
+
+/** WHY-003: the trace screen for [state]. Stateless, so the screen gallery and store shot can draw it. */
+@Composable
+internal fun TraceContent(state: TraceState, onBack: () -> Unit) {
     FullWindowScreen("Why this word?", onBack) { padding ->
         when (val s = state) {
             TraceState.Loading -> Unit
@@ -235,6 +241,12 @@ private fun CandidateCard(c: TraceCandidateEntity, tagLabels: Map<String, String
 fun TagWeightsScreen(repository: VocabularyRepository, clock: Clock, onOpenTag: (String) -> Unit, onBack: () -> Unit) {
     val vm: TagWeightsViewModel = viewModel(factory = factory { TagWeightsViewModel(repository) })
     val state by vm.state.collectAsStateWithLifecycle()
+    TagWeightsContent(state, clock, onOpenTag, onBack)
+}
+
+/** WHY-004: the tag weights screen for [state] (null while loading). Stateless, so the screen gallery can draw it. */
+@Composable
+internal fun TagWeightsContent(state: TagWeightsState?, clock: Clock, onOpenTag: (String) -> Unit, onBack: () -> Unit) {
     FullWindowScreen(WhyEntry.TAG_WEIGHTS.title, onBack) { padding ->
         val s = state ?: return@FullWindowScreen
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {

@@ -108,7 +108,7 @@ object FeatureGraphicSpec {
         }
     }
 
-    /** The Review tab in the dark theme (STORE-SHOT-002), behind the front phone. */
+    /** The Review tab in the dark theme (STORE-SHOT-004), behind the front phone. */
     val BACK = Phone(StoreShot.REVIEW, left = 720, top = 96, width = 250, height = 447, rotationDegrees = 6f)
 
     /** The Today tab in the light theme (STORE-SHOT-001), in front. */

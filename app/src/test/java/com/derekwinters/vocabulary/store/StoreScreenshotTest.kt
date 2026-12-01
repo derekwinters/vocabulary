@@ -34,21 +34,29 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [StoreShotDevice.SDK], qualifiers = StoreShotDevice.QUALIFIERS, application = Application::class)
 class StoreScreenshotTest : ShowcaseComposeTest() {
 
-    // STORE-SHOT-001: the Today tab with the bottom bar (HOME-001). Light.
+    // STORE-SHOT-001: the Today tab, today's word revealed (TODAY-004, HOME-001). Light.
     @Test
     fun today() = shoot(StoreShot.TODAY)
 
-    // STORE-SHOT-002: the Review tab with the bottom bar (HOME-001). Dark.
+    // STORE-SHOT-002: the Today tab, today's word as a quiz (TODAY-002, HOME-001). Dark.
+    @Test
+    fun quiz() = shoot(StoreShot.QUIZ)
+
+    // STORE-SHOT-003: a placement test question (PLACE-003, PLACE-008). Light.
+    @Test
+    fun placement() = shoot(StoreShot.PLACEMENT)
+
+    // STORE-SHOT-004: the Review tab with the due badge (REVIEW-001, REVIEW-005). Dark.
     @Test
     fun review() = shoot(StoreShot.REVIEW)
 
-    // STORE-SHOT-003: the Progress tab with the bottom bar (HOME-001). Light.
+    // STORE-SHOT-005: the Progress tab (PROG-001 to PROG-006). Light.
     @Test
     fun progress() = shoot(StoreShot.PROGRESS)
 
-    // STORE-SHOT-004: the Settings tab with the bottom bar (HOME-001). Dark.
+    // STORE-SHOT-017: why today's word was chosen, from "How it works" (WHY-003). Dark.
     @Test
-    fun settings() = shoot(StoreShot.SETTINGS)
+    fun howItWorks() = shoot(StoreShot.HOW_IT_WORKS)
 
     /**
      * Checks the caption fits (STORE-SHOT-014 invariant: a long one fails here, it is never

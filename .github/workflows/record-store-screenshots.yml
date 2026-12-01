@@ -1,13 +1,14 @@
 name: record-store-screenshots
 
 # STORE-SHOT-009 (docs/spec/store-listing.md): re-records the Google Play store images (the phone
-# screenshots, the store icon and the feature graphic, STORE-ICON-004) when a person applies the
+# screenshots, the store icon and the feature graphic, STORE-ICON-004) and the screen gallery
+# (docs/screens/, SCREENS-005 in docs/spec/screenshots.md) when a person applies the
 # `record-store-screenshots` label to a pull request from a branch of this repository. Never for a
 # fork: this job runs with a token that can push.
 #
 # Invariant: this workflow never pushes to the pull request's branch. A push made with
 # GITHUB_TOKEN starts no pr.yml run, so a commit pushed there would leave the pull request's head
-# unverified. Instead the recording is committed (the images and the exported Room schema only) onto the pull request's head and
+# unverified. Instead the recording is committed (the store images, the gallery images and the exported Room schema only) onto the pull request's head and
 # force-pushed to the bot-owned side branch `store-screenshots/pr-<number>`. A person brings that
 # commit into the pull request with their own push, which runs pr.yml (verify only) and shows the
 # new images in the pull request's diff. The side branch is deleted when the pull request closes
@@ -39,17 +40,19 @@ concurrency:
 
 jobs:
   record:
-    name: record the store images
+    name: record the store images and the screen gallery
     if: >-
       github.event.label.name == 'record-store-screenshots' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       # The only paths this workflow commits: the store images (the screenshots' folder, the
-      # store icon and the feature graphic) and the exported Room schema (CORE-SCHEMA-001).
+      # store icon and the feature graphic), the screen gallery's images (SCREENS-005) and the
+      # exported Room schema (CORE-SCHEMA-001).
       SHOTS_DIR: fastlane/metadata/android/en-US/images/phoneScreenshots
       ICON: fastlane/metadata/android/en-US/images/icon.png
       FEATURE_GRAPHIC: fastlane/metadata/android/en-US/images/featureGraphic.png
+      GALLERY_IMAGES: docs/screens/*.png
       SCHEMAS_DIR: app/schemas
       SIDE_BRANCH: store-screenshots/pr-${{ github.event.pull_request.number }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -75,18 +78,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
 
-      - name: Record the store images
+      - name: Record the store images and the screen gallery
         run: ./gradlew recordRoborazziDebug --stacktrace
 
-      # Only the store images (the phoneScreenshots folder, icon.png and featureGraphic.png) and
-      # the Room schema the build exported to app/schemas/ are committed; anything else the build
-      # touched is left out. Nothing is pushed when neither an image nor the schema changed.
+      # Only the store images (the phoneScreenshots folder, icon.png and featureGraphic.png), the
+      # gallery's PNGs in docs/screens/ (never its page) and the Room schema the build exported
+      # to app/schemas/ are committed; anything else the build touched is left out. Nothing is
+      # pushed when neither an image nor the schema changed.
       - name: Commit the images and the Room schema to the side branch
         id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          images=("$SHOTS_DIR" "$ICON" "$FEATURE_GRAPHIC")
+          # A quoted glob is a git pathspec: every PNG in docs/screens/, new or changed.
+          images=("$SHOTS_DIR" "$ICON" "$FEATURE_GRAPHIC" ":(glob)$GALLERY_IMAGES")
           paths=("${images[@]}")
           # Before the first schema is committed the folder may not exist in the index; add it
           # only when the build exported it.
@@ -95,18 +100,18 @@ jobs:
           if git diff --cached --quiet -- "${paths[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             {
-              echo "## Store images"
+              echo "## Store images and screen gallery"
               echo
               echo "Recorded on \`$HEAD_REF\` at \`$(git rev-parse --short HEAD)\`: no image and no Room schema changed, so nothing was pushed."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git commit -q -m "test(store): record the store images and the Room schema" -- "${paths[@]}"
+          git commit -q -m "test(store): record the store images, the screen gallery and the Room schema" -- "${paths[@]}"
           git push --force origin "HEAD:refs/heads/$SIDE_BRANCH"
           sha="$(git rev-parse HEAD)"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           {
-            echo "## Store images"
+            echo "## Store images and screen gallery"
             echo
             echo "Recorded commit \`$sha\` is on branch \`$SIDE_BRANCH\`, on top of \`$HEAD_REF\`."
             echo "It is not on the pull request yet. Bring it in with your own push, so pr.yml verifies it and the diff shows the images:"
