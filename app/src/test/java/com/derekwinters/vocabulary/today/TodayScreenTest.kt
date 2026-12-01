@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -23,8 +24,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.data.RepositoryTestSupport
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.answered
+import com.derekwinters.vocabulary.steering.VoteTags
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
@@ -217,6 +220,25 @@ class TodayScreenTest : ShowcaseComposeTest() {
         assertEquals(listOf(traceId), whyOpened)
         tap(WordTags.PRACTICE)
         assertEquals(1, practiceOpened)
+    }
+
+    // TODAY-004, steering.md TAG-001, TAG-004: the revealed card carries thumbs up and down; a
+    // vote is stored for the word of the day, cast from "today", and leaves the record alone.
+    @Test
+    fun theCardsThumbsVoteFromToday() {
+        show(newViewModel())
+        waitForQuiz()
+        tap(WordTags.DONT_KNOW)
+        waitForCard()
+        val answered = checkNotNull(record(today))
+
+        tap(VoteTags.UP)
+        composeRule.waitUntil(TIMEOUT) { runBlocking { db.voteDao().get(answered.wordId) } != null }
+        val vote = checkNotNull(runBlocking { db.voteDao().get(answered.wordId) })
+        assertTrue(vote.up)
+        assertEquals(VoteSource.TODAY, vote.source)
+        waitFor(hasTestTag(VoteTags.UP) and isOn())
+        assertEquals(answered, record(today))
     }
 
     // TODAY-007: when the word list failed to load, Today shows that message and nothing else.
