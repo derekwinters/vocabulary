@@ -2,6 +2,8 @@ package com.derekwinters.vocabulary.ui.settings
 
 import android.Manifest
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -79,6 +81,17 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         composeRule.waitUntil(TIMEOUT) {
             composeRule.waitForIdle()
             condition()
+        }
+
+    /**
+     * Waits until the node tagged [tag] shows [selected]. The screen re-renders from Room's
+     * profile flow, whose change notice arrives on a background thread a little after the write.
+     */
+    private fun waitUntilSelected(tag: String, selected: Boolean) =
+        composeRule.waitUntil(TIMEOUT) {
+            composeRule.waitForIdle()
+            composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes()
+                .singleOrNull()?.config?.getOrNull(SemanticsProperties.Selected) == selected
         }
 
     private fun click(item: SettingsItem) {
@@ -216,8 +229,10 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected().performClick()
         waitUntilSaved { runBlocking { repo.currentProfile().contexts } == listOf(topic.id) }
         // The saved choice is shown selected (SETTINGS-003: the current choice is selected).
+        waitUntilSelected(contextChipTag(topic.id), selected = true)
         composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsSelected().performClick()
         waitUntilSaved { runBlocking { repo.currentProfile().contexts }.isEmpty() }
+        waitUntilSelected(contextChipTag(topic.id), selected = false)
         composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected()
     }
 
