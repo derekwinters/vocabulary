@@ -20,9 +20,9 @@ import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import com.derekwinters.vocabulary.ui.why.WhyRoutes
 import com.derekwinters.vocabulary.words.TagGroup
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,8 +45,9 @@ class SettingsScreenTest : ShowcaseComposeTest() {
     private val opened = mutableListOf<String>()
     private var rescheduled = 0
 
-    @After
-    fun close() = db.close()
+    /** Closes the database after the compose rule has torn the activity and its ViewModels down. */
+    @get:Rule(order = RepositoryTestSupport.OUTSIDE_COMPOSE_RULE)
+    val closeDatabase = RepositoryTestSupport.closeAfterTest(db)
 
     private fun show() {
         runBlocking { repo.prepare() }

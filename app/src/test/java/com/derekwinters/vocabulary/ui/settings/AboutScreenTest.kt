@@ -16,7 +16,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import org.junit.After
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -40,8 +40,9 @@ class AboutScreenTest : ShowcaseComposeTest() {
     private val db = RepositoryTestSupport.database()
     private val repo = RepositoryTestSupport.repository(db, json = json)
 
-    @After
-    fun close() = db.close()
+    /** Closes the database after the compose rule has torn the activity and its ViewModels down. */
+    @get:Rule(order = RepositoryTestSupport.OUTSIDE_COMPOSE_RULE)
+    val closeDatabase = RepositoryTestSupport.closeAfterTest(db)
 
     // SETTINGS-009 invariant: the dataset credit is read from the bundled file, so a new
     // dataset's attribution shows without a code change. WORD-001: an object line is

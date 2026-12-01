@@ -12,10 +12,10 @@ import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import com.derekwinters.vocabulary.why.TraceLock
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -33,8 +33,9 @@ class WhyScreensTest : ShowcaseComposeTest() {
     private val clock = RepositoryTestSupport.clock()
     private val repo = RepositoryTestSupport.repository(db, clock)
 
-    @After
-    fun close() = db.close()
+    /** Closes the database after the compose rule has torn the activity and its ViewModels down. */
+    @get:Rule(order = RepositoryTestSupport.OUTSIDE_COMPOSE_RULE)
+    val closeDatabase = RepositoryTestSupport.closeAfterTest(db)
 
     private fun waitForText(text: String) = composeRule.waitUntil(TIMEOUT) {
         composeRule.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
