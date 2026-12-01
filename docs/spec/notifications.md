@@ -11,7 +11,8 @@ so the app needs no exact-alarm permission.
 - **NOTIF-002** Onboarding's last step (PLACE-001) shows "Get a reminder for your daily word"
   with the time (default 09:00, changeable with a time picker), "Turn on" and "Not now". "Turn
   on" enables the reminder and, on Android 13+, then asks for `POST_NOTIFICATIONS`; the
-  reminder stays enabled whatever the answer (NOTIF-009). "Not now" leaves it disabled. The
+  reminder stays enabled whatever the answer (NOTIF-009), and onboarding completes once it is
+  given. "Not now" leaves it disabled and does not save the time. The
   permission is asked nowhere else automatically.
 - **NOTIF-003** While the reminder is enabled one alarm is armed, with
   `AlarmManager.setAndAllowWhileIdle(RTC_WAKEUP, …)`, at the next local date-time strictly
