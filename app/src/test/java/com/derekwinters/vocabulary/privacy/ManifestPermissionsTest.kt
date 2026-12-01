@@ -112,8 +112,9 @@ class ManifestPermissionsTest {
         )
     }
 
-    // PRIV-004: the policy says Android's device backup covers all of the app's data. That holds
-    // only while allowBackup is "true" with no backup rules; changing either changes the policy.
+    // PRIV-004, BACKUP-010: the policy says Android's device backup covers all of the app's data.
+    // That holds only while allowBackup is "true" with no backup rules; changing either changes
+    // the policy.
     @Test
     fun backupIsAllowedWithNoBackupRules() {
         val application = parseManifest().getElementsByTagName("application").item(0) as Element

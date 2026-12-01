@@ -101,6 +101,10 @@ interface ProfileDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertIfAbsent(profile: ProfileEntity): Long
 
+    /** BACKUP-007: a restore's profile; fails rather than ignore a conflict. */
+    @Insert
+    suspend fun insert(profile: ProfileEntity)
+
     @Update
     suspend fun update(profile: ProfileEntity)
 
@@ -296,6 +300,10 @@ interface PlacementDao {
 
     @Query("DELETE FROM placements")
     suspend fun deleteAll()
+
+    /** BACKUP-007: stated, not left to the foreign key's cascade. */
+    @Query("DELETE FROM placement_questions")
+    suspend fun deleteAllQuestions()
 }
 
 /** Selection traces (SELECT-009, WHY-003). */
@@ -328,4 +336,8 @@ interface TraceDao {
 
     @Query("DELETE FROM selection_traces")
     suspend fun deleteAll()
+
+    /** BACKUP-007: stated, not left to the foreign key's cascade. */
+    @Query("DELETE FROM trace_candidates")
+    suspend fun deleteAllCandidates()
 }
