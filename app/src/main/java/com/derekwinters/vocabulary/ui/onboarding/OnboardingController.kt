@@ -40,7 +40,11 @@ data class OnboardingUi(
  * reopening the app resumes there; the test itself is never stored, so an unfinished one restarts
  * at the placement intro.
  */
-class OnboardingController(private val repository: VocabularyRepository) {
+class OnboardingController(
+    private val repository: VocabularyRepository,
+    /** NOTIF-008: re-arms the reminder alarm after it is turned on (`ReminderScheduler.reschedule`). */
+    private val rescheduleReminder: () -> Unit = {},
+) {
     private val mutex = Mutex()
     private val runner = PlacementRunner(repository)
     private val _state = MutableStateFlow(OnboardingUi())
@@ -166,7 +170,7 @@ class OnboardingController(private val repository: VocabularyRepository) {
         if (_state.value.screen != OnboardingScreen.REMINDER) return@act
         repository.setReminderTime(_state.value.reminderMinuteOfDay)
         repository.setReminderEnabled(true)
-        // TODO(#12): reschedule via ReminderScheduler (NOTIF-008).
+        rescheduleReminder()
     }
 
     /** NOTIF-002, HOME-006: "Not now", or after "Turn on": onboarding is complete. */

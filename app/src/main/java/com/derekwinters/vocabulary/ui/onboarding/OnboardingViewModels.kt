@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.VocabularyApp
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.notifications.ReminderScheduler
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -43,8 +44,8 @@ class AppStartViewModel(repository: VocabularyRepository) : ViewModel() {
  * PLACE-001: holds [OnboardingController], and with it the test in progress, across rotation.
  * Process death loses the test, which then restarts at the placement intro, as PLACE-001 allows.
  */
-class OnboardingViewModel(repository: VocabularyRepository) : ViewModel() {
-    val controller = OnboardingController(repository)
+class OnboardingViewModel(repository: VocabularyRepository, rescheduleReminder: () -> Unit = {}) : ViewModel() {
+    val controller = OnboardingController(repository, rescheduleReminder)
     val state: StateFlow<OnboardingUi> = controller.state
 
     init {
@@ -56,8 +57,12 @@ class OnboardingViewModel(repository: VocabularyRepository) : ViewModel() {
     }
 
     companion object {
-        fun factory(repository: VocabularyRepository): ViewModelProvider.Factory = viewModelFactory {
-            initializer { OnboardingViewModel(repository) }
+        /** The app's onboarding: [context]'s repository, re-arming the alarm with [ReminderScheduler]. */
+        fun factory(context: Context): ViewModelProvider.Factory {
+            val app = context.applicationContext
+            return viewModelFactory {
+                initializer { OnboardingViewModel(app.vocabularyRepository) { ReminderScheduler.reschedule(app) } }
+            }
         }
     }
 }

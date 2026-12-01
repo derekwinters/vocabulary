@@ -194,17 +194,21 @@ class OnboardingControllerTest {
         assertEquals(setOf("food"), reopen().state.value.contexts)
     }
 
-    // NOTIF-002: "Turn on" saves the time and enables the reminder; finishing completes
+    // NOTIF-002, NOTIF-008: "Turn on" saves the time, enables the reminder and re-arms it; finishing completes
     // onboarding (HOME-006), which is then never shown again.
     @Test
     fun turnOnSavesTheReminderAndFinishes() = runBlocking<Unit> {
-        val c = reopen()
+        var reschedules = 0
+        val c = OnboardingController(repo) { reschedules++ }.also { it.load() }
         c.next()
         c.next()
         c.skip()
         assertEquals(Rules.DEFAULT_REMINDER_MINUTE_OF_DAY, c.state.value.reminderMinuteOfDay)
         c.setReminderTime(7 * 60 + 30)
         c.turnOnReminder()
+        // NOTIF-008: turning the reminder on re-arms the alarm, after the setting is saved.
+        assertEquals(1, reschedules)
+        assertTrue(repo.currentProfile().reminderEnabled)
         c.finish()
         val profile = repo.currentProfile()
         assertTrue(profile.reminderEnabled)

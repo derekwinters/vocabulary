@@ -1,12 +1,6 @@
 package com.derekwinters.vocabulary.ui.onboarding
 
-import android.Manifest
-import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -42,10 +36,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.derekwinters.vocabulary.R
+import com.derekwinters.vocabulary.notifications.rememberNotificationPermissionRequester
 import com.derekwinters.vocabulary.ui.NavMotion
 import com.derekwinters.vocabulary.words.TagInfo
 import java.time.LocalTime
@@ -61,7 +55,7 @@ import java.util.Locale
 @Composable
 fun OnboardingFlow(
     onSeeEveryQuestion: ((placementId: Long) -> Unit)?,
-    viewModel: OnboardingViewModel = viewModel(factory = OnboardingViewModel.factory(LocalContext.current.vocabularyRepository)),
+    viewModel: OnboardingViewModel = viewModel(factory = OnboardingViewModel.factory(LocalContext.current)),
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
     val screen = ui.screen
@@ -195,10 +189,9 @@ private fun ReminderContent(ui: OnboardingUi, enabled: Boolean, viewModel: Onboa
     var picking by rememberSaveable { mutableStateOf(false) }
     val time = LocalTime.of(ui.reminderMinuteOfDay / 60, ui.reminderMinuteOfDay % 60)
     val timeText = formatTime(time, is24Hour)
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        // NOTIF-009: the reminder stays enabled whatever the answer.
-        viewModel.act { finish() }
-    }
+    // NOTIF-002, NOTIF-009: onboarding completes once the permission is answered, whatever the
+    // answer; the reminder stays enabled. Below Android 13, or when already granted, at once.
+    val requestPermission = rememberNotificationPermissionRequester { viewModel.act { finish() } }
 
     StepLayout(
         actions = {
@@ -206,11 +199,7 @@ private fun ReminderContent(ui: OnboardingUi, enabled: Boolean, viewModel: Onboa
                 onClick = {
                     viewModel.act {
                         turnOnReminder()
-                        if (needsNotificationPermission(context)) {
-                            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        } else {
-                            finish()
-                        }
+                        requestPermission()
                     }
                 },
                 enabled = enabled,
@@ -261,11 +250,6 @@ private fun ReminderContent(ui: OnboardingUi, enabled: Boolean, viewModel: Onboa
         )
     }
 }
-
-/** NOTIF-002: POST_NOTIFICATIONS is a runtime permission from Android 13. */
-private fun needsNotificationPermission(context: Context): Boolean =
-    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
 /** SETTINGS-005, SETTINGS-008: a time of day in the device's locale and 12/24-hour format. */
 internal fun formatTime(time: LocalTime, is24Hour: Boolean, locale: Locale = Locale.getDefault()): String {
