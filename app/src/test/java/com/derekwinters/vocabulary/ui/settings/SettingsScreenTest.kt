@@ -2,9 +2,14 @@ package com.derekwinters.vocabulary.ui.settings
 
 import android.Manifest
 import android.app.Application
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -65,6 +70,17 @@ class SettingsScreenTest : ShowcaseComposeTest() {
     private fun waitForNoTag(tag: String) =
         composeRule.waitUntil(TIMEOUT) { composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isEmpty() }
 
+    /**
+     * Waits for [condition] on data the screen's ViewModel writes. Under Robolectric, waitUntil
+     * alone only sleeps and advances Compose's clock; it never runs the main looper, where the
+     * ViewModel's coroutines resume between a read and a write. waitForIdle runs it.
+     */
+    private fun waitUntilSaved(condition: () -> Boolean) =
+        composeRule.waitUntil(TIMEOUT) {
+            composeRule.waitForIdle()
+            condition()
+        }
+
     private fun click(item: SettingsItem) {
         composeRule.onNodeWithTag(item.testTag).performScrollTo().performClick()
         composeRule.waitForIdle()
@@ -111,7 +127,7 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         click(SettingsItem.REMINDER)
         waitForNoTag(SettingsItem.REMINDER_TIME.testTag)
         assertEquals(false, runBlocking { repo.currentProfile().reminderEnabled })
-        composeRule.waitUntil(TIMEOUT) { rescheduled == 2 }
+        waitUntilSaved { rescheduled == 2 }
     }
 
     // SETTINGS-002: turning the reminder on asks for POST_NOTIFICATIONS when it is not granted
@@ -127,7 +143,13 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         assertTrue(runBlocking { repo.currentProfile().reminderEnabled })
         // NOTIF-009: while the permission is not granted, the blocked row shows under the reminder.
         waitForTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag)
-        composeRule.onNodeWithTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag).assertTextContains(OPEN_SETTINGS_LABEL)
+        // The row's text, and "Open settings" as its own button inside it (a clickable child keeps
+        // its own semantics node, so it is not merged into the row's text).
+        composeRule.onNodeWithTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag)
+            .assertTextContains(SettingsItem.NOTIFICATIONS_BLOCKED.title)
+        composeRule.onNode(hasText(OPEN_SETTINGS_LABEL) and hasAnyAncestor(hasTestTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag)))
+            .assertIsDisplayed()
+            .assertHasClickAction()
     }
 
     // SETTINGS-001: each item opens its screen; SETTINGS-005: the time opens the time picker.
@@ -175,7 +197,7 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         assertEquals(null, runBlocking { repo.currentProfile().tagResetAt })
         click(SettingsItem.RESET_TAGS)
         composeRule.onNodeWithText("Reset").performClick()
-        composeRule.waitUntil(TIMEOUT) { runBlocking { repo.currentProfile().tagResetAt } != null }
+        waitUntilSaved { runBlocking { repo.currentProfile().tagResetAt } != null }
         assertEquals(clock.instant(), runBlocking { repo.currentProfile().tagResetAt })
         composeRule.waitUntil(TIMEOUT) {
             composeRule.onAllNodes(hasText("Last reset on", substring = true)).fetchSemanticsNodes().isNotEmpty()
@@ -191,10 +213,12 @@ class SettingsScreenTest : ShowcaseComposeTest() {
             VocabularyTheme(darkTheme = false, dynamicColor = false) { ContextsScreen(repo, onBack = {}) }
         }
         waitForTag(contextChipTag(topic.id))
-        composeRule.onNodeWithTag(contextChipTag(topic.id)).performClick()
-        composeRule.waitUntil(TIMEOUT) { runBlocking { repo.currentProfile().contexts } == listOf(topic.id) }
-        composeRule.onNodeWithTag(contextChipTag(topic.id)).performClick()
-        composeRule.waitUntil(TIMEOUT) { runBlocking { repo.currentProfile().contexts }.isEmpty() }
+        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected().performClick()
+        waitUntilSaved { runBlocking { repo.currentProfile().contexts } == listOf(topic.id) }
+        // The saved choice is shown selected (SETTINGS-003: the current choice is selected).
+        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsSelected().performClick()
+        waitUntilSaved { runBlocking { repo.currentProfile().contexts }.isEmpty() }
+        composeRule.onNodeWithTag(contextChipTag(topic.id)).assertIsNotSelected()
     }
 
     private companion object {
