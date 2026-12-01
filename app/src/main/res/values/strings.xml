@@ -3,6 +3,127 @@
     <!-- STORE-LIST-008: the app's name, equal to the store title (title.txt). -->
     <string name="app_name">Simple Vocabulary</string>
 
+    <!-- Shared. -->
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dataset_failed">The word list could not be loaded. Reinstalling the app should fix this.</string>
+
+    <!-- Onboarding (PLACE-001, PLACE-002). -->
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_welcome_body">One new word a day, just above your level, with ways to use it in everyday conversation.</string>
+    <string name="onboarding_welcome_privacy">No account, no internet: everything stays on this phone.</string>
+    <string name="onboarding_contexts_title">Daily contexts</string>
+    <string name="onboarding_contexts_body">Where do you talk most? Pick any.</string>
+
+    <!-- Placement test (PLACE-001, PLACE-003 to PLACE-010). -->
+    <string name="placement_intro_title">Placement test</string>
+    <string name="placement_intro_body">%1$d quick questions, about 3 minutes.</string>
+    <string name="placement_intro_how">Pick the definition that fits each word, or tap \"I don\'t know\". Questions get harder after a right answer and easier after a wrong one.</string>
+    <string name="placement_start">Start test</string>
+    <string name="placement_skip">Skip — start at level %1$d</string>
+    <string name="placement_question_header">Question %1$d of %2$d</string>
+    <string name="placement_question_prompt">Which definition fits?</string>
+    <string name="placement_dont_know">I don\'t know</string>
+    <string name="placement_stop_title">Stop the test?</string>
+    <string name="placement_stop_text">Your answers will be discarded.</string>
+    <string name="placement_stop_confirm">Stop</string>
+    <string name="placement_stop_keep_going">Keep going</string>
+    <string name="placement_result_title">Your level</string>
+    <string name="placement_result_level">Level %1$d</string>
+    <string name="placement_result_sentence">Your daily words will be one level above this.</string>
+    <string name="placement_table_level">Level</string>
+    <string name="placement_table_asked">Asked</string>
+    <string name="placement_table_correct">Correct</string>
+    <string name="placement_table_accuracy">Accuracy</string>
+    <string name="placement_table_percent">%1$d%%</string>
+    <string name="placement_see_every_question">See every question</string>
+    <string name="placement_continue">Continue</string>
+
+    <!-- Retake (PLACE-012, SETTINGS-004). -->
+    <string name="retake_title">Placement test</string>
+    <string name="retake_confirm_title">Retake placement test</string>
+    <string name="retake_confirm_text">Retake the placement test? Your level will be replaced by the new result. Your history, votes and review are kept.</string>
+    <string name="retake_confirm_button">Retake</string>
+
+    <!-- Onboarding's reminder step (NOTIF-002). -->
+    <string name="reminder_title">Get a reminder for your daily word</string>
+    <string name="reminder_body">One notification a day, at a time you pick. It never shows the word itself.</string>
+    <string name="reminder_time_label">Reminder time</string>
+    <string name="reminder_change_time">Reminder time, %1$s. Change</string>
+    <string name="reminder_turn_on">Turn on</string>
+    <string name="reminder_not_now">Not now</string>
+
+    <!-- WORD-012, before the level names load. -->
+    <string name="level_number">Level %1$d</string>
+
+    <!-- Review tab (docs/spec/review.md). -->
+    <plurals name="review_start">
+        <item quantity="one">Review %1$d due word</item>
+        <item quantity="other">Review %1$d due words</item>
+    </plurals>
+    <string name="review_nothing_due_next">Nothing due — next review %1$s</string>
+    <string name="review_nothing_due">Nothing due</string>
+    <string name="review_nothing_yet">Nothing to review yet</string>
+    <string name="review_history_empty">Words you meet will appear here.</string>
+    <string name="review_practice">Practice</string>
+    <string name="review_result_right">Right</string>
+    <string name="review_result_wrong">Wrong</string>
+    <string name="review_result_dont_know">I didn\'t know</string>
+    <string name="review_vote_up">Thumbs up</string>
+    <string name="review_vote_down">Thumbs down</string>
+    <plurals name="review_badge_description">
+        <item quantity="one">%1$s word due for review</item>
+        <item quantity="other">%1$s words due for review</item>
+    </plurals>
+
+    <!-- Word detail (REVIEW-002). -->
+    <string name="detail_synonyms">Synonyms: %1$s</string>
+    <string name="detail_answered_on">Answered %1$s: %2$s</string>
+    <string name="detail_you_chose">You chose: %1$s</string>
+    <string name="detail_review_heading">Review</string>
+    <string name="detail_box">Box %1$d of %2$d · next review %3$s</string>
+    <string name="detail_not_in_review">Not in review</string>
+    <string name="detail_no_reviews">Not reviewed yet</string>
+    <string name="detail_review_answer">%1$s: %2$s</string>
+    <string name="detail_not_for_me">Not for me: %1$s</string>
+
+    <!-- Review session (REVIEW-004). -->
+    <string name="session_progress">Word %1$d of %2$d</string>
+    <string name="session_next">Next</string>
+    <string name="session_moved">Box %1$d · next review %2$s</string>
+    <string name="session_summary">%1$d of %2$d right</string>
+    <string name="session_done">Done</string>
+    <string name="session_nothing_due">Nothing is due for review.</string>
+    <string name="session_option_right">Right answer</string>
+    <string name="session_option_chosen">Your answer</string>
+
+    <!-- Today and practice (docs/spec/today.md). -->
+    <!-- TODAY-002 -->
+    <string name="today_quiz_header">Word of the day · Level %1$d</string>
+    <!-- TODAY-012 -->
+    <string name="practice_quiz_header">Practice · Level %1$d</string>
+    <!-- PLACE-003 -->
+    <string name="quiz_dont_know">I don\'t know</string>
+    <!-- TODAY-003 -->
+    <string name="answer_correct">Correct</string>
+    <string name="answer_wrong">Not quite</string>
+    <string name="answer_dont_know">You didn\'t know this one</string>
+    <!-- TODAY-004 -->
+    <string name="card_also_means">Also means</string>
+    <string name="card_examples">Examples</string>
+    <string name="card_use_it_today">Use it today</string>
+    <string name="card_synonyms">Synonyms</string>
+    <!-- WHY-002 -->
+    <string name="card_why">Why this word?</string>
+    <!-- TODAY-012 -->
+    <string name="card_practice">Practice another word</string>
+    <string name="practice_title">Practice</string>
+    <string name="practice_another">Another word</string>
+    <string name="practice_done">Done</string>
+    <!-- HOME-004 -->
+    <string name="navigate_back">Back</string>
+    <!-- TODAY-007, WORD-007 -->
+    <string name="word_list_unavailable">The word list could not be loaded</string>
     <!-- NOTIF-001: the notification channel's name. -->
     <string name="notification_channel_daily_word">Daily word</string>
     <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->

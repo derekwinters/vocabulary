@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NamedNavArgument
@@ -28,9 +27,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.derekwinters.vocabulary.R
+import com.derekwinters.vocabulary.today.TodayRoute
+import com.derekwinters.vocabulary.today.TodayRoutes
+import com.derekwinters.vocabulary.today.navigateIfPresent
+import com.derekwinters.vocabulary.today.practiceDestination
 import com.derekwinters.vocabulary.ui.backup.backupGraph
 import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
+import com.derekwinters.vocabulary.ui.onboarding.placementGraph
+import com.derekwinters.vocabulary.ui.review.ReviewRoutes
+import com.derekwinters.vocabulary.ui.review.ReviewTab
+import com.derekwinters.vocabulary.ui.review.rememberReviewDueCount
+import com.derekwinters.vocabulary.ui.review.reviewScreens
 import com.derekwinters.vocabulary.ui.settings.SettingsRoute
 import com.derekwinters.vocabulary.ui.settings.openFromSettings
 import com.derekwinters.vocabulary.ui.settings.settingsGraph
@@ -48,9 +55,14 @@ object Routes {
  * is the app's own; the navigation tests pass their own, so they run without the database.
  */
 interface VocabularyScreens {
-    @Composable fun Today()
+    /** [onPractice] opens practice (TODAY-012); [onWhy] a word's selection trace (WHY-002). */
+    @Composable fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit)
 
-    @Composable fun Review()
+    /** REVIEW-001; [navigate] opens a full-window screen by route (HOME-004). */
+    @Composable fun Review(navigate: (route: String) -> Unit)
+
+    /** REVIEW-005: the due count on the Review bar item's badge. */
+    @Composable fun reviewDueCount(): Int
 
     @Composable fun Progress()
 
@@ -59,15 +71,21 @@ interface VocabularyScreens {
 }
 
 /**
- * The app's screens. Each tab not built yet is a titled placeholder; Today's title is the app's
- * name and every other tab's its label (HOME-003).
+ * The app's screens. A tab not yet built is a titled placeholder; Today's title is the app's name
+ * and every other tab's its label (HOME-003).
  */
 object AppScreens : VocabularyScreens {
     @Composable
-    override fun Today() = PlaceholderScreen(stringResource(R.string.app_name))
+    override fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit) = TodayRoute(onPractice, onWhy)
 
     @Composable
-    override fun Review() = PlaceholderScreen(TopTab.REVIEW.label)
+    override fun Review(navigate: (route: String) -> Unit) = ReviewTab(
+        onStartReview = { navigate(ReviewRoutes.SESSION) },
+        onOpenWord = { navigate(ReviewRoutes.word(it)) },
+    )
+
+    @Composable
+    override fun reviewDueCount(): Int = rememberReviewDueCount()
 
     @Composable
     override fun Progress() = PlaceholderScreen(TopTab.PROGRESS.label)
@@ -109,6 +127,7 @@ private class Kept<T>(var value: T)
 fun BarScaffold(
     selected: TopTab?,
     onSelect: (TopTab) -> Unit,
+    reviewDueCount: Int = 0,
     content: @Composable (tabPadding: PaddingValues) -> Unit,
 ) {
     val slide = slidePx()
@@ -124,7 +143,7 @@ fun BarScaffold(
                 enter = NavMotion.SHARED_AXIS_BACK.enter(slide),
                 exit = NavMotion.SHARED_AXIS_FORWARD.exit(slide),
             ) {
-                VocabularyBottomBar(selected ?: lastTab.value, onSelect)
+                VocabularyBottomBar(selected ?: lastTab.value, onSelect, reviewDueCount)
             }
         },
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -149,8 +168,13 @@ fun TabPane(tabPadding: PaddingValues, content: @Composable () -> Unit) {
  * screens through this, the same frame and bar the navigation host draws.
  */
 @Composable
-fun TabScaffold(selected: TopTab, onSelect: (TopTab) -> Unit, content: @Composable () -> Unit) {
-    BarScaffold(selected, onSelect) { tabPadding -> TabPane(tabPadding, content) }
+fun TabScaffold(
+    selected: TopTab,
+    onSelect: (TopTab) -> Unit,
+    reviewDueCount: Int = 0,
+    content: @Composable () -> Unit,
+) {
+    BarScaffold(selected, onSelect, reviewDueCount) { tabPadding -> TabPane(tabPadding, content) }
 }
 
 /**
@@ -184,10 +208,12 @@ private fun NavGraphBuilder.tab(tab: TopTab, slidePx: Int, content: @Composable 
  * The app's navigation: the four tabs of HOME-001 under one bottom bar, Today first.
  * [pendingRoute] is a screen requested from outside the UI (for example a notification); it is
  * opened on top of Today and then reported back through [onPendingRouteHandled].
+ * [startDestination] is Today, or onboarding while it is not complete (HOME-006, `AppStart`).
  */
 @Composable
 fun VocabularyNavHost(
     pendingRoute: String? = null,
+    startDestination: String = Routes.TODAY,
     onPendingRouteHandled: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
     screens: VocabularyScreens = AppScreens,
@@ -195,15 +221,18 @@ fun VocabularyNavHost(
     val nav = navController
     val entry by nav.currentBackStackEntryAsState()
     val slide = slidePx()
+    // WHY-002: a word's trace; ignored while no How it works destination is registered.
+    val openWhy: (Long) -> Unit = { traceId -> nav.navigateIfPresent(TodayRoutes.whyTrace(traceId)) }
     BarScaffold(
         selected = TopTab.forRoute(entry?.destination?.route),
         onSelect = { nav.navigateToTab(it) },
+        reviewDueCount = screens.reviewDueCount(),
     ) { tabPadding ->
         // Read by each tab destination's TabPane, so the graph itself never depends on it.
         CompositionLocalProvider(LocalTabPadding provides tabPadding) {
             NavHost(
                 navController = nav,
-                startDestination = Routes.TODAY,
+                startDestination = startDestination,
                 modifier = Modifier.fillMaxSize(),
                 // HOME-005: the same motion as every destination's own, so nothing falls back to
                 // the library's cross-fade.
@@ -212,10 +241,15 @@ fun VocabularyNavHost(
                 popEnterTransition = { NavMotion.of(this, pop = true).enter(slide) },
                 popExitTransition = { NavMotion.of(this, pop = true).exit(slide) },
             ) {
-                tab(TopTab.TODAY, slide) { screens.Today() }
-                tab(TopTab.REVIEW, slide) { screens.Review() }
+                tab(TopTab.TODAY, slide) {
+                    screens.Today(onPractice = { nav.navigate(TodayRoutes.PRACTICE) { launchSingleTop = true } }, onWhy = openWhy)
+                }
+                tab(TopTab.REVIEW, slide) { screens.Review(navigate = { nav.navigate(it) }) }
                 tab(TopTab.PROGRESS, slide) { screens.Progress() }
                 tab(TopTab.SETTINGS, slide) { screens.Settings(onOpen = { nav.openFromSettings(it) }) }
+                placementGraph(nav, slide)
+                practiceDestination(slide, onDone = { nav.popBackStack(TodayRoutes.PRACTICE, inclusive = true) }, onWhy = openWhy)
+                reviewScreens(nav, slide)
                 settingsGraph(nav, slide)
                 whyGraph(nav, slide)
                 backupGraph(nav)
