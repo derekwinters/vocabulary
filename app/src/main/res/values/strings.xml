@@ -53,4 +53,10 @@
     <string name="reminder_change_time">Reminder time, %1$s. Change</string>
     <string name="reminder_turn_on">Turn on</string>
     <string name="reminder_not_now">Not now</string>
+
+    <!-- NOTIF-001: the notification channel's name. -->
+    <string name="notification_channel_daily_word">Daily word</string>
+    <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->
+    <string name="notification_daily_title">Word of the day</string>
+    <string name="notification_daily_text">Your word of the day is ready — level %1$d</string>
 </resources>
