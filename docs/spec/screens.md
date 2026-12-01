@@ -47,7 +47,9 @@ owner's other Simple apps.
   other with shared axis X.
 
   **Invariant — No tab is reachable before onboarding is complete,** and onboarding is never
-  shown again after it is complete (a retake is PLACE-012, not onboarding).
+  shown again after it is complete (a retake is PLACE-012, not onboarding). The one exception is
+  a restore that replaces the data with a backup whose onboarding is not done (BACKUP-008):
+  routing follows the restored step at once, with no cold start.
 - **HOME-007** Every screen works in portrait at phone width with system font scale up to 200%
   without clipped text, and every interactive element has a content description or label.
 

@@ -46,12 +46,22 @@ class StartRoutingTest {
         )
     }
 
-    // HOME-006 invariant: onboarding is never shown again once the tabs have been shown.
+    // HOME-006 invariant: once the tabs are shown, they stay while the step is done, and neither
+    // a profile not read nor the word list's state takes them away.
     @Test
-    fun neverReturnsToOnboardingOnceMainIsShown() {
-        (steps + null).forEach { step ->
-            assertEquals("step $step", AppStartState.MAIN, StartRouting.start(ready, step, mainShown = true))
-        }
+    fun theTabsStayWhileOnboardingIsDone() {
+        assertEquals(AppStartState.MAIN, StartRouting.start(ready, OnboardingStep.DONE, mainShown = true))
+        assertEquals(AppStartState.MAIN, StartRouting.start(ready, null, mainShown = true))
+        assertEquals(AppStartState.MAIN, StartRouting.start(DatasetState.Loading, null, mainShown = true))
+        assertEquals(AppStartState.MAIN, StartRouting.start(DatasetState.Failed(emptyList()), null, mainShown = true))
+    }
+
+    // backup.md BACKUP-008, HOME-006: a restore of a backup whose onboarding is not done stores
+    // the first step; onboarding then opens at once, with no cold start.
+    @Test
+    fun aRestoredUnfinishedOnboardingReopensIt() {
+        assertEquals(AppStartState.ONBOARDING, StartRouting.start(ready, OnboardingStep.WELCOME, mainShown = true))
+        assertEquals(OnboardingScreen.WELCOME, StartRouting.resumeScreen(OnboardingStep.WELCOME))
     }
 
     // PLACE-001: reopening resumes at the step reached; an unfinished test is stored as the

@@ -361,13 +361,15 @@ class VocabularyRepository(
      * answer is stored once (a second answer changes nothing and returns a null update), the level
      * score and level are updated with a level event, and the word enters review in box 1 unless
      * it already has a review state. Cancelling a showing reminder is the caller's job (TODAY-006).
+     * Null, changing nothing, when no record has [recordId] any more: a restore replaced every
+     * record (BACKUP-007, TODAY-013), and the caller re-reads its word from the database.
      */
-    suspend fun answerWord(recordId: Long, chosenOption: Int?): AnswerResult {
+    suspend fun answerWord(recordId: Long, chosenOption: Int?): AnswerResult? {
         prepare()
         val now = clock.instant()
         val today = today()
         return db.withTransaction {
-            val record = checkNotNull(db.wordRecordDao().byId(recordId)) { "no word record $recordId" }
+            val record = db.wordRecordDao().byId(recordId) ?: return@withTransaction null
             if (record.answered) return@withTransaction AnswerResult(record, null)
             require(chosenOption == null || chosenOption in record.options.indices) { "no option $chosenOption" }
             val correct = chosenOption == record.correctOption

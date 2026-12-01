@@ -72,6 +72,16 @@ own life, and a tip for using it in conversation. Each answer nudges the user's 
   adaptation, votes, review and words learned, and not for the streak (PROG-003). Practice
   words have no daily limit.
 
+- **TODAY-013** Today reads the word of the day by its date from the database, never by a
+  record it remembered, so whatever replaces the day's record (a restore, BACKUP-008) shows at
+  once. If the shown date has no word, today's is chosen (SELECT-007); a quiz kept from a past
+  date (TODAY-011) whose record is gone moves on to today, and no word is chosen for a past
+  date. Answering a record that no longer exists stores nothing and does not fail; Today then
+  shows the day's current word.
+
+  **Invariant — Today never holds a word record id across a restore.** The id answered is
+  always the one of the record shown now for the date.
+
 ## Build checklist
 
 - [x] Example ranking is pure and unit tested (TODAY-005); `SelectionEngine` has no reference
@@ -84,5 +94,7 @@ own life, and a tip for using it in conversation. Each answer nudges the user's 
       the clock past midnight shows a new quiz (TODAY-001, TODAY-011).
 - [x] The answer row is written once; a second answer for the same date is rejected
       (TODAY-002).
+- [x] Robolectric test: a restore removes the shown quiz's record; Today chooses again and the
+      answer is stored, with no crash; answering a missing record changes nothing (TODAY-013).
 - [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

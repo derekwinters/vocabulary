@@ -66,11 +66,11 @@ class RepositoryUseCasesTest {
     @Test
     fun answerIsStoredOnce() = runBlocking<Unit> {
         val record = repo.todayWord()!!
-        val first = repo.answerWord(record.id, record.correctOption)
+        val first = checkNotNull(repo.answerWord(record.id, record.correctOption))
         assertNotNull(first.levelUpdate)
         assertEquals(true, first.record.correct)
         assertEquals(record.correctOption, first.record.chosenOption)
-        val second = repo.answerWord(record.id, null)
+        val second = checkNotNull(repo.answerWord(record.id, null))
         assertNull(second.levelUpdate)
         assertEquals(first.record, second.record)
         assertEquals(1, db.levelEventDao().all().size)
@@ -81,6 +81,19 @@ class RepositoryUseCasesTest {
         val state = db.reviewDao().state(record.wordId)!!
         assertEquals(1, state.box)
         assertEquals(today.plusDays(1), state.dueDate)
+    }
+
+    // today.md TODAY-013: answering a record that no longer exists (a restore replaced every
+    // record, backup.md BACKUP-007) changes nothing and returns null instead of throwing.
+    @Test
+    fun answeringAMissingRecordChangesNothing() = runBlocking<Unit> {
+        val record = repo.todayWord()!!
+        val profile = repo.currentProfile()
+        assertNull(repo.answerWord(record.id + 1000, record.correctOption))
+        assertEquals(listOf(record), db.wordRecordDao().all())
+        assertTrue(db.levelEventDao().all().isEmpty())
+        assertNull(db.reviewDao().state(record.wordId))
+        assertEquals(profile, repo.currentProfile())
     }
 
     // today.md TODAY-012: practice words take purposes practice-1, practice-2, … and never change
@@ -95,7 +108,7 @@ class RepositoryUseCasesTest {
         assertEquals(WordRecordKind.PRACTICE, p1.kind)
         assertEquals(3, setOf(daily.wordId, p1.wordId, p2.wordId).size)
         assertEquals(daily, repo.todayWord())
-        val answered = repo.answerWord(p1.id, null)
+        val answered = checkNotNull(repo.answerWord(p1.id, null))
         assertEquals(LevelEventSource.PRACTICE, db.levelEventDao().all().single().source)
         assertEquals(false, answered.record.correct)
     }
