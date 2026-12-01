@@ -22,9 +22,9 @@ owner's other Simple apps.
   name, with no back arrow.
 - **HOME-004** Full-window screens cover the whole window with no bar and a back arrow: word
   detail (REVIEW-002), review session (REVIEW-004), practice (TODAY-012), daily contexts
-  (SETTINGS-003), placement retake (PLACE-012), backup preview (BACKUP-006), How it works and
-  its pages (WHY-001 to WHY-006), About (SETTINGS-009). Back returns to the tab that opened
-  them.
+  (SETTINGS-003), placement retake (PLACE-012), back up to a file (BACKUP-004), restore from a
+  file and its preview (BACKUP-005, BACKUP-006), How it works and its pages (WHY-001 to
+  WHY-006), About (SETTINGS-009). Back returns to the tab that opened them.
 - **HOME-005** Navigation motion matches Simple Stretch: 300 ms in all, the outgoing
   fade taking the first 35% (105 ms) and the incoming fade the rest (195 ms):
   - **Tab to tab**: Material **fade through** (outgoing fades out; incoming fades in while

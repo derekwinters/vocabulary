@@ -10,7 +10,6 @@ own everyday conversation. Everything stays on your phone.
 - **Private by design**: no account, no ads and no internet access. The app's only permissions
   are notifications and re-arming its reminder after a restart
   ([privacy specification](spec/privacy.md), [privacy policy](privacy.md)).
-
 - **Settings**: the daily reminder and its time, your daily contexts, retaking the placement
   test, resetting tag preferences, backup and restore, and About with the word list's credits and
   every licence ([settings specification](spec/settings.md)).
@@ -18,9 +17,14 @@ own everyday conversation. Everything stays on your phone.
   (with the full draw and its top candidates), the tag weights and the votes behind them, every
   level change, every placement question, and the rules with the numbers the code uses. A word's
   reasoning stays locked until you answer it ([transparency specification](spec/transparency.md)).
+- **Backup**: "Back up to a file" in Settings saves everything (your level, words, answers,
+  votes, review and settings, and optionally the reasoning behind each word) to one JSON file
+  wherever you choose; "Restore from a file" shows what the file holds and, once you confirm,
+  replaces everything on the phone with it. No storage permission is needed. Android's own
+  device backup and phone-to-phone transfer carry the app's data too
+  ([backup specification](spec/backup.md)).
 
-The placement test, the daily word, reviews and tags, notifications and backups are being built;
-each is described here and in the [specification](spec/README.md) as it lands.
+Every behaviour is described in the [specification](spec/README.md).
 
 ## Word data
 
