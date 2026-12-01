@@ -249,7 +249,7 @@ fun VocabularyNavHost(
                 tab(TopTab.SETTINGS, slide) { screens.Settings(onOpen = { nav.openFromSettings(it) }) }
                 placementGraph(nav, slide)
                 practiceDestination(slide, onDone = { nav.popBackStack(TodayRoutes.PRACTICE, inclusive = true) }, onWhy = openWhy)
-                reviewScreens(nav, slide)
+                reviewScreens(nav, slide, onWhy = openWhy)
                 settingsGraph(nav, slide)
                 whyGraph(nav, slide)
                 backupGraph(nav)
