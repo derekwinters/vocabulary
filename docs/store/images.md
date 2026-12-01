@@ -1,13 +1,13 @@
 # Store images
 
-The images of the Google Play listing, as committed: the five phone screenshots in listing order,
+The images of the Google Play listing, as committed: the six phone screenshots in listing order,
 the store icon and the feature graphic. They are the files under
 `fastlane/metadata/android/en-US/images/` themselves, linked by their real paths (on the docs
 site, through a symlink to the same folder), so a re-recording updates this page with no extra
 step (STORE-DOCS-001). How each image is made is in the
 [store listing specification](../spec/store-listing.md); the screenshot captions and the feature
 graphic's text are in [Store screenshot captions](captions.md). Every screen of the app, beyond
-these five, is on [Screens](../screens/index.md).
+these six, is on [Screens](../screens/index.md).
 
 The images are rendered by the store screenshot tests and committed when a person asks for a
 recording (the `record-store-screenshots` label on a pull request, or
@@ -35,6 +35,10 @@ note in place of each image (STORE-SHOT-016).
 ### 5. Progress (STORE-SHOT-005)
 
 ![Progress screenshot](../../fastlane/metadata/android/en-US/images/phoneScreenshots/5_progress.png)
+
+### 6. How it works (STORE-SHOT-017)
+
+![How it works screenshot](../../fastlane/metadata/android/en-US/images/phoneScreenshots/6_how_it_works.png)
 
 ## Store icon (STORE-ICON-001)
 

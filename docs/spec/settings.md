@@ -34,7 +34,8 @@ stored in Room (BACKUP-007) and applies at once; there is no Save button.
   line verbatim (WORD-001); the statement "Word frequencies from wordfreq 3.1 by Robyn Speer
   (CC BY-SA 4.0), which includes data derived from SUBTLEX and OpenSubtitles. Definitions from
   Open English WordNet 2024 (CC BY 4.0), based on Princeton WordNet 3.0 (WordNet License). The
-  word list is shared under CC BY-SA 4.0."; the app's own licence; and the licences of the bundled open-source libraries. Links
+  word list is shared under CC BY-SA 4.0."; the app's own licence (no open-source licence is
+  granted for the app's own code, docs/licenses.md); and the licences of the bundled open-source libraries. Links
   open in the user's browser; the app itself makes no connection (PRIV-001).
 
   **Invariant — The dataset credit is always reachable in the app.** It is read from the
@@ -43,9 +44,10 @@ stored in Room (BACKUP-007) and applies at once; there is no Save button.
 
 ## Build checklist
 
-- [ ] Robolectric test: every SETTINGS-001 item is present, labelled, in order, and opens its
-      screen or dialog.
-- [ ] Reminder time hidden while the reminder is off (SETTINGS-001).
-- [ ] About shows the bundled file's `attribution` lines (SETTINGS-009 invariant).
-- [ ] Store listing reviewed: this page is `store: omit`, and any claim in
+- [x] Robolectric test: every SETTINGS-001 item is present, labelled, in order, and opens its
+      screen or dialog (`SettingsScreenTest`).
+- [x] Reminder time hidden while the reminder is off (SETTINGS-001).
+- [x] About shows the bundled file's `attribution` lines (SETTINGS-009 invariant;
+      `AboutScreenTest` loads a word list whose credit no code knows).
+- [x] Store listing reviewed: this page is `store: omit`, and any claim in
       `docs/store/listing.md` that cites it is still true (STORE-LIST-002, STORE-LIST-003).

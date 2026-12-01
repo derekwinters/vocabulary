@@ -218,3 +218,83 @@ Streak, counts and accuracy by level (PROG-004 to PROG-006).
 | Light | Dark |
 | --- | --- |
 | ![Progress tab, end, light](progress-tab-end-light.png) | ![Progress tab, end, dark](progress-tab-end-dark.png) |
+
+## Settings
+
+The Settings tab and the screens it opens (SETTINGS-001 to SETTINGS-009).
+
+### Settings tab
+
+Every setting with its current value (SETTINGS-001).
+
+| Light | Dark |
+| --- | --- |
+| ![Settings tab, light](settings-tab-light.png) | ![Settings tab, dark](settings-tab-dark.png) |
+
+### Settings tab, end
+
+Your data, How it works and About (SETTINGS-001).
+
+| Light | Dark |
+| --- | --- |
+| ![Settings tab, end, light](settings-tab-end-light.png) | ![Settings tab, end, dark](settings-tab-end-dark.png) |
+
+### Retaking the placement test
+
+The confirmation before a retake (PLACE-012, SETTINGS-004).
+
+| Light | Dark |
+| --- | --- |
+| ![Retaking the placement test, light](settings-retake-dialog-light.png) | ![Retaking the placement test, dark](settings-retake-dialog-dark.png) |
+
+### Resetting tag preferences
+
+The confirmation before a reset (TAG-005, SETTINGS-004).
+
+| Light | Dark |
+| --- | --- |
+| ![Resetting tag preferences, light](settings-reset-tags-dialog-light.png) | ![Resetting tag preferences, dark](settings-reset-tags-dialog-dark.png) |
+
+### About and licences
+
+The version, the word list's licence and attribution, and the libraries (SETTINGS-009).
+
+| Light | Dark |
+| --- | --- |
+| ![About and licences, light](about-light.png) | ![About and licences, dark](about-dark.png) |
+
+## How it works
+
+The transparency screens (WHY-001 to WHY-006).
+
+### How it works
+
+The five entries (WHY-001).
+
+| Light | Dark |
+| --- | --- |
+| ![How it works, light](how-it-works-light.png) | ![How it works, dark](how-it-works-dark.png) |
+
+### Why this word?
+
+Today's selection trace: the facts and the top candidates (WHY-003).
+
+| Light | Dark |
+| --- | --- |
+| ![Why this word?, light](why-trace-light.png) | ![Why this word?, dark](why-trace-dark.png) |
+
+### Tag weights
+
+Every tag's weight from the counted votes (WHY-004).
+
+| Light | Dark |
+| --- | --- |
+| ![Tag weights, light](why-tag-weights-light.png) | ![Tag weights, dark](why-tag-weights-dark.png) |
+
+### The rules
+
+The formulas and constants in use (WHY-006).
+
+| Light | Dark |
+| --- | --- |
+| ![The rules, light](why-rules-light.png) | ![The rules, dark](why-rules-dark.png) |

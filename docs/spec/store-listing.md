@@ -11,7 +11,7 @@ from this repository; they are recorded in [Play Console listing details](../sto
 The phone screenshots are rendered from the app's own screens on the JVM (Robolectric, through
 Roborazzi), never captured by hand from a device, so they change only when the screens or the
 captions do, and every change is reviewed as an image diff in a pull request (STORE-SHOT-001 to
-STORE-SHOT-016). The same showcase data and recording also draw every screen of the app into the
+STORE-SHOT-017). The same showcase data and recording also draw every screen of the app into the
 [screen gallery](screenshots.md) (SCREENS-001 to SCREENS-007). The store icon and the feature graphic are rendered the same way, the icon from
 the app's own launcher icon resources and the graphic from the same showcase screens as the
 shots, and reviewed the same way (STORE-ICON-001 to STORE-ICON-005, STORE-GRAPHIC-001 to
@@ -45,6 +45,10 @@ edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window scr
 - **STORE-SHOT-005** The Progress tab (HOME-001), light. Level 6 (score 6.3) after a placement
   at level 5 two months earlier and one step up since, a 12-day streak (longest 21), 48 words
   learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
+- **STORE-SHOT-017** "Why this word?", dark: today's trace from "How it works" (WHY-003): why
+  "exuberant" was drawn, with the trace's facts and its top candidates, each tag weighted by
+  the showcase user's votes (TAG-003). A full-window screen, with no bar. (Shot 6; its ID
+  follows STORE-SHOT-016 because STORE-SHOT-006 to STORE-SHOT-016 were already taken.)
 
 ## Inputs
 
@@ -67,9 +71,9 @@ edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window scr
   through its stateless content composable with state the fixture built.
 - **STORE-SHOT-007** The images are PNGs in `fastlane/metadata/android/en-US/images/phoneScreenshots/`
   (fastlane supply's layout), named in listing order: `1_today.png`, `2_quiz.png`,
-  `3_placement.png`, `4_review.png`, `5_progress.png`. Their caption text lives only in
-  [docs/store/captions.md](../store/captions.md), one entry per shot ID (STORE-SHOT-001 to
-  STORE-SHOT-005), which the screenshot test reads. The file's only other entry is the feature
+  `3_placement.png`, `4_review.png`, `5_progress.png`, `6_how_it_works.png`. Their caption
+  text lives only in [docs/store/captions.md](../store/captions.md), one entry per shot ID
+  (STORE-SHOT-001 to STORE-SHOT-005, STORE-SHOT-017), which the screenshot test reads. The file's only other entry is the feature
   graphic's text (STORE-GRAPHIC-003). A caption's two lines are claims, like the feature
   graphic's: each ends with one `<!-- ID, ID -->` tag naming the requirements it rests on, and a
   test fails on a missing tag or on a cited ID that is undefined or retired (the rule of
@@ -349,7 +353,7 @@ rewrites or records listing text or screenshots.
 ## Shown in the docs
 
 - **STORE-DOCS-001** The documentation has a "Store images" page in the site's nav,
-  `docs/store/images.md`, that shows the listing's seven images inline: the five phone
+  `docs/store/images.md`, that shows the listing's eight images inline: the six phone
   screenshots of STORE-SHOT-007 in listing order, the store icon (STORE-ICON-001) and the
   feature graphic (STORE-GRAPHIC-001). It shows them both on github.com and on the MkDocs site:
   - The page links each image by its real path relative to the page,
@@ -381,14 +385,14 @@ rewrites or records listing text or screenshots.
 ## Build checklist
 
 - [x] One screenshot test per shot, each naming its STORE-SHOT ID (STORE-SHOT-001 to
-      STORE-SHOT-005), all on one `ShowcaseFixture` with a fixed clock and zone, en-US,
+      STORE-SHOT-005, STORE-SHOT-017), all on one `ShowcaseFixture` with a fixed clock and zone, en-US,
       `w411dp-h891dp-xxhdpi`, native graphics, fixed colour schemes (STORE-SHOT-006).
 - [x] Screens are rendered through stateless composables (STORE-SHOT-006 invariant);
       `VocabularyTheme` takes the dark flag and dynamic colour as parameters, defaulting to the
       system's.
 - [x] Roborazzi's output directory is the fastlane `phoneScreenshots` folder, so verify compares
       against the committed images (STORE-SHOT-007).
-- [x] Captions are parsed from `docs/store/captions.md`; a test checks it holds exactly the five
+- [x] Captions are parsed from `docs/store/captions.md`; a test checks it holds exactly the six
       shot IDs and then the feature graphic's entry, and that every caption line cites defined
       IDs (STORE-SHOT-007, STORE-GRAPHIC-003).
 - [x] The canvas is composed at density 3 (1 dp = 3 px) at exactly 1080 x 2340 px; background,
@@ -409,7 +413,7 @@ rewrites or records listing text or screenshots.
       (STORE-SHOT-015).
 - [x] The comparison is skipped only while no PNG exists under the images folder, never in a
       recording run (STORE-SHOT-016 and its invariant).
-- [ ] The five screenshots, `icon.png` and `featureGraphic.png` are recorded and committed, and
+- [ ] The six screenshots, `icon.png` and `featureGraphic.png` are recorded and committed, and
       `verifyRoborazziDebug` passes against them (STORE-SHOT-007, STORE-ICON-001,
       STORE-GRAPHIC-001).
 - [x] `StoreArtTest` inflates `@mipmap/ic_launcher` and draws its background and foreground
@@ -447,6 +451,6 @@ rewrites or records listing text or screenshots.
       a built feature, and every `headline` page has a claim (STORE-LIST-003, STORE-LIST-004).
 - [x] `docs/store/images.md` is in the `mkdocs.yml` nav, and `hooks/store_images.py` rewrites
       the fastlane paths for that page only, with a unit test (STORE-DOCS-001).
-- [x] The `docs/store/images` symlink, the folder's `.gitkeep` and the seven image links are
+- [x] The `docs/store/images` symlink, the folder's `.gitkeep` and the eight image links are
       committed; the hook notes each image while no PNG is committed, with a unit test
       (STORE-DOCS-001, STORE-SHOT-016).

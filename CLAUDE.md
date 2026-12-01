@@ -7,7 +7,7 @@ feedback, fully offline. See docs/index.md for features and docs/spec/ for behav
 ## Rules
 
 1. **Spec before code.** Behaviour lives in `docs/spec/` with requirement IDs (PLACE-, WORD-,
-   SELECT-, TODAY-, REVIEW-, TAG-, PROG-, NOTIF-, BACKUP-, SETTINGS-, WHY-, HOME-, PRIV-, STORE-;
+   SELECT-, TODAY-, REVIEW-, TAG-, PROG-, NOTIF-, BACKUP-, SETTINGS-, WHY-, HOME-, PRIV-, STORE-, SCREENS-;
    CORE- for cross-cutting rules such as CORE-CLOCK-001). Change the spec page first, then the
    code. Unit tests reference the IDs they cover in comments. Where a behaviour could be built technically-correct-but-wrong, the
    spec states a bold `**Invariant — …**` sentence; each spec page keeps a short "Build checklist".
@@ -76,6 +76,11 @@ feedback, fully offline. See docs/index.md for features and docs/spec/ for behav
   commit into the PR with your own push so `pr.yml` verifies it), or run
   `./gradlew recordRoborazziDebug` locally on Linux with JDK 17. Either way the images reach
   `main` only through the PR diff.
+- The screen gallery (docs/spec/screenshots.md) renders every screen and state, light and dark,
+  from the same `ShowcaseFixture` into `docs/screens/<screen>-light.png` / `-dark.png`
+  (`ScreenGalleryTest`), verified by the same `verifyRoborazziDebug` run and recorded by the same
+  label; a new screen or state adds a `GalleryScreen` entry and its row on
+  `docs/screens/index.md` (`ScreenGalleryPageTest` checks they match).
 - Store listing text is hand-written in `docs/store/listing.md`, each claim citing spec IDs; after
   editing it run `python3 .github/scripts/store_listing.py` and commit the generated
   `fastlane/metadata/android/en-US/*.txt` (CI runs it with `--check`; docs/spec/store-listing.md).

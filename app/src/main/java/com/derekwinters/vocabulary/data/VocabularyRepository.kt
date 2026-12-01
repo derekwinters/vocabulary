@@ -745,6 +745,9 @@ class VocabularyRepository(
     /** WHY-003: selection traces, newest first. */
     val traces: Flow<List<SelectionTraceEntity>> = db.traceDao().observeNewestFirst()
 
+    /** WHY-002: every word of the day and practice word, so a trace's answered state can be checked. */
+    val wordRecords: Flow<List<WordRecordEntity>> = db.wordRecordDao().observeAll()
+
     suspend fun trace(traceId: Long): SelectionTraceEntity? = db.traceDao().trace(traceId)
 
     /** WHY-003: a trace's top ten candidates plus the chosen word, by pool rank. */

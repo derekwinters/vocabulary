@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.store
 
+import com.derekwinters.vocabulary.data.DatasetInfoEntity
 import com.derekwinters.vocabulary.data.HistoryItem
 import com.derekwinters.vocabulary.data.LevelEventSource
 import com.derekwinters.vocabulary.data.ProgressStats
@@ -7,6 +8,13 @@ import com.derekwinters.vocabulary.data.ReviewAnswerEntity
 import com.derekwinters.vocabulary.data.ReviewOutcome
 import com.derekwinters.vocabulary.data.ReviewQuestion
 import com.derekwinters.vocabulary.data.ReviewStateEntity
+import com.derekwinters.vocabulary.data.SelectionTraceEntity
+import com.derekwinters.vocabulary.data.TagWeightRow
+import com.derekwinters.vocabulary.data.TraceCandidateEntity
+import com.derekwinters.vocabulary.selection.TagWeightUse
+import com.derekwinters.vocabulary.steering.TagWeights
+import com.derekwinters.vocabulary.ui.why.TagWeightsState
+import com.derekwinters.vocabulary.ui.why.TraceState
 import com.derekwinters.vocabulary.data.VoteEntity
 import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
@@ -19,7 +27,6 @@ import com.derekwinters.vocabulary.rules.Rules
 import com.derekwinters.vocabulary.selection.Quiz
 import com.derekwinters.vocabulary.steering.VoteRowUi
 import com.derekwinters.vocabulary.steering.VoteRows
-import com.derekwinters.vocabulary.today.ExampleRanking
 import com.derekwinters.vocabulary.today.TodayCards
 import com.derekwinters.vocabulary.today.WordUiState
 import com.derekwinters.vocabulary.ui.onboarding.PlacementQuestionUi
@@ -31,6 +38,7 @@ import com.derekwinters.vocabulary.ui.review.ReviewModels
 import com.derekwinters.vocabulary.ui.review.ReviewSessionState
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
 import com.derekwinters.vocabulary.ui.review.WordDetailState
+import com.derekwinters.vocabulary.ui.settings.SettingsUiState
 import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.LevelInfo
 import com.derekwinters.vocabulary.words.TagGroup
@@ -413,11 +421,8 @@ object ShowcaseFixture {
 
     /** REVIEW-002: yesterday's word, reviewed right this morning. */
     val wordDetail = WordDetailState(
-        record = hospitableRecord,
-        word = hospitable,
-        levels = levels.associateBy { it.level },
-        tagLabels = tags.associate { it.id to it.label },
-        examples = ExampleRanking.rank(hospitable.examples, contexts),
+        date = hospitableRecord.date,
+        card = TodayCards.card(hospitableRecord, hospitable, levels, tags, contexts),
         reviewState = reviewState(hospitable, box = 2, due = today.plusDays(3), entered = today.minusDays(1)),
         reviewAnswers = listOf(
             ReviewAnswerEntity(
@@ -434,8 +439,148 @@ object ShowcaseFixture {
                 dueAfter = today.plusDays(3),
             ),
         ),
-        vote = null,
     )
+
+    // ---- How it works (WHY-001 to WHY-006) -------------------------------------------------
+
+    /**
+     * TAG-003: the counted votes per tag, as up and down counts: the showcase user's thumbs up
+     * lean towards emotions, social and casual words; "work" was marked not relevant twice.
+     */
+    private val voteCounts: Map<String, Pair<Int, Int>> = mapOf(
+        "casual" to (4 to 0),
+        "emotions" to (3 to 0),
+        "social" to (2 to 0),
+        "entertainment" to (2 to 0),
+        "family" to (1 to 0),
+        "travel" to (1 to 0),
+        "sports" to (0 to 1),
+        "money" to (0 to 1),
+        "work" to (0 to 2),
+    )
+
+    /** TAG-003: each voted tag's weight, by the app's own formula. */
+    private val tagWeights: Map<String, Double> =
+        voteCounts.mapValues { (_, c) -> TagWeights.weight(c.first, c.second) }
+
+    /** WHY-004: every tag, heaviest first (ties by label). */
+    val tagWeightsState = TagWeightsState(
+        rows = tags.map { tag ->
+            val (ups, downs) = voteCounts[tag.id] ?: (0 to 0)
+            TagWeightRow(tag, TagWeights.weight(ups, downs), ups, downs)
+        }.sortedWith(compareByDescending<TagWeightRow> { it.weight }.thenBy { it.tag.label }),
+        resetAt = null,
+    )
+
+    /** SELECT-004: the level-7 pool words the trace lists, with their tags, as in the word list. */
+    private val traceWords: List<Pair<String, List<String>>> = listOf(
+        "exuberant" to listOf("emotions", "social", "casual"),
+        "likable" to listOf("social", "casual"),
+        "bossy" to listOf("family", "social", "casual"),
+        "elated" to listOf("emotions", "casual"),
+        "perky" to listOf("emotions", "casual"),
+        "exasperated" to listOf("emotions", "casual"),
+        "melodramatic" to listOf("emotions", "entertainment", "casual"),
+        "empathetic" to listOf("emotions", "relationships", "casual"),
+        "apologetic" to listOf("communication", "emotions", "casual"),
+        "mesmerizing" to listOf("entertainment", "arts", "casual"),
+    )
+
+    /** SELECT-009: the pool's score sum and size, for the probabilities and the facts. */
+    private const val POOL_SIZE = 731
+    private const val SCORE_SUM = 512.3718
+
+    /**
+     * WHY-003, SELECT-004: the candidates of today's trace, scored by the SELECT-004 formula
+     * from the weights above (levelFit 1 at the target level, novelty 1 for words never shown),
+     * highest first.
+     */
+    private val traceCandidates: List<TraceCandidateEntity> = traceWords
+        .map { (word, wordTags) ->
+            val uses = wordTags.map { TagWeightUse(it, tagWeights[it] ?: 1.0) }
+            val tagFactor = Math.pow(uses.fold(1.0) { acc, u -> acc * u.weight }, 1.0 / uses.size)
+            Triple(word, uses, tagFactor)
+        }
+        .sortedWith(compareByDescending<Triple<String, List<TagWeightUse>, Double>> { it.third }.thenBy { it.first })
+        .mapIndexed { index, (word, uses, tagFactor) ->
+            TraceCandidateEntity(
+                id = index + 1L,
+                traceId = 12,
+                poolRank = index + 1,
+                wordId = word,
+                word = word,
+                pos = "adjective",
+                wordLevel = 7,
+                definition = "",
+                levelFit = 1.0,
+                tags = uses,
+                tagFactor = tagFactor,
+                noveltyFactor = 1.0,
+                score = tagFactor,
+                probability = tagFactor / SCORE_SUM,
+                chosen = word == exuberant.id,
+            )
+        }
+
+    /** WHY-003: why "exuberant" was today's word. */
+    val trace: TraceState = TraceState.Shown(
+        trace = SelectionTraceEntity(
+            id = 12,
+            date = today,
+            purpose = Rules.PURPOSE_DAILY,
+            at = at(today, 0, 1),
+            algorithmVersion = Rules.SELECTION_ALGORITHM_VERSION,
+            level = 6,
+            levelScore = 6.3,
+            targetLevel = 7,
+            rangeMin = 6,
+            rangeMax = 8,
+            poolSize = POOL_SIZE,
+            poolExhausted = false,
+            seed = 7_340_215_118_902_331_457L,
+            r = 0.218406,
+            scoreSum = SCORE_SUM,
+            tagWeights = tagWeights,
+            chosenWordId = exuberant.id,
+            chosenWord = exuberant.word,
+            chosenPos = exuberant.pos,
+            chosenLevel = exuberant.level,
+            chosenDefinition = exuberant.definition,
+        ),
+        candidates = traceCandidates,
+        tagLabels = tags.associate { it.id to it.label },
+    )
+
+    // ---- Settings (SETTINGS-001 to SETTINGS-009) -------------------------------------------
+
+    /** SETTINGS-001: the Settings tab, its subtitles formatted as en-US shows them (SETTINGS-008). */
+    val settings = SettingsUiState(
+        reminderEnabled = true,
+        reminderTime = "9:00 AM",
+        notificationsBlocked = false,
+        contexts = "Entertainment, Family, Social",
+        level = "Level 6 · B2",
+        tagReset = "Every tag at equal weight until you vote",
+        versionName = VERSION_NAME,
+    )
+
+    /** TAG-001: yesterday's word has no vote yet. */
+    val wordDetailVoteRow: VoteRowUi = VoteRows.ui(null, hospitable.tags, tags)
+
+    /** SETTINGS-009: the bundled word list's version, licence and attribution, as seeded. */
+    val datasetInfo = DatasetInfoEntity(
+        datasetVersion = "2026.12.01",
+        schemaVersion = 1,
+        license = "CC BY-SA 4.0",
+        attribution = listOf(
+            "wordfreq · CC BY-SA 4.0 · Word frequencies (Zipf scale, wordfreq 3.1.1 by Robyn Speer) used to assign levels. · https://github.com/rspeer/wordfreq",
+            "Open English WordNet 2024 · CC BY 4.0 · Definitions, parts of speech, synonyms, word forms and pronunciations; some definitions edited. · https://github.com/globalwordnet/english-wordnet",
+            "Princeton WordNet 3.0 · WordNet 3.0 License · Open English WordNet is derived from Princeton WordNet. WordNet 3.0 Copyright 2006 by Princeton University. · https://wordnet.princeton.edu/",
+        ),
+    )
+
+    /** SETTINGS-009: the version the About screen shows. */
+    const val VERSION_NAME = "0.1.0"
 
     // ---- Progress (PROG-001 to PROG-006) ----------------------------------------------------
 

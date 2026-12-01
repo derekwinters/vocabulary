@@ -28,6 +28,11 @@ Google Play listing.
     `review-session-question`, `review-session-answered` and `review-session-done` (REVIEW-004),
     `word-detail` and `word-detail-end` (REVIEW-002).
   - **Progress:** `progress-tab` and `progress-tab-end` (PROG-001 to PROG-006).
+  - **Settings:** `settings-tab` and `settings-tab-end` (SETTINGS-001),
+    `settings-retake-dialog` (PLACE-012, SETTINGS-004), `settings-reset-tags-dialog` (TAG-005,
+    SETTINGS-004), `about` (SETTINGS-009).
+  - **How it works:** `how-it-works` (WHY-001), `why-trace` (WHY-003), `why-tag-weights`
+    (WHY-004), `why-rules` (WHY-006).
 
   A screen whose content runs below the fold has a second image, `<screen>-end`, with its
   vertical scroll at its end. A screen built later adds its states here, to the enum and to the
@@ -101,5 +106,5 @@ Google Play listing.
       `ScreenGalleryPageTest`; `hooks/screen_gallery.py` has unit tests (SCREENS-007).
 - [ ] The gallery is recorded and committed, and `verifyRoborazziDebug` passes against it
       (SCREENS-004).
-- [ ] The Settings tab, its screens and "How it works" are added to the gallery when they are
-      built (SCREENS-001).
+- [ ] The backup and restore screens (BACKUP-003 to BACKUP-008) are added to the gallery when
+      they are built (SCREENS-001).

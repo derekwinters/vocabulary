@@ -11,7 +11,7 @@ class CaptionsFileTest {
     // STORE-SHOT-007 / STORE-GRAPHIC-003: docs/store/captions.md holds exactly one entry per
     // shot, in listing order, then the feature graphic's text, and nothing else.
     @Test
-    fun captionFileHasTheFiveShotIdsThenTheFeatureGraphic() {
+    fun captionFileHasTheSixShotIdsThenTheFeatureGraphic() {
         val ids = Captions.load().map { it.id }
         assertEquals(
             listOf(
@@ -20,6 +20,7 @@ class CaptionsFileTest {
                 "STORE-SHOT-003",
                 "STORE-SHOT-004",
                 "STORE-SHOT-005",
+                "STORE-SHOT-017",
                 "STORE-GRAPHIC-003",
             ),
             ids,

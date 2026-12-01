@@ -45,6 +45,12 @@ Headline: Watch your vocabulary grow <!-- PROG-001 -->
 
 Supporting: Your level over time, streak and accuracy. <!-- PROG-003, PROG-004, PROG-006 -->
 
+## STORE-SHOT-017
+
+Headline: See why each word was chosen <!-- WHY-002, WHY-003 -->
+
+Supporting: Every score and tag weight, in plain words. <!-- WHY-003, WHY-004 -->
+
 ## STORE-GRAPHIC-003
 
 Headline: A vocabulary app that stays on your phone <!-- PRIV-001, PRIV-002 -->

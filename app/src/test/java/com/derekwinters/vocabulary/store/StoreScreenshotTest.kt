@@ -54,6 +54,10 @@ class StoreScreenshotTest : ShowcaseComposeTest() {
     @Test
     fun progress() = shoot(StoreShot.PROGRESS)
 
+    // STORE-SHOT-017: why today's word was chosen, from "How it works" (WHY-003). Dark.
+    @Test
+    fun howItWorks() = shoot(StoreShot.HOW_IT_WORKS)
+
     /**
      * Checks the caption fits (STORE-SHOT-014 invariant: a long one fails here, it is never
      * shrunk), composes the shot with its screen in the shot's fixed theme, dynamic colour off

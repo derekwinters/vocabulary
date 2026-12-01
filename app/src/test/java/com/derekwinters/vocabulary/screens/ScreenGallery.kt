@@ -5,6 +5,7 @@ package com.derekwinters.vocabulary.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import com.derekwinters.vocabulary.steering.NotRelevantSheet
+import com.derekwinters.vocabulary.steering.ResetTagPreferencesDialog
 import com.derekwinters.vocabulary.store.ShowcaseFixture
 import com.derekwinters.vocabulary.store.ShowcaseFullWindow
 import com.derekwinters.vocabulary.store.ShowcaseReview
@@ -20,12 +21,19 @@ import com.derekwinters.vocabulary.ui.onboarding.PlacementIntroContent
 import com.derekwinters.vocabulary.ui.onboarding.PlacementQuestionContent
 import com.derekwinters.vocabulary.ui.onboarding.PlacementResultContent
 import com.derekwinters.vocabulary.ui.onboarding.ReminderStepContent
+import com.derekwinters.vocabulary.ui.onboarding.RetakePlacementDialog
 import com.derekwinters.vocabulary.ui.onboarding.StopTestDialog
 import com.derekwinters.vocabulary.ui.onboarding.WelcomeContent
 import com.derekwinters.vocabulary.ui.progress.ChartRange
 import com.derekwinters.vocabulary.ui.progress.ProgressContent
 import com.derekwinters.vocabulary.ui.review.ReviewSessionContent
 import com.derekwinters.vocabulary.ui.review.WordDetailContent
+import com.derekwinters.vocabulary.ui.settings.AboutContent
+import com.derekwinters.vocabulary.ui.settings.SettingsContent
+import com.derekwinters.vocabulary.ui.why.HowItWorksScreen
+import com.derekwinters.vocabulary.ui.why.RulesScreen
+import com.derekwinters.vocabulary.ui.why.TagWeightsContent
+import com.derekwinters.vocabulary.ui.why.TraceContent
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.roborazziSystemPropertyTaskType
 import org.junit.Assume.assumeTrue
@@ -37,6 +45,8 @@ enum class GalleryArea(val title: String) {
     TODAY("Today and practice"),
     REVIEW("Review"),
     PROGRESS("Progress"),
+    SETTINGS("Settings"),
+    HOW_IT_WORKS("How it works"),
 }
 
 /** SCREENS-001: each image is drawn twice, in the app's fixed light and dark colour schemes. */
@@ -78,6 +88,17 @@ enum class GalleryScreen(val stem: String, val area: GalleryArea, val scrollToEn
 
     PROGRESS_TAB("progress-tab", GalleryArea.PROGRESS),
     PROGRESS_TAB_END("progress-tab-end", GalleryArea.PROGRESS, scrollToEnd = true),
+
+    SETTINGS_TAB("settings-tab", GalleryArea.SETTINGS),
+    SETTINGS_TAB_END("settings-tab-end", GalleryArea.SETTINGS, scrollToEnd = true),
+    SETTINGS_RETAKE("settings-retake-dialog", GalleryArea.SETTINGS),
+    SETTINGS_RESET_TAGS("settings-reset-tags-dialog", GalleryArea.SETTINGS),
+    ABOUT("about", GalleryArea.SETTINGS),
+
+    HOW_IT_WORKS("how-it-works", GalleryArea.HOW_IT_WORKS),
+    WHY_TRACE("why-trace", GalleryArea.HOW_IT_WORKS),
+    WHY_TAG_WEIGHTS("why-tag-weights", GalleryArea.HOW_IT_WORKS),
+    WHY_RULES("why-rules", GalleryArea.HOW_IT_WORKS),
     ;
 
     fun fileName(theme: GalleryTheme): String = "$stem-${theme.suffix}.png"
@@ -138,12 +159,33 @@ fun GalleryContent(screen: GalleryScreen) {
             ReviewSessionContent(fixture.reviewSessionAnswered, onAnswer = {}, onNext = {}, onClose = {})
         GalleryScreen.REVIEW_SESSION_DONE ->
             ReviewSessionContent(fixture.reviewSessionDone, onAnswer = {}, onNext = {}, onClose = {})
-        GalleryScreen.WORD_DETAIL, GalleryScreen.WORD_DETAIL_END ->
-            WordDetailContent(fixture.wordDetail, onBack = {}, onThumb = {}, onOpenWhy = {})
+        GalleryScreen.WORD_DETAIL, GalleryScreen.WORD_DETAIL_END -> WordDetailContent(
+            fixture.wordDetail,
+            onBack = {},
+            onWhy = {},
+            voteRow = { ShowcaseVoteRow(fixture.wordDetailVoteRow) },
+        )
 
         GalleryScreen.PROGRESS_TAB, GalleryScreen.PROGRESS_TAB_END -> ShowcaseTab(TopTab.PROGRESS) {
             ProgressContent(fixture.progress, ChartRange.DEFAULT, onRange = {})
         }
+
+        GalleryScreen.SETTINGS_TAB, GalleryScreen.SETTINGS_TAB_END ->
+            ShowcaseTab(TopTab.SETTINGS) { SettingsContent(fixture.settings) }
+        GalleryScreen.SETTINGS_RETAKE -> {
+            ShowcaseTab(TopTab.SETTINGS) { SettingsContent(fixture.settings) }
+            RetakePlacementDialog(onConfirm = {}, onDismiss = {})
+        }
+        GalleryScreen.SETTINGS_RESET_TAGS -> {
+            ShowcaseTab(TopTab.SETTINGS) { SettingsContent(fixture.settings) }
+            ResetTagPreferencesDialog(onConfirm = {}, onDismiss = {})
+        }
+        GalleryScreen.ABOUT -> AboutContent(ShowcaseFixture.VERSION_NAME, fixture.datasetInfo, onBack = {})
+
+        GalleryScreen.HOW_IT_WORKS -> HowItWorksScreen(onOpen = {}, onBack = {})
+        GalleryScreen.WHY_TRACE -> TraceContent(fixture.trace, onBack = {})
+        GalleryScreen.WHY_TAG_WEIGHTS -> TagWeightsContent(fixture.tagWeightsState, fixture.clock, onOpenTag = {}, onBack = {})
+        GalleryScreen.WHY_RULES -> RulesScreen(onBack = {})
     }
 }
 

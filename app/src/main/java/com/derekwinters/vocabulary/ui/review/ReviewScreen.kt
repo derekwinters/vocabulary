@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +42,6 @@ import com.derekwinters.vocabulary.data.HistoryItem
 import com.derekwinters.vocabulary.data.VoteEntity
 import com.derekwinters.vocabulary.data.isPractice
 import com.derekwinters.vocabulary.ui.TopTab
-import com.derekwinters.vocabulary.ui.icons.VoteIcons
 import com.derekwinters.vocabulary.words.LevelInfo
 
 /** REVIEW-001: the Review tab, fed by [ReviewTabViewModel]. */
@@ -179,10 +179,11 @@ internal fun ResultMark(result: HistoryResult) {
 private fun VoteMark(vote: VoteEntity?) {
     if (vote == null) return
     Icon(
-        if (vote.up) Icons.Filled.ThumbUp else VoteIcons.ThumbDownFilled,
-        contentDescription = stringResource(if (vote.up) R.string.review_vote_up else R.string.review_vote_down),
+        Icons.Filled.ThumbUp,
+        contentDescription = stringResource(if (vote.up) R.string.vote_up else R.string.vote_down),
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.size(20.dp),
+        // Thumbs down is thumbs up turned half a circle, as the vote row draws it (TAG-001).
+        modifier = Modifier.size(20.dp).rotate(if (vote.up) 0f else 180f),
     )
 }
 
