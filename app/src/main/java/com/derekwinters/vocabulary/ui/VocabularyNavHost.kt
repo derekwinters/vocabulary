@@ -36,6 +36,7 @@ import com.derekwinters.vocabulary.ui.review.ReviewRoutes
 import com.derekwinters.vocabulary.ui.review.ReviewTab
 import com.derekwinters.vocabulary.ui.review.rememberReviewDueCount
 import com.derekwinters.vocabulary.ui.review.reviewScreens
+import com.derekwinters.vocabulary.ui.progress.ProgressTab
 
 object Routes {
     const val TODAY = "today"
@@ -81,7 +82,7 @@ object AppScreens : VocabularyScreens {
     override fun reviewDueCount(): Int = rememberReviewDueCount()
 
     @Composable
-    override fun Progress() = PlaceholderScreen(TopTab.PROGRESS.label)
+    override fun Progress() = ProgressTab()
 
     @Composable
     override fun Settings() = PlaceholderScreen(TopTab.SETTINGS.label)
