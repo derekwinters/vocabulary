@@ -1,0 +1,92 @@
+# Hand-maintained blocklist: words never offered by the app, regardless of
+# what WordNet says about them. One lowercase word per line; '#' starts a
+# comment. This complements the automatic definition-marker filter in
+# wordlist_lib.is_offensive_definition() and exists for vulgar words, slurs,
+# and words whose dominant everyday meaning is sexual, hateful or crude even
+# when WordNet's first sense is innocent.
+#
+# Matching (wordlist_lib.is_blocked): a plain entry blocks the word and its
+# regular inflections ("fuck" also blocks "fucking"). An entry starting with
+# '*' blocks every word that contains it ("*shit" blocks "bullshit").
+
+# Substring blocks for the strongest profanity and slurs
+*fuck
+*shit
+*cunt
+*nigg
+*whore
+*slut
+
+# Profanity and crude terms
+arse
+arsehole
+ass
+asshole
+bastard
+bitch
+bollocks
+boner
+bugger
+bullshit
+butt
+cock
+crap
+cunt
+damn
+dick
+dildo
+douche
+fag
+faggot
+fuck
+goddamn
+hell
+horny
+jerkoff
+nigger
+nigga
+orgasm
+piss
+porn
+prick
+pussy
+retard
+retarded
+screw
+shit
+slut
+spic
+tit
+tits
+titty
+twat
+wank
+wanker
+whore
+
+# Slurs and dehumanising terms whose WordNet senses are not always marked
+chink
+coon
+dyke
+gook
+gyp
+gypsy
+honky
+kike
+negro
+paki
+queer
+redskin
+spook
+tranny
+wetback
+wop
+
+# Violence/self-harm topics unsuitable as a cheerful "word of the day"
+genocide
+lynch
+massacre
+rape
+rapist
+suicide
+torture

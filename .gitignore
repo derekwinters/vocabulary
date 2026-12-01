@@ -25,3 +25,8 @@ __pycache__/
 
 # MkDocs build output
 site/
+
+# Word-list pipeline caches
+tools/wordlist/.cache/
+*.py[cod]
+.pytest_cache/
