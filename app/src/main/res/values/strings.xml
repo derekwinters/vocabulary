@@ -142,4 +142,28 @@
     <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->
     <string name="notification_daily_title">Word of the day</string>
     <string name="notification_daily_text">Your word of the day is ready — level %1$d</string>
+    <!-- Progress tab (docs/spec/progress.md). -->
+    <string name="progress_score">score %1$.1f</string>
+    <string name="progress_next_change">Level can change from %1$s</string>
+    <string name="progress_chart_title">Your level</string>
+    <string name="progress_range_30">30 days</string>
+    <string name="progress_range_90">90 days</string>
+    <string name="progress_range_all">All</string>
+    <string name="progress_chart_start">Your level history starts here.</string>
+    <string name="progress_chart_legend">Circled points are placement tests.</string>
+    <string name="progress_chart_description">Level chart: %1$s</string>
+    <string name="progress_chart_point">level %1$d on %2$s</string>
+    <string name="progress_chart_point_marked">level %1$d on %2$s, placement test</string>
+    <string name="progress_streak_title">Streak</string>
+    <plurals name="progress_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="progress_longest">Longest: %1$s</string>
+    <string name="progress_words_learned">Words learned</string>
+    <string name="progress_mastered">Mastered</string>
+    <string name="progress_due">Due for review</string>
+    <string name="progress_accuracy_title">Accuracy by level</string>
+    <string name="progress_accuracy_row">%1$d of %2$d · %3$d%%</string>
+    <string name="progress_accuracy_empty">Answer words to see your accuracy.</string>
 </resources>

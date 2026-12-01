@@ -1,13 +1,19 @@
 package com.derekwinters.vocabulary.store
 
 import com.derekwinters.vocabulary.data.HistoryItem
+import com.derekwinters.vocabulary.data.LevelEventSource
+import com.derekwinters.vocabulary.data.ProgressStats
 import com.derekwinters.vocabulary.data.VoteEntity
 import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.WordRecordKind
+import com.derekwinters.vocabulary.progress.AccuracyRow
+import com.derekwinters.vocabulary.progress.LevelEventPoint
+import com.derekwinters.vocabulary.progress.ProgressMath
 import com.derekwinters.vocabulary.rules.Rules
 import com.derekwinters.vocabulary.today.TodayCards
 import com.derekwinters.vocabulary.today.WordUiState
+import com.derekwinters.vocabulary.ui.progress.ProgressTabState
 import com.derekwinters.vocabulary.ui.review.ReviewButton
 import com.derekwinters.vocabulary.ui.review.ReviewModels
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
@@ -198,4 +204,32 @@ object ShowcaseFixture {
         tagReset = "Every tag at equal weight until you vote",
         versionName = "0.1.0",
     )
+
+    /**
+     * STORE-SHOT-003: level 6 (score 6.3) after a placement at level 5 two months ago and one
+     * step up since, a 12-day streak (longest 21), 48 words learned, accuracy for levels 5 to 7.
+     * The chart points come from level events through ProgressMath, as in the app (PROG-003).
+     */
+    val progress: ProgressTabState by lazy {
+        val events = listOf(
+            LevelEventPoint(today.minusDays(60), LevelEventSource.PLACEMENT, levelBefore = 4, levelAfter = 5),
+            LevelEventPoint(today.minusDays(40), LevelEventSource.DAILY, levelBefore = 5, levelAfter = 5),
+            LevelEventPoint(today.minusDays(23), LevelEventSource.DAILY, levelBefore = 5, levelAfter = 6),
+        )
+        ProgressTabState(
+            stats = ProgressStats(
+                level = 6,
+                levelScore = 6.3,
+                nextChangeDate = null,
+                currentStreak = 12,
+                longestStreak = 21,
+                wordsLearned = 48,
+                mastered = 9,
+                dueForReview = REVIEW_DUE,
+                accuracy = listOf(AccuracyRow(5, 14, 13), AccuracyRow(6, 25, 19), AccuracyRow(7, 9, 5)),
+                levelPoints = ProgressMath.levelPoints(events, currentLevel = 6, today = today),
+            ),
+            levels = levels.associateBy { it.level },
+        )
+    }
 }

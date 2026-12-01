@@ -35,6 +35,8 @@ import com.derekwinters.vocabulary.today.navigateIfPresent
 import com.derekwinters.vocabulary.ui.review.ReviewButton
 import com.derekwinters.vocabulary.ui.review.ReviewContent
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
+import com.derekwinters.vocabulary.ui.progress.ChartRange
+import com.derekwinters.vocabulary.ui.progress.ProgressContent
 import com.derekwinters.vocabulary.ui.settings.SettingsContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.Assert.assertEquals
@@ -75,8 +77,10 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         @Composable
         override fun reviewDueCount(): Int = 0
 
+        // The Progress tab reads the database, so it is drawn here while loading (PROG-001).
         @Composable
-        override fun Progress() = Screen(TopTab.PROGRESS.route) { AppScreens.Progress() }
+        override fun Progress() =
+            Screen(TopTab.PROGRESS.route) { ProgressContent(null, ChartRange.DEFAULT, onRange = {}) }
 
         @Composable
         // The real Settings tab needs VocabularyApp's database; its stateless content, on the

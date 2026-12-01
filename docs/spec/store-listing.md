@@ -37,7 +37,9 @@ on it.
   (REVIEW-001) over a history of three days:
   today's word of the day answered right with a thumbs up, a practice word answered wrong with
   a thumbs down, and earlier words with each result and no vote.
-- **STORE-SHOT-003** The Progress tab (HOME-001). Light theme.
+- **STORE-SHOT-003** The Progress tab (HOME-001). Light theme. Level 6 (score 6.3) after a
+  placement at level 5 two months earlier and one step up since, a 12-day streak (longest 21),
+  48 words learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
 - **STORE-SHOT-004** The Settings tab (HOME-001). Dark theme.
 
 ## Inputs

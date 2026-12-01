@@ -32,12 +32,12 @@ import com.derekwinters.vocabulary.today.TodayRoutes
 import com.derekwinters.vocabulary.today.navigateIfPresent
 import com.derekwinters.vocabulary.today.practiceDestination
 import com.derekwinters.vocabulary.ui.backup.backupGraph
-import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
 import com.derekwinters.vocabulary.ui.onboarding.placementGraph
 import com.derekwinters.vocabulary.ui.review.ReviewRoutes
 import com.derekwinters.vocabulary.ui.review.ReviewTab
 import com.derekwinters.vocabulary.ui.review.rememberReviewDueCount
 import com.derekwinters.vocabulary.ui.review.reviewScreens
+import com.derekwinters.vocabulary.ui.progress.ProgressTab
 import com.derekwinters.vocabulary.ui.settings.SettingsRoute
 import com.derekwinters.vocabulary.ui.settings.openFromSettings
 import com.derekwinters.vocabulary.ui.settings.settingsGraph
@@ -88,7 +88,7 @@ object AppScreens : VocabularyScreens {
     override fun reviewDueCount(): Int = rememberReviewDueCount()
 
     @Composable
-    override fun Progress() = PlaceholderScreen(TopTab.PROGRESS.label)
+    override fun Progress() = ProgressTab()
 
     @Composable
     override fun Settings(onOpen: (route: String) -> Unit) = SettingsRoute(onOpen)
