@@ -6,10 +6,21 @@
  * higher version always has a higher code. Anything the scheme cannot represent is rejected with
  * an [IllegalArgumentException], which fails the build: the code is never wrapped, clamped or
  * truncated into some other number.
+ *
+ * One exception: the pre-release placeholder [PLACEHOLDER_VERSION_NAME] ("0.0.0", the version
+ * before release-please's first release) is code 1, not 0, because Android requires a positive
+ * versionCode. It is never released, so it never needs to be lower than a real release's code;
+ * the first release, 0.1.0, is 100.
  */
 object VersionCode {
     /** Google Play's largest allowed versionCode. */
     const val PLAY_MAX_CODE = 2_100_000_000L
+
+    /** The version name before the first release; never released (docs/adr/0003). */
+    const val PLACEHOLDER_VERSION_NAME = "0.0.0"
+
+    /** [PLACEHOLDER_VERSION_NAME]'s code: the formula's 0 is not a valid versionCode. */
+    const val PLACEHOLDER_CODE = 1
 
     /** The largest minor or patch this scheme can hold without colliding with the next field. */
     const val MAX_MINOR_OR_PATCH = 99L
@@ -18,6 +29,7 @@ object VersionCode {
     private val VERSION_NAME = Regex("""(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)""")
 
     fun fromVersionName(versionName: String): Int {
+        if (versionName == PLACEHOLDER_VERSION_NAME) return PLACEHOLDER_CODE
         val match = VERSION_NAME.matchEntire(versionName)
             ?: throw IllegalArgumentException(
                 "Version name \"$versionName\" is not MAJOR.MINOR.PATCH (digits only, no leading " +

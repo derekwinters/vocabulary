@@ -26,7 +26,7 @@ versionCode = major * 10000 + minor * 100 + patch
 
 | Version | Code |
 | --- | --- |
-| 0.0.0 | 0 (the version before the first release; never released) |
+| 0.0.0 | 1 (the pre-release placeholder; the one special case, see below) |
 | 0.1.0 | 100 (the first release) |
 | 0.2.0 | 200 |
 | 0.99.99 | 9999 |
@@ -44,6 +44,12 @@ versionCode = major * 10000 + minor * 100 + patch
   fails the build; it never produces some other, smaller code. Under the caps the scheme is
   strictly increasing: a higher version always has a higher code, including across a carry
   (0.2.99 → 299 < 0.3.0 → 300; 0.99.99 → 9999 < 1.0.0 → 10000).
+- **The pre-release placeholder.** `VERSION_NAME` is 0.0.0 until release-please's first release
+  (0.1.0). The formula gives it 0, which Android rejects ("versionCode ... should be a positive
+  integer"), so `VersionCode` maps exactly `0.0.0` to code 1 and nothing else. 0.0.0 is never
+  released, so its code never has to order against a real release's; it is still below 0.1.0's
+  100. (0.0.1 would also be code 1, but release-please never produces a 0.0.x release here, since
+  its first release is 0.1.0.)
 - **Escape hatch.** If a minor or patch ever needs to pass 99, switch to
   `major * 1000000 + minor * 1000 + patch` (caps 999). That switch is always safe: for every
   version the new code is at least the old one (with minor and patch at most 99, the difference is
@@ -99,7 +105,8 @@ the previous release's.
   Play. Checking Play itself needs a Play Developer API credential, which would come with
   automated upload. Until then, **every Play upload should be a GitHub release asset.**
 - The first release, 0.1.0, is code 100. Builds of the unreleased 0.0.0 (pull requests before the
-  first release) carry code 0; none of them is ever uploaded.
+  first release) carry code 1; none of them is ever uploaded. The guard passes the first release
+  with a notice, since there is no earlier release to compare with.
 - Minor and patch stop at 99 until the escape hatch is taken; the build says so rather than
   publishing a wrong code.
 - Pre-release versions (`0.1.0-beta`) cannot be built; release-please is configured for plain

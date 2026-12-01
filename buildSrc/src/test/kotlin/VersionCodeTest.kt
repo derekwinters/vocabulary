@@ -65,7 +65,16 @@ class VersionCodeTest {
         for (name in listOf("0.03.0", "00.3.0", "0.3.00", "01.0.0")) {
             assertRejected(name, "MAJOR.MINOR.PATCH")
         }
-        assertEquals(0, VersionCode.fromVersionName("0.0.0"))
+    }
+
+    // The pre-release placeholder 0.0.0 is code 1, since Android rejects a versionCode of 0; it is
+    // the only special case, and the first release, 0.1.0, is still 100 and higher.
+    @Test
+    fun `the pre-release placeholder 0_0_0 is code 1 and below the first release`() {
+        assertEquals(1, VersionCode.fromVersionName("0.0.0"))
+        assertEquals(100, VersionCode.fromVersionName("0.1.0"))
+        assertTrue(VersionCode.fromVersionName("0.0.0") < VersionCode.fromVersionName("0.1.0"))
+        assertEquals(2, VersionCode.fromVersionName("0.0.2"))
     }
 
     @Test
