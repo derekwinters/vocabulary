@@ -1,0 +1,4 @@
+Simple Vocabulary keeps everything you do in it on your phone.
+
+- No account, no ads and no internet access: the app never goes online, so it never sends anything you record anywhere itself.
+- The only permission it asks you for is to show notifications.
