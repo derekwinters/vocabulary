@@ -106,6 +106,8 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         click(SettingsItem.REMINDER)
         waitForTag(SettingsItem.REMINDER_TIME.testTag)
         assertTrue(runBlocking { repo.currentProfile().reminderEnabled })
+        // NOTIF-009: granted and enabled, so no blocked row.
+        assertTrue(composeRule.onAllNodesWithTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag).fetchSemanticsNodes().isEmpty())
         click(SettingsItem.REMINDER)
         waitForNoTag(SettingsItem.REMINDER_TIME.testTag)
         assertEquals(false, runBlocking { repo.currentProfile().reminderEnabled })
@@ -113,7 +115,8 @@ class SettingsScreenTest : ShowcaseComposeTest() {
     }
 
     // SETTINGS-002: turning the reminder on asks for POST_NOTIFICATIONS when it is not granted
-    // (Android 13+); the reminder stays on whatever the answer (NOTIF-002).
+    // (Android 13+); the reminder stays on whatever the answer (NOTIF-002), and NOTIF-009's
+    // blocked row shows.
     @Test
     fun turningTheReminderOnAsksForThePermission() {
         show()
@@ -122,6 +125,9 @@ class SettingsScreenTest : ShowcaseComposeTest() {
         val asked = shadowOf(composeRule.activity).lastRequestedPermission
         assertTrue(asked != null && Manifest.permission.POST_NOTIFICATIONS in asked.requestedPermissions)
         assertTrue(runBlocking { repo.currentProfile().reminderEnabled })
+        // NOTIF-009: while the permission is not granted, the blocked row shows under the reminder.
+        waitForTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag)
+        composeRule.onNodeWithTag(SettingsItem.NOTIFICATIONS_BLOCKED.testTag).assertTextContains(OPEN_SETTINGS_LABEL)
     }
 
     // SETTINGS-001: each item opens its screen; SETTINGS-005: the time opens the time picker.

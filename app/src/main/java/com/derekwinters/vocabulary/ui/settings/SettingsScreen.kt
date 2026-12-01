@@ -1,8 +1,6 @@
 package com.derekwinters.vocabulary.ui.settings
 
 import android.content.Context
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,6 +44,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.notifications.ReminderNotifications
+import com.derekwinters.vocabulary.notifications.rememberNotificationPermissionRequester
 import com.derekwinters.vocabulary.ui.TopTab
 import com.derekwinters.vocabulary.ui.backup.BackupRoutes
 import com.derekwinters.vocabulary.ui.why.WhyRoutes
@@ -229,12 +229,12 @@ fun SettingsScreen(
     )
     val data by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var blocked by remember { mutableStateOf(notificationsBlocked(context)) }
+    var blocked by remember { mutableStateOf(ReminderNotifications.notificationsBlocked(context)) }
     // NOTIF-009: re-checked on resume.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { blocked = notificationsBlocked(context) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { blocked = ReminderNotifications.notificationsBlocked(context) }
     // SETTINGS-002: the answer only changes whether the blocked row shows; the reminder stays on.
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        blocked = notificationsBlocked(context)
+    val requestPermission = rememberNotificationPermissionRequester {
+        blocked = ReminderNotifications.notificationsBlocked(context)
     }
     var dialog by rememberSaveable { mutableStateOf(SettingsDialog.NONE) }
 
@@ -245,11 +245,10 @@ fun SettingsScreen(
         SettingsActions(
             onReminderChange = { on ->
                 vm.setReminderEnabled(on)
-                // SETTINGS-002: asked when turned on here and not granted; if the system no longer
-                // shows the prompt, the result is a denial and the blocked row shows (NOTIF-009).
-                if (on && needsNotificationPermission(context)) {
-                    permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                }
+                // SETTINGS-002: asked when turned on here and not granted (Android 13+); if the
+                // system no longer shows the prompt, the result is a denial and the blocked row
+                // shows (NOTIF-009).
+                if (on) requestPermission()
             },
             onReminderTimeClick = { dialog = SettingsDialog.TIME },
             onOpenNotificationSettings = { openAppNotificationSettings(context) },
