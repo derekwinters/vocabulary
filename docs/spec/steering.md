@@ -40,11 +40,11 @@ which words are drawn (SELECT-004), slowly and never to zero.
 
 ## Build checklist
 
-- [ ] `TagWeights.compute(votes, resetAt)` is pure and unit tested: the TAG-003 examples, cap,
+- [x] `TagWeights.compute(votes, resetAt)` is pure and unit tested: the TAG-003 examples, cap,
       floor, untagged down vote, reset cut-off (TAG-003, TAG-005).
-- [ ] A test casts, changes and clears votes in random orders and checks the weights equal a
+- [x] A test casts, changes and clears votes in random orders and checks the weights equal a
       fresh computation from the final votes (TAG-003 invariant).
-- [ ] No stored column holds a tag weight; weights are derived on read (TAG-003 invariant).
+- [x] No stored column holds a tag weight; weights are derived on read (TAG-003 invariant).
 - [ ] Robolectric test: thumbs down opens the sheet with the word's tags; Done saves the chosen
       tags (TAG-002).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is

@@ -12,7 +12,7 @@ moved, their streak, how many words they have met, and how well they do at each 
   to one decimal ("score 6.3"), and the next possible change, "Level can change from *date*"
   when the weekly limit holds (TODAY-009).
 - **PROG-003** The level chart is a step line of the level *L* over time, one point per level
-  event that changed *L* plus today, y axis 1 to 10, x axis dates, with "30 days / 90 days /
+  event that changed *L* or came from placement, a retake, a skip or a restore, plus today, y axis 1 to 10, x axis dates, with "30 days / 90 days /
   All" (default 90 days). Placement and retake points are marked. With one point it shows the
   single level and "Your level history starts here."
 - **PROG-004** **Streak** = the number of consecutive local dates, ending today if today's word
@@ -31,9 +31,9 @@ moved, their streak, how many words they have met, and how well they do at each 
 
 ## Build checklist
 
-- [ ] Streak and longest streak are pure functions of answered dates and today, unit tested for
+- [x] Streak and longest streak are pure functions of answered dates and today, unit tested for
       today unanswered, gaps and a single day (PROG-004 invariant).
-- [ ] Level chart points come from level events only (PROG-003).
-- [ ] Accuracy groups by the snapshot level (PROG-006).
+- [x] Level chart points come from level events only (PROG-003).
+- [x] Accuracy groups by the snapshot level (PROG-006).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).
