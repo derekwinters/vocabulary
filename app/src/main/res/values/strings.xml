@@ -115,6 +115,19 @@
     <string name="card_synonyms">Synonyms</string>
     <!-- WHY-002 -->
     <string name="card_why">Why this word?</string>
+    <!-- Steering (docs/spec/steering.md). -->
+    <!-- TAG-001 -->
+    <string name="vote_up">Thumbs up</string>
+    <string name="vote_down">Thumbs down</string>
+    <!-- TAG-002 -->
+    <string name="vote_not_for_me">Not for me: %1$s</string>
+    <string name="vote_not_for_me_none">Not for me: no tags chosen</string>
+    <string name="vote_sheet_title">Which of these aren\'t relevant to you?</string>
+    <string name="vote_sheet_done">Done</string>
+    <!-- TAG-005 -->
+    <string name="reset_tags_text">Reset all tag preferences? Every tag goes back to equal weight. Your votes stay in history.</string>
+    <string name="reset_tags_confirm">Reset</string>
+    <string name="reset_tags_cancel">Cancel</string>
     <!-- TODAY-012 -->
     <string name="card_practice">Practice another word</string>
     <string name="practice_title">Practice</string>

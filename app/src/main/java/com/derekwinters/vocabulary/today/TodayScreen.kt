@@ -24,7 +24,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.VocabularyApp
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.notifications.ReminderNotifications
+import com.derekwinters.vocabulary.steering.VoteController
+import com.derekwinters.vocabulary.steering.WordVoteRow
 import java.time.LocalDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -48,6 +51,9 @@ class TodayViewModel(
     private val repository: VocabularyRepository,
     private val cancelReminder: () -> Unit,
 ) : ViewModel() {
+
+    /** TAG-001, TAG-002: the revealed card's thumbs up and down, cast from "today". */
+    val votes = VoteController(repository, viewModelScope, VoteSource.TODAY)
 
     private val shownDate = MutableStateFlow(repository.today())
     private var answerJob: Job? = null
@@ -172,7 +178,13 @@ fun TodayScreen(viewModel: TodayViewModel, onPractice: () -> Unit, onWhy: (Long)
         viewModel.onResume()
         onPauseOrDispose { viewModel.onPause() }
     }
-    TodayContent(state, onAnswer = viewModel::answer, onWhy = onWhy, onPractice = onPractice)
+    TodayContent(
+        state,
+        onAnswer = viewModel::answer,
+        onWhy = onWhy,
+        onPractice = onPractice,
+        voteRow = { card -> WordVoteRow(card.snapshot, viewModel.votes) },
+    )
 }
 
 /** The Today tab in the app, its ViewModel kept by the tab's navigation entry. */

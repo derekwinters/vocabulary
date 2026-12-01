@@ -18,10 +18,12 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.data.LevelEventSource
 import com.derekwinters.vocabulary.data.RepositoryTestSupport
+import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.WordRecordKind
 import com.derekwinters.vocabulary.data.answered
 import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.steering.VoteTags
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
@@ -117,5 +119,22 @@ class PracticeScreenTest : ShowcaseComposeTest() {
         tap(WordTags.DONE)
         assertEquals(1, done)
         assertEquals(daily, runBlocking { repo.todayWord() })
+    }
+
+    // TODAY-012, steering.md TAG-001, TAG-004: a practice word's card has the thumbs; a vote on it
+    // is cast from "practice".
+    @Test
+    fun practiceCardsThumbsVoteFromPractice() {
+        show()
+        waitFor(hasTestTag(WordTags.QUIZ))
+        tap(WordTags.DONT_KNOW)
+        waitFor(hasTestTag(WordTags.CARD))
+        val word = practiceRecords().single()
+
+        tap(VoteTags.UP)
+        composeRule.waitUntil(10_000) { runBlocking { db.voteDao().get(word.wordId) } != null }
+        val vote = checkNotNull(runBlocking { db.voteDao().get(word.wordId) })
+        assertTrue(vote.up)
+        assertEquals(VoteSource.PRACTICE, vote.source)
     }
 }
