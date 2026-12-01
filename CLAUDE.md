@@ -32,6 +32,9 @@ feedback, fully offline. See docs/index.md for features and docs/spec/ for behav
 - Gradle wrapper 8.11.1, AGP 8.9.1, Kotlin 2.0.21, compileSdk/targetSdk 36, minSdk 26, Java 17.
 - `./gradlew test` and `./gradlew assembleDebug`. The Android SDK and Google Maven may be
   unreachable from some environments; CI (`pr.yml`) is then the build gate.
+- Maven Central artifacts resolve through Google's mirror
+  (`maven-central.storage-download.googleapis.com`) first, with `mavenCentral()` as the fallback,
+  because Maven Central rate-limits CI with HTTP 429; both `settings.gradle.kts` files declare it.
 - Version: `VERSION_NAME` in `gradle.properties`, owned by release-please. The version code is
   derived from it (`major*10000 + minor*100 + patch`, by `buildSrc/`'s `VersionCode`; its tests
   are not part of `./gradlew test`, run them with `./gradlew -p buildSrc test`) and checked by the
