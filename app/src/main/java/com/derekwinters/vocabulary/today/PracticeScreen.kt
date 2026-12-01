@@ -32,6 +32,9 @@ import androidx.navigation.NavGraphBuilder
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.VocabularyApp
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.data.VoteSource
+import com.derekwinters.vocabulary.steering.VoteController
+import com.derekwinters.vocabulary.steering.WordVoteRow
 import com.derekwinters.vocabulary.ui.destination
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -57,6 +60,9 @@ class PracticeViewModel(private val repository: VocabularyRepository) : ViewMode
 
         data class Shown(val recordId: Long) : Slot
     }
+
+    /** TAG-001, TAG-002: the revealed card's thumbs up and down, cast from "practice". */
+    val votes = VoteController(repository, viewModelScope, VoteSource.PRACTICE)
 
     private val slot = MutableStateFlow<Slot>(Slot.Choosing)
     private var job: Job? = null
@@ -163,6 +169,7 @@ fun PracticeScreen(viewModel: PracticeViewModel, onDone: () -> Unit, onWhy: (Lon
         onWhy = onWhy,
         onAnother = viewModel::another,
         onDone = onDone,
+        voteRow = { card -> WordVoteRow(card.snapshot, viewModel.votes) },
     )
 }
 
