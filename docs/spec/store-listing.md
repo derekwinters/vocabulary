@@ -231,10 +231,11 @@ own push.
   - **In CI:** a person applies the `record-store-screenshots` label to a pull request from a
     branch of this repository (never a fork). `record-store-screenshots.yml` runs
     `./gradlew recordRoborazziDebug` on the pull request's head, commits only the store images
-    (the files in the `phoneScreenshots` folder, `icon.png` and `featureGraphic.png`) as
-    `github-actions[bot]`, and force-pushes that commit to the side branch
-    `store-screenshots/pr-<number>`, based on the pull request's head. If no image changed
-    it pushes nothing. Its job summary says which commit to bring in, and it always removes the
+    (the files in the `phoneScreenshots` folder, `icon.png` and `featureGraphic.png`) and any
+    new or changed Room schema the same build exported under `app/schemas/`
+    ([CORE-SCHEMA-001](core.md)) as `github-actions[bot]`, and force-pushes that commit to the
+    side branch `store-screenshots/pr-<number>`, based on the pull request's head. If neither an
+    image nor the schema changed it pushes nothing. Its job summary says which commit to bring in, and it always removes the
     label afterwards, so the label can be applied again for another recording.
   - **Locally:** `./gradlew recordRoborazziDebug`, on Linux with JDK 17 as CI runs. Robolectric
     draws with its own fonts and renderer, but the host's JDK formats dates and times, and
@@ -378,7 +379,8 @@ rewrites or records listing text or screenshots.
 - [x] `pr.yml` runs `verifyRoborazziDebug` and uploads `app/build/outputs/roborazzi/` (the actual
       and `_compare` images) when it fails; it never records (STORE-SHOT-008).
 - [x] `record-store-screenshots.yml` runs only on the `record-store-screenshots` label on a
-      same-repository pull request, commits only the store images, pushes to
+      same-repository pull request, commits only the store images and the exported Room schema
+      (CORE-SCHEMA-001), pushes to
       `store-screenshots/pr-<number>` and never to the pull request's branch, and always removes
       the label; the label is defined in `.github/labels.repo.yml` (STORE-SHOT-009 and its
       invariant).
