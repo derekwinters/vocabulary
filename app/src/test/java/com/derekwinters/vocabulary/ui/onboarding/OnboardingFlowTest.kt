@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.ui.onboarding
 
 import android.app.Application
+import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -17,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -34,6 +36,8 @@ class OnboardingFlowTest : ShowcaseComposeTest() {
     fun closeDb() = db.close()
 
     private fun show(): OnboardingViewModel {
+        // The word list is seeded here, off the main thread, not by the view model mid-test.
+        runBlocking { repo.prepare() }
         val vm = OnboardingViewModel(repo)
         composeRule.setContent {
             VocabularyTheme(darkTheme = false, dynamicColor = false) {
@@ -43,10 +47,21 @@ class OnboardingFlowTest : ShowcaseComposeTest() {
         return vm
     }
 
-    private fun OnboardingViewModel.waitFor(screen: OnboardingScreen) {
-        composeRule.waitUntil(WAIT) { state.value.screen == screen && !state.value.busy }
+    /**
+     * Waits for [condition], idling the main looper while polling: on Robolectric's paused looper
+     * the compose rule only advances its own clock, so the view model's coroutines, which resume
+     * on the main thread after each Room call, would otherwise never run.
+     */
+    private fun waitUntilIdle(condition: () -> Boolean) {
+        composeRule.waitUntil(WAIT) {
+            shadowOf(Looper.getMainLooper()).idle()
+            condition()
+        }
         composeRule.waitForIdle()
     }
+
+    private fun OnboardingViewModel.waitFor(screen: OnboardingScreen) =
+        waitUntilIdle { state.value.screen == screen && !state.value.busy }
 
     private fun pressBack() {
         composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
@@ -66,7 +81,7 @@ class OnboardingFlowTest : ShowcaseComposeTest() {
         vm.waitFor(OnboardingScreen.CONTEXTS)
         composeRule.onNodeWithText(context.getString(R.string.onboarding_contexts_body)).assertIsDisplayed()
         composeRule.onNodeWithTag(PlacementTags.context("work")).performClick()
-        composeRule.waitUntil(WAIT) { "work" in vm.state.value.contexts && !vm.state.value.busy }
+        waitUntilIdle { "work" in vm.state.value.contexts && !vm.state.value.busy }
         assertEquals(listOf("work"), runBlocking { repo.currentProfile().contexts })
 
         composeRule.onNodeWithTag(PlacementTags.NEXT).performClick()
@@ -95,10 +110,11 @@ class OnboardingFlowTest : ShowcaseComposeTest() {
         composeRule.onNodeWithText(context.getString(R.string.placement_question_header, 1, 20)).assertIsDisplayed()
         (0 until 4).forEach { composeRule.onNodeWithTag(PlacementTags.option(it)).assertIsDisplayed() }
         composeRule.onNodeWithTag(PlacementTags.DONT_KNOW).performClick()
-        composeRule.waitUntil(WAIT) { vm.state.value.question?.number == 2 && !vm.state.value.busy }
+        waitUntilIdle { vm.state.value.question?.number == 2 && !vm.state.value.busy }
         composeRule.onNodeWithText(context.getString(R.string.placement_question_header, 2, 20)).assertIsDisplayed()
 
         pressBack()
+        waitUntilIdle { vm.state.value.confirmingStop }
         composeRule.onNodeWithText(context.getString(R.string.placement_stop_text)).assertIsDisplayed()
         composeRule.onNodeWithText(context.getString(R.string.placement_stop_confirm)).performClick()
         vm.waitFor(OnboardingScreen.PLACEMENT_INTRO)
