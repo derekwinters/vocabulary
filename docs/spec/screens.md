@@ -55,7 +55,7 @@ owner's other Simple apps.
 
 - [ ] Robolectric test: four labelled items in order; every tab reachable from every other;
       Back from each tab returns to Today; Back on Today leaves (HOME-001, HOME-002).
-- [ ] The Today top bar title is `stringResource(R.string.app_name)` (HOME-003, STORE-LIST-008).
+- [x] The Today top bar title is `stringResource(R.string.app_name)` (HOME-003, STORE-LIST-008).
 - [ ] Every destination sets explicit transitions from one shared definition; the bar is drawn
       outside the navigation host (HOME-005 invariants).
 - [ ] Start routing is a pure function of the onboarding state, unit tested (HOME-006

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import com.derekwinters.vocabulary.ui.TabScaffold
 import com.derekwinters.vocabulary.ui.TopTab
+import com.derekwinters.vocabulary.today.TodayContent
 import com.derekwinters.vocabulary.ui.AppScreens
 import com.derekwinters.vocabulary.ui.review.ReviewContent
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
@@ -44,7 +45,7 @@ fun ShowcaseShotScreen(shot: StoreShot, context: Context) {
         }
         TabScaffold(selected = tab, onSelect = {}, reviewDueCount = ShowcaseFixture.REVIEW_DUE) {
             when (tab) {
-                TopTab.TODAY -> AppScreens.Today()
+                TopTab.TODAY -> TodayContent(ShowcaseFixture.todayState, onAnswer = {}, onWhy = {}, onPractice = {})
                 TopTab.REVIEW -> ReviewContent(ShowcaseFixture.review, onStartReview = {}, onOpenWord = {})
                 TopTab.PROGRESS -> AppScreens.Progress()
                 TopTab.SETTINGS -> AppScreens.Settings()

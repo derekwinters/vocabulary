@@ -72,9 +72,9 @@ class ReviewTabTest : ShowcaseComposeTest() {
         val up = context.getString(R.string.review_vote_up)
         val down = context.getString(R.string.review_vote_down)
 
-        val candid = item("candid")
-        row(candid).assert(hasText("candid"))
-            .assert(hasText("Level 6 · B2 · Articulate"))
+        val amusing = item("amusing")
+        row(amusing).assert(hasText("amusing"))
+            .assert(hasText("Level 5 · B2 · Confident"))
             .assert(hasContentDescription(right))
             .assert(hasContentDescription(up))
 
@@ -96,9 +96,9 @@ class ReviewTabTest : ShowcaseComposeTest() {
     fun tappingARowOpensIt() {
         var opened: Long? = null
         showReview(ShowcaseFixture.review, onOpen = { opened = it })
-        val candid = item("candid")
-        row(candid).performClick()
-        assertEquals(candid.record.id, opened)
+        val amusing = item("amusing")
+        row(amusing).performClick()
+        assertEquals(amusing.record.id, opened)
     }
 
     // REVIEW-001: "Review n due words" enabled; "Nothing due — next review date" and "Nothing to

@@ -28,6 +28,9 @@ import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
+import com.derekwinters.vocabulary.today.TodayContent
+import com.derekwinters.vocabulary.today.WordUiState
+import com.derekwinters.vocabulary.today.navigateIfPresent
 import com.derekwinters.vocabulary.ui.review.ReviewButton
 import com.derekwinters.vocabulary.ui.review.ReviewContent
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
@@ -55,8 +58,12 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
     private lateinit var nav: NavHostController
 
     private object TaggedScreens : VocabularyScreens {
+        // The real Today screen needs the database (VocabularyApp), so its stateless content is
+        // shown here while the word is being chosen: the same top bar and title (HOME-003).
         @Composable
-        override fun Today() = Screen(TopTab.TODAY.route) { AppScreens.Today() }
+        override fun Today(onPractice: () -> Unit, onWhy: (traceId: Long) -> Unit) = Screen(TopTab.TODAY.route) {
+            TodayContent(WordUiState.Loading, onAnswer = {}, onWhy = onWhy, onPractice = onPractice)
+        }
 
         // The Review tab reads the database, so it is drawn here from an empty state (REVIEW-001).
         @Composable
@@ -195,6 +202,16 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         composeRule.onNodeWithTag(TopTab.testTag(TopTab.REVIEW)).assertIsSelected()
         assertEquals(1, handled)
         pressBack()
+        assertEquals(Routes.TODAY, route())
+    }
+
+    // HOME-004, WHY-002: a full-window route the graph does not have (yet) is ignored, never a
+    // crash; Today stays shown.
+    @Test
+    fun anUnregisteredRouteIsIgnored() {
+        show()
+        composeRule.runOnIdle { assertFalse(nav.navigateIfPresent("nowhere/1")) }
+        composeRule.waitForIdle()
         assertEquals(Routes.TODAY, route())
     }
 

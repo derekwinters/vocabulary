@@ -66,7 +66,7 @@ fun WordDetailContent(
                 title = { Text(state?.record?.word.orEmpty()) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.navigate_back))
                     }
                 },
             )
@@ -87,7 +87,7 @@ fun WordDetailContent(
                     val traceId = state.record.traceId
                     if (onOpenWhy != null && traceId != null) {
                         TextButton(onClick = { onOpenWhy(traceId) }, modifier = Modifier.testTag(WHY_TAG)) {
-                            Text(stringResource(R.string.detail_why))
+                            Text(stringResource(R.string.card_why))
                         }
                     }
                 }
@@ -118,7 +118,7 @@ private fun WordCard(state: WordDetailState) {
             Text(word?.definition ?: record.definition, style = MaterialTheme.typography.bodyLarge)
             if (word == null) return@Column
             if (word.otherDefinitions.isNotEmpty()) {
-                SectionHeading(stringResource(R.string.detail_also_means))
+                SectionHeading(stringResource(R.string.card_also_means))
                 word.otherDefinitions.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
             }
             state.examples.forEach { ranked ->
@@ -134,7 +134,7 @@ private fun WordCard(state: WordDetailState) {
                 }
             }
             if (word.usageTip.isNotBlank()) {
-                SectionHeading(stringResource(R.string.detail_use_it_today))
+                SectionHeading(stringResource(R.string.card_use_it_today))
                 Text(word.usageTip, style = MaterialTheme.typography.bodyMedium)
             }
             if (word.synonyms.isNotEmpty()) {

@@ -5,10 +5,17 @@ import com.derekwinters.vocabulary.data.VoteEntity
 import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.WordRecordKind
+import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.today.TodayCards
+import com.derekwinters.vocabulary.today.WordUiState
 import com.derekwinters.vocabulary.ui.review.ReviewButton
 import com.derekwinters.vocabulary.ui.review.ReviewModels
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
+import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.LevelInfo
+import com.derekwinters.vocabulary.words.TagGroup
+import com.derekwinters.vocabulary.words.TagInfo
+import com.derekwinters.vocabulary.words.Word
 import com.derekwinters.vocabulary.words.WordSnapshot
 import java.time.Clock
 import java.time.Instant
@@ -40,16 +47,15 @@ object ShowcaseFixture {
     const val REVIEW_DUE = 3
 
     /**
-     * STORE-SHOT-002: the Review tab: today's word of the day right with a thumbs up, a practice
+     * STORE-SHOT-002: the Review tab: today's word of the day (the Today shot's) right with a thumbs up, a practice
      * word wrong with a thumbs down, and two earlier words, right and "I don't know", unvoted.
      */
     val review: ReviewTabState by lazy {
-        val candid = record(1, today, "candid", "adjective", 6, "honest and direct, even about awkward things", chosen = 0, correct = 0)
         val frugal = record(2, today, "frugal", "adjective", 7, "careful not to spend more money than needed", chosen = 2, correct = 1, practice = true)
         val ponder = record(3, today.minusDays(1), "ponder", "verb", 6, "to think about something carefully", chosen = 3, correct = 3)
         val meticulous = record(4, today.minusDays(2), "meticulous", "adjective", 7, "paying close attention to every detail", chosen = null, correct = 2)
         val history = listOf(
-            HistoryItem(candid, vote(candid, up = true)),
+            HistoryItem(todayRecord, vote(todayRecord, up = true)),
             HistoryItem(frugal, vote(frugal, up = false)),
             HistoryItem(ponder, null),
             HistoryItem(meticulous, null),
@@ -112,4 +118,72 @@ object ShowcaseFixture {
             source = VoteSource.TODAY,
         )
     }
+
+    /** The user's daily contexts (PLACE-002). */
+    val contexts: List<String> = listOf("family", "entertainment")
+
+    private val tags = listOf(
+        TagInfo("entertainment", "Entertainment", TagGroup.TOPIC),
+        TagInfo("family", "Family", TagGroup.TOPIC),
+        TagInfo("communication", "Communication", TagGroup.TOPIC),
+        TagInfo("social", "Social", TagGroup.TOPIC),
+        TagInfo("shopping", "Shopping", TagGroup.TOPIC),
+        TagInfo("emotions", "Emotions", TagGroup.TOPIC),
+        TagInfo("casual", "Casual", TagGroup.REGISTER),
+    )
+
+    /** The word of the day: "amusing", as in the bundled word list (CC BY-SA 4.0, docs/licenses.md). */
+    private val amusing = Word(
+        id = "amusing",
+        word = "amusing",
+        level = 5,
+        zipf = 3.76,
+        pos = "adjective",
+        ipa = "əˈmjuːzɪŋ",
+        definition = "providing enjoyment; pleasantly entertaining",
+        otherDefinitions = listOf("arousing or provoking laughter"),
+        forms = emptyList(),
+        examples = listOf(
+            Example("I found the movie amusing, but not as funny as everyone said.", listOf("entertainment")),
+            Example("His texts are always amusing, even when he's complaining.", listOf("communication", "social")),
+            Example("It was amusing to watch my dad try to use the self-checkout.", listOf("family", "shopping")),
+        ),
+        usageTip = "Milder than 'hilarious'; means something made you smile rather than laugh hard.",
+        synonyms = listOf("diverting"),
+        tags = listOf("entertainment", "emotions", "casual"),
+        placementEligible = true,
+    )
+
+    private fun option(id: String, pos: String, definition: String) = WordSnapshot(id, id, pos, 5, definition)
+
+    /** Today's word of the day, answered correctly a few minutes ago (TODAY-003). */
+    private val todayRecord = WordRecordEntity(
+        id = 12,
+        date = today,
+        kind = WordRecordKind.DAILY,
+        purpose = Rules.PURPOSE_DAILY,
+        wordId = amusing.id,
+        word = amusing.word,
+        pos = amusing.pos,
+        wordLevel = amusing.level,
+        definition = amusing.definition,
+        options = listOf(
+            option("akin", "adjective", "similar in quality or character"),
+            amusing.snapshot(),
+            option("abnormal", "adjective", "not normal; not typical or usual or regular or conforming to a norm"),
+            option("credible", "adjective", "capable of being believed"),
+        ),
+        correctOption = 1,
+        chosenAt = now.minusMinutes(5).atZone(zone).toInstant(),
+        traceId = 12,
+        answeredAt = now.minusMinutes(4).atZone(zone).toInstant(),
+        chosenOption = 1,
+        correct = true,
+    )
+
+    /** STORE-SHOT-001: the Today tab, its word revealed (TODAY-004). */
+    val todayState: WordUiState = WordUiState.Revealed(
+        today,
+        TodayCards.card(todayRecord, amusing, levels, tags, contexts),
+    )
 }

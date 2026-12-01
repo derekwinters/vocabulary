@@ -61,7 +61,7 @@ fun ReviewSessionContent(
                 title = { Text(TopTab.REVIEW.label) },
                 navigationIcon = {
                     IconButton(onClick = onClose) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.navigate_back))
                     }
                 },
             )
@@ -153,7 +153,7 @@ private fun SessionQuestion(state: ReviewSessionState, onAnswer: (Int?) -> Unit,
         }
         if (feedback == null) {
             TextButton(onClick = { onAnswer(null) }, modifier = Modifier.testTag(DONT_KNOW_TAG)) {
-                Text(stringResource(R.string.session_dont_know))
+                Text(stringResource(R.string.quiz_dont_know))
             }
         } else {
             val result = when {
