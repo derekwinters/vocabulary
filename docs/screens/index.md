@@ -263,6 +263,42 @@ The version, the word list's licence and attribution, and the libraries (SETTING
 | --- | --- |
 | ![About and licences, light](about-light.png) | ![About and licences, dark](about-dark.png) |
 
+## Backup and restore
+
+Moving your data to another phone through a file you keep (BACKUP-003 to BACKUP-008).
+
+### Back up to a file
+
+The export screen, the reasoning included by default (BACKUP-003, BACKUP-004).
+
+| Light | Dark |
+| --- | --- |
+| ![Back up to a file, light](backup-export-light.png) | ![Back up to a file, dark](backup-export-dark.png) |
+
+### Restore: preview
+
+What a chosen backup holds, before anything is replaced (BACKUP-006).
+
+| Light | Dark |
+| --- | --- |
+| ![Restore: preview, light](restore-preview-light.png) | ![Restore: preview, dark](restore-preview-dark.png) |
+
+### Restore: confirmation
+
+The question before everything is replaced (BACKUP-007).
+
+| Light | Dark |
+| --- | --- |
+| ![Restore: confirmation, light](restore-confirm-dialog-light.png) | ![Restore: confirmation, dark](restore-confirm-dialog-dark.png) |
+
+### Restore: refused file
+
+A file that is not a backup (BACKUP-005).
+
+| Light | Dark |
+| --- | --- |
+| ![Restore: refused file, light](restore-refused-light.png) | ![Restore: refused file, dark](restore-refused-dark.png) |
+
 ## How it works
 
 The transparency screens (WHY-001 to WHY-006).

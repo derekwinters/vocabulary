@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.store
 
+import com.derekwinters.vocabulary.backup.BackupPreview
 import com.derekwinters.vocabulary.data.DatasetInfoEntity
 import com.derekwinters.vocabulary.data.HistoryItem
 import com.derekwinters.vocabulary.data.LevelEventSource
@@ -581,6 +582,21 @@ object ShowcaseFixture {
 
     /** SETTINGS-009: the version the About screen shows. */
     const val VERSION_NAME = "0.1.0"
+
+    // ---- Backup (BACKUP-003 to BACKUP-008) -------------------------------------------------
+
+    /** BACKUP-006: a backup made on the user's old phone last night. */
+    val backupPreview = BackupPreview(
+        exportedAt = at(today.minusDays(1), 21, 15),
+        appVersion = VERSION_NAME,
+        level = 6,
+        levelLabel = "Level 6 · B2 · Articulate",
+        days = 64,
+        practiceWords = 11,
+        votes = 23,
+        reviewWords = 48,
+        unmatchedWords = 0,
+    )
 
     // ---- Progress (PROG-001 to PROG-006) ----------------------------------------------------
 

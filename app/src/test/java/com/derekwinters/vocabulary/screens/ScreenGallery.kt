@@ -4,6 +4,7 @@ package com.derekwinters.vocabulary.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import com.derekwinters.vocabulary.backup.BackupCodec
 import com.derekwinters.vocabulary.steering.NotRelevantSheet
 import com.derekwinters.vocabulary.steering.ResetTagPreferencesDialog
 import com.derekwinters.vocabulary.store.ShowcaseFixture
@@ -16,6 +17,10 @@ import com.derekwinters.vocabulary.store.repoFile
 import com.derekwinters.vocabulary.today.PracticeContent
 import com.derekwinters.vocabulary.today.WordUiState
 import com.derekwinters.vocabulary.ui.TopTab
+import com.derekwinters.vocabulary.ui.backup.BackupExportContent
+import com.derekwinters.vocabulary.ui.backup.BackupExportState
+import com.derekwinters.vocabulary.ui.backup.BackupRestoreContent
+import com.derekwinters.vocabulary.ui.backup.RestoreState
 import com.derekwinters.vocabulary.ui.onboarding.ContextsStepContent
 import com.derekwinters.vocabulary.ui.onboarding.PlacementIntroContent
 import com.derekwinters.vocabulary.ui.onboarding.PlacementQuestionContent
@@ -46,6 +51,7 @@ enum class GalleryArea(val title: String) {
     REVIEW("Review"),
     PROGRESS("Progress"),
     SETTINGS("Settings"),
+    BACKUP("Backup and restore"),
     HOW_IT_WORKS("How it works"),
 }
 
@@ -94,6 +100,11 @@ enum class GalleryScreen(val stem: String, val area: GalleryArea, val scrollToEn
     SETTINGS_RETAKE("settings-retake-dialog", GalleryArea.SETTINGS),
     SETTINGS_RESET_TAGS("settings-reset-tags-dialog", GalleryArea.SETTINGS),
     ABOUT("about", GalleryArea.SETTINGS),
+
+    BACKUP_EXPORT("backup-export", GalleryArea.BACKUP),
+    RESTORE_PREVIEW("restore-preview", GalleryArea.BACKUP),
+    RESTORE_CONFIRM("restore-confirm-dialog", GalleryArea.BACKUP),
+    RESTORE_REFUSED("restore-refused", GalleryArea.BACKUP),
 
     HOW_IT_WORKS("how-it-works", GalleryArea.HOW_IT_WORKS),
     WHY_TRACE("why-trace", GalleryArea.HOW_IT_WORKS),
@@ -182,11 +193,31 @@ fun GalleryContent(screen: GalleryScreen) {
         }
         GalleryScreen.ABOUT -> AboutContent(ShowcaseFixture.VERSION_NAME, fixture.datasetInfo, onBack = {})
 
+        GalleryScreen.BACKUP_EXPORT ->
+            BackupExportContent(BackupExportState(), onBack = {}, onIncludeTraces = {}, onSave = {})
+        GalleryScreen.RESTORE_PREVIEW -> GalleryRestore(RestoreState.Preview(fixture.backupPreview))
+        GalleryScreen.RESTORE_CONFIRM -> GalleryRestore(RestoreState.Preview(fixture.backupPreview, confirming = true))
+        GalleryScreen.RESTORE_REFUSED -> GalleryRestore(RestoreState.Refused(BackupCodec.INVALID_MESSAGE))
+
         GalleryScreen.HOW_IT_WORKS -> HowItWorksScreen(onOpen = {}, onBack = {})
         GalleryScreen.WHY_TRACE -> TraceContent(fixture.trace, onBack = {})
         GalleryScreen.WHY_TAG_WEIGHTS -> TagWeightsContent(fixture.tagWeightsState, fixture.clock, onOpenTag = {}, onBack = {})
         GalleryScreen.WHY_RULES -> RulesScreen(onBack = {})
     }
+}
+
+/** BACKUP-005 to BACKUP-008: the restore screen in [state], in the fixture's zone. */
+@Composable
+private fun GalleryRestore(state: RestoreState) {
+    BackupRestoreContent(
+        state = state,
+        zone = ShowcaseFixture.zone,
+        onBack = {},
+        onChooseAnother = {},
+        onAskToReplace = {},
+        onCancelReplace = {},
+        onReplace = {},
+    )
 }
 
 /** TODAY-012: the full-window practice screen; a revealed card shows the fixture's thumbs down (TAG-002). */

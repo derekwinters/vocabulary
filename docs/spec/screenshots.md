@@ -31,6 +31,8 @@ Google Play listing.
   - **Settings:** `settings-tab` and `settings-tab-end` (SETTINGS-001),
     `settings-retake-dialog` (PLACE-012, SETTINGS-004), `settings-reset-tags-dialog` (TAG-005,
     SETTINGS-004), `about` (SETTINGS-009).
+  - **Backup and restore:** `backup-export` (BACKUP-003, BACKUP-004), `restore-preview`
+    (BACKUP-006), `restore-confirm-dialog` (BACKUP-007), `restore-refused` (BACKUP-005).
   - **How it works:** `how-it-works` (WHY-001), `why-trace` (WHY-003), `why-tag-weights`
     (WHY-004), `why-rules` (WHY-006).
 
@@ -106,5 +108,3 @@ Google Play listing.
       `ScreenGalleryPageTest`; `hooks/screen_gallery.py` has unit tests (SCREENS-007).
 - [ ] The gallery is recorded and committed, and `verifyRoborazziDebug` passes against it
       (SCREENS-004).
-- [ ] The backup and restore screens (BACKUP-003 to BACKUP-008) are added to the gallery when
-      they are built (SCREENS-001).

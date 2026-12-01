@@ -102,6 +102,24 @@ fun BackupExportScreen(onBack: () -> Unit) {
         snackbar.showSnackbar(message)
         viewModel.messageShown()
     }
+    BackupExportContent(
+        state = state,
+        onBack = onBack,
+        onIncludeTraces = viewModel::setIncludeTraces,
+        onSave = { launcher.launch(viewModel.fileName()) },
+        snackbar = snackbar,
+    )
+}
+
+/** BACKUP-003, BACKUP-004: the export screen for [state]. Stateless, so the screen gallery can draw it. */
+@Composable
+internal fun BackupExportContent(
+    state: BackupExportState,
+    onBack: () -> Unit,
+    onIncludeTraces: (Boolean) -> Unit,
+    onSave: () -> Unit,
+    snackbar: SnackbarHostState? = null,
+) {
     FullWindow("Back up to a file", onBack, snackbar) {
         Text(
             "Save everything to one file: your level, your words and answers, votes, review and " +
@@ -115,7 +133,7 @@ fun BackupExportScreen(onBack: () -> Unit) {
                 .toggleable(
                     value = state.includeTraces,
                     role = Role.Checkbox,
-                    onValueChange = viewModel::setIncludeTraces,
+                    onValueChange = onIncludeTraces,
                 )
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -125,7 +143,7 @@ fun BackupExportScreen(onBack: () -> Unit) {
             Text("Include the reasoning behind each word (larger file)", style = MaterialTheme.typography.bodyLarge)
         }
         Button(
-            onClick = { launcher.launch(viewModel.fileName()) },
+            onClick = onSave,
             enabled = !state.saving,
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Save backup") }
@@ -157,6 +175,33 @@ fun BackupRestoreScreen(onBack: () -> Unit, onRestored: () -> Unit) {
         }
         if (state == RestoreState.Done) onRestored()
     }
+    val chooseAnother = {
+        viewModel.pickAgain()
+        viewModel.pickerLaunched = true
+        launcher.launch(BackupCodec.OPEN_MIME_TYPES)
+    }
+    BackupRestoreContent(
+        state = state,
+        zone = viewModel.zone,
+        onBack = onBack,
+        onChooseAnother = chooseAnother,
+        onAskToReplace = viewModel::askToReplace,
+        onCancelReplace = viewModel::cancelReplace,
+        onReplace = viewModel::replace,
+    )
+}
+
+/** BACKUP-005 to BACKUP-008: the restore screen for [state]. Stateless, so the screen gallery can draw it. */
+@Composable
+internal fun BackupRestoreContent(
+    state: RestoreState,
+    zone: ZoneId,
+    onBack: () -> Unit,
+    onChooseAnother: () -> Unit,
+    onAskToReplace: () -> Unit,
+    onCancelReplace: () -> Unit,
+    onReplace: () -> Unit,
+) {
     FullWindow("Restore from a file", onBack) {
         when (val s = state) {
             RestoreState.Picking, RestoreState.Reading, RestoreState.Done -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -164,27 +209,19 @@ fun BackupRestoreScreen(onBack: () -> Unit, onRestored: () -> Unit) {
                 Text("Restoring…", style = MaterialTheme.typography.bodyLarge)
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
-            is RestoreState.Refused -> Problem(s.message) {
-                viewModel.pickAgain()
-                viewModel.pickerLaunched = true
-                launcher.launch(BackupCodec.OPEN_MIME_TYPES)
-            }
-            is RestoreState.Failed -> Problem(s.message) {
-                viewModel.pickAgain()
-                viewModel.pickerLaunched = true
-                launcher.launch(BackupCodec.OPEN_MIME_TYPES)
-            }
+            is RestoreState.Refused -> Problem(s.message, onChooseAnother)
+            is RestoreState.Failed -> Problem(s.message, onChooseAnother)
             is RestoreState.Preview -> {
-                PreviewDetails(s.preview, viewModel.zone)
-                Button(onClick = viewModel::askToReplace, modifier = Modifier.fillMaxWidth()) {
+                PreviewDetails(s.preview, zone)
+                Button(onClick = onAskToReplace, modifier = Modifier.fillMaxWidth()) {
                     Text("Replace everything on this phone")
                 }
                 if (s.confirming) {
                     AlertDialog(
-                        onDismissRequest = viewModel::cancelReplace,
+                        onDismissRequest = onCancelReplace,
                         text = { Text("Replace all your data with this backup? This can't be undone.") },
-                        confirmButton = { TextButton(onClick = viewModel::replace) { Text("Replace") } },
-                        dismissButton = { TextButton(onClick = viewModel::cancelReplace) { Text("Cancel") } },
+                        confirmButton = { TextButton(onClick = onReplace) { Text("Replace") } },
+                        dismissButton = { TextButton(onClick = onCancelReplace) { Text("Cancel") } },
                     )
                 }
             }
