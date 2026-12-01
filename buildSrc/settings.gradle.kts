@@ -3,6 +3,8 @@
 // JUnit's version lives in one place.
 dependencyResolutionManagement {
     repositories {
+        // Google's Maven Central mirror first, as in the root settings (HTTP 429s, issue #42).
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
     versionCatalogs {
