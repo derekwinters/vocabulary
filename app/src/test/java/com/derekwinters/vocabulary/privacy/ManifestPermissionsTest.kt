@@ -16,6 +16,16 @@ import org.w3c.dom.Element
 class ManifestPermissionsTest {
 
     private val androidNs = "http://schemas.android.com/apk/res/android"
+    private val toolsNs = "http://schemas.android.com/tools"
+    private val dynamicReceiverPermission =
+        "\${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+
+    private fun isRemoval(element: Element) = element.getAttributeNS(toolsNs, "node") == "remove"
+
+    private fun elements(tag: String): List<Element> {
+        val nodes = parseManifest().getElementsByTagName(tag)
+        return (0 until nodes.length).map { nodes.item(it) as Element }
+    }
 
     /**
      * Unit tests normally run with the module directory (app/) as the working directory; the
@@ -36,13 +46,12 @@ class ManifestPermissionsTest {
         DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
             .newDocumentBuilder().parse(manifest())
 
-    private fun declaredPermissions(): Set<String> {
-        val doc = parseManifest()
-        return listOf("uses-permission", "uses-permission-sdk-23").flatMap { tag ->
-            val nodes = doc.getElementsByTagName(tag)
-            (0 until nodes.length).map { (nodes.item(it) as Element).getAttributeNS(androidNs, "name") }
-        }.toSet()
-    }
+    /** Permissions the manifest asks for; `tools:node="remove"` entries take one away instead. */
+    private fun declaredPermissions(): Set<String> =
+        listOf("uses-permission", "uses-permission-sdk-23").flatMap { elements(it) }
+            .filterNot(::isRemoval)
+            .map { it.getAttributeNS(androidNs, "name") }
+            .toSet()
 
     // PRIV-001: the app declares no INTERNET permission, so nothing can leave the device.
     @Test
@@ -63,6 +72,23 @@ class ManifestPermissionsTest {
                 "android.permission.RECEIVE_BOOT_COMPLETED",
             ),
             declaredPermissions(),
+        )
+    }
+
+    // PRIV-003: androidx.core merges in its DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, both as a
+    // <permission> and a <uses-permission>; the manifest removes both so the APK keeps exactly the
+    // two above, and declares no permission of its own. CI checks the built APK with aapt2.
+    @Test
+    fun mergedDynamicReceiverPermissionIsRemoved() {
+        val removed = { tag: String ->
+            elements(tag).filter(::isRemoval).map { it.getAttributeNS(androidNs, "name") }.toSet()
+        }
+        assertEquals(setOf(dynamicReceiverPermission), removed("permission"))
+        assertEquals(setOf(dynamicReceiverPermission), removed("uses-permission"))
+        assertEquals(
+            "the app declares no <permission> of its own (PRIV-003)",
+            emptyList<Element>(),
+            elements("permission").filterNot(::isRemoval),
         )
     }
 

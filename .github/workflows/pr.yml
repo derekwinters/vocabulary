@@ -226,6 +226,76 @@ jobs:
           fi
           echo "OK: the application ID is $expected."
 
+      # PRIV-003: the built APK's permission set is exactly the documented two, and it declares no
+      # <permission> of its own. ManifestPermissionsTest reads only the source manifest; this reads
+      # the merged result, so a permission a library merges in (androidx.core's
+      # DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, removed with tools:node="remove") fails here.
+      # The debug APK is checked because every PR builds it: its dependencies are the release
+      # ones plus debug-only tooling (ui-tooling, ui-test-manifest, which add activities, not
+      # permissions), so a library permission in a release build shows up here too. Unrecognised
+      # aapt2 output fails the step rather than passing silently.
+      - name: Check the permissions of the debug APK (PRIV-003)
+        run: |
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/debug/*.apk)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one debug APK, found ${#apks[@]}"
+            exit 1
+          fi
+          aapt2="$(command -v aapt2 || true)"
+          if [ -z "$aapt2" ] && [ -n "${ANDROID_HOME:-}" ]; then
+            candidates=("$ANDROID_HOME"/build-tools/*/aapt2)
+            if [ "${#candidates[@]}" -gt 0 ]; then
+              aapt2="$(printf '%s\n' "${candidates[@]}" | sort -V | tail -n 1)"
+            fi
+          fi
+          if [ -z "$aapt2" ]; then
+            echo "::error::aapt2 not found on PATH or under \$ANDROID_HOME/build-tools"
+            exit 1
+          fi
+          if ! dump="$("$aapt2" dump permissions "${apks[0]}")"; then
+            echo "::error::aapt2 dump permissions failed for ${apks[0]}"
+            exit 1
+          fi
+          echo "$dump"
+          failed=false
+          seen_package=false
+          uses=()
+          re_uses="^uses-permission(-sdk-23)?: name='([^']*)'"
+          while IFS= read -r line; do
+            [ -z "$line" ] && continue
+            if [[ "$line" == package:* ]]; then
+              seen_package=true
+            elif [[ "$line" =~ $re_uses ]]; then
+              uses+=("${BASH_REMATCH[2]}")
+            elif [[ "$line" == permission:* ]]; then
+              echo "::error title=Declared permission (PRIV-003)::the APK declares a permission:" \
+                "${line#permission: }. Remove it in app/src/main/AndroidManifest.xml with" \
+                "tools:node=\"remove\", or change docs/spec/privacy.md and docs/privacy.md first."
+              failed=true
+            else
+              echo "::error::unrecognised aapt2 dump permissions line: $line"
+              failed=true
+            fi
+          done <<<"$dump"
+          if [ "$seen_package" != true ]; then
+            echo "::error::no package line in the aapt2 output for ${apks[0]}"
+            exit 1
+          fi
+          actual="$(printf '%s\n' "${uses[@]}" | sed '/^$/d' | sort -u | paste -sd ' ' -)"
+          expected='android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED'
+          if [ "$actual" != "$expected" ]; then
+            echo "::error title=Permission set changed (PRIV-003)::the APK uses '$actual'," \
+              "expected exactly '$expected'. A library may have merged one in: remove it in" \
+              "app/src/main/AndroidManifest.xml with tools:node=\"remove\", or change" \
+              "docs/spec/privacy.md and docs/privacy.md first."
+            failed=true
+          fi
+          if [ "$failed" = true ]; then
+            exit 1
+          fi
+          echo "OK: the APK uses exactly $expected and declares no permission."
+
       # A debug build: separate debug key, so it cannot be installed over a release-signed build
       # (uninstall first). The release-signed artifact below is the one that installs in place
       # over a release.
