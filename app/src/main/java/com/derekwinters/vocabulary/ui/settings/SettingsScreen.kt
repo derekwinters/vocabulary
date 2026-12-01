@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -46,6 +45,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.data.VocabularyRepository
 import com.derekwinters.vocabulary.notifications.ReminderNotifications
 import com.derekwinters.vocabulary.notifications.rememberNotificationPermissionRequester
+import com.derekwinters.vocabulary.steering.ResetTagPreferencesDialog
 import com.derekwinters.vocabulary.ui.onboarding.RetakePlacementDialog
 import com.derekwinters.vocabulary.ui.TopTab
 import com.derekwinters.vocabulary.ui.backup.BackupRoutes
@@ -70,10 +70,6 @@ enum class SettingsItem(val key: String, val title: String) {
 
     val testTag: String get() = "settings-item-$key"
 }
-
-/** SETTINGS-004, TAG-005: the reset confirm. */
-const val RESET_TAGS_CONFIRM_TEXT =
-    "Reset all tag preferences? Every tag goes back to equal weight. Your votes stay in history."
 
 /** NOTIF-009: the blocked row's button. */
 const val OPEN_SETTINGS_LABEL = "Open settings"
@@ -273,30 +269,15 @@ fun SettingsScreen(
                 onOpen(SettingsRoutes.PLACEMENT_RETAKE)
             },
         )
-        SettingsDialog.RESET_TAGS -> ConfirmDialog(
-            text = RESET_TAGS_CONFIRM_TEXT,
-            confirmLabel = "Reset",
+        // TAG-005: the steering screens' confirm; Reset stores the reset time, then closes it.
+        SettingsDialog.RESET_TAGS -> ResetTagPreferencesDialog(
+            onConfirm = vm::resetTagPreferences,
             onDismiss = { dialog = SettingsDialog.NONE },
-            onConfirm = {
-                dialog = SettingsDialog.NONE
-                vm.resetTagPreferences()
-            },
         )
     }
 }
 
 private enum class SettingsDialog { NONE, TIME, RETAKE, RESET_TAGS }
-
-/** SETTINGS-004: retake and reset confirm first. */
-@Composable
-private fun ConfirmDialog(text: String, confirmLabel: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        text = { Text(text) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(confirmLabel) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
-    )
-}
 
 /** SETTINGS-005: the Material 3 time picker, in the device's 12/24-hour format. */
 @OptIn(ExperimentalMaterial3Api::class)

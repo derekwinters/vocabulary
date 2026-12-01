@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.data.RepositoryTestSupport
+import com.derekwinters.vocabulary.steering.ResetTagPreferencesTags
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
 import com.derekwinters.vocabulary.ui.backup.BackupRoutes
@@ -206,12 +207,12 @@ class SettingsScreenTest : ShowcaseComposeTest() {
     fun resetTagPreferencesConfirmsFirst() {
         show()
         click(SettingsItem.RESET_TAGS)
-        composeRule.onNodeWithText(RESET_TAGS_CONFIRM_TEXT).assertIsDisplayed()
-        composeRule.onNodeWithText("Cancel").performClick()
+        composeRule.onNodeWithText(context.getString(R.string.reset_tags_text)).assertIsDisplayed()
+        composeRule.onNodeWithTag(ResetTagPreferencesTags.CANCEL).performClick()
         composeRule.waitForIdle()
         assertEquals(null, runBlocking { repo.currentProfile().tagResetAt })
         click(SettingsItem.RESET_TAGS)
-        composeRule.onNodeWithText("Reset").performClick()
+        composeRule.onNodeWithTag(ResetTagPreferencesTags.CONFIRM).performClick()
         waitUntilSaved { runBlocking { repo.currentProfile().tagResetAt } != null }
         assertEquals(clock.instant(), runBlocking { repo.currentProfile().tagResetAt })
         composeRule.waitUntil(TIMEOUT) {
