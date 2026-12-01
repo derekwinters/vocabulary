@@ -15,7 +15,8 @@ can see exactly what happened.
 
   **Invariant — The transparency screens never spoil an unanswered word.** While today's word
   of the day, or an open practice word, is unanswered, its trace is listed as "Answer today's
-  word to see why it was chosen" and cannot be opened.
+  word to see why it was chosen" and cannot be opened. A word left unanswered on an earlier
+  day stays locked the same way: a trace opens only once its word is answered.
 - **WHY-003** **Word choices** lists every selection trace (SELECT-009), newest first, with date,
   purpose and chosen word. A trace shows, with each value labelled in plain words:
   - your level *L* and score *s*; target level *T* and the level range;
@@ -27,6 +28,11 @@ can see exactly what happened.
   - one sentence, e.g. "*word* was drawn with a 3.1% chance. It is one level above your target
     (levelFit 0.5) and its tags weigh slightly above average (tagFactor 1.08).";
   - the algorithm version.
+
+  The sentence compares the word's level with *T* ("at your target level", "one level above
+  your target"), describes tagFactor as average (exactly 1), slightly above or below average
+  (within 0.1 of 1) or above or below average, and adds a clause when noveltyFactor is below 1
+  (answered right in a placement test, or back from an exhausted pool).
 - **WHY-004** **Tag weights**: a table of every tag with group, current weight (TAG-003),
   counted ups *u* and downs *d*, sorted by weight; tapping a tag lists the votes that produced
   it (word, date, up/down), with votes before the last reset shown as "not counted (before
@@ -47,10 +53,10 @@ can see exactly what happened.
 
 ## Build checklist
 
-- [ ] Trace and rules text are built by pure functions from stored traces and the algorithm
-      constants, unit tested (WHY-003, WHY-006 invariant).
-- [ ] Robolectric test: an unanswered day's trace cannot be opened; after answering it can
-      (WHY-002 invariant).
-- [ ] The screens' ViewModels expose no write methods (WHY-007).
-- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+- [x] Trace and rules text are built by pure functions from stored traces and the algorithm
+      constants, unit tested (WHY-003, WHY-006 invariant; `WhyTextTest`).
+- [x] Robolectric test: an unanswered day's trace cannot be opened; after answering it can
+      (WHY-002 invariant; `WhyScreensTest`).
+- [x] The screens' ViewModels expose no write methods (WHY-007; `WhyViewModelsTest`).
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

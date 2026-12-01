@@ -11,9 +11,16 @@ own everyday conversation. Everything stays on your phone.
   are notifications and re-arming its reminder after a restart
   ([privacy specification](spec/privacy.md), [privacy policy](privacy.md)).
 
-The placement test, the daily word, reviews and tags, notifications, backups, settings and the
-reasoning shown for each word choice are being built; each is described here and in the
-[specification](spec/README.md) as it lands.
+- **Settings**: the daily reminder and its time, your daily contexts, retaking the placement
+  test, resetting tag preferences, backup and restore, and About with the word list's credits and
+  every licence ([settings specification](spec/settings.md)).
+- **How it works**: a read-only look at every decision the app makes: why each word was chosen
+  (with the full draw and its top candidates), the tag weights and the votes behind them, every
+  level change, every placement question, and the rules with the numbers the code uses. A word's
+  reasoning stays locked until you answer it ([transparency specification](spec/transparency.md)).
+
+The placement test, the daily word, reviews and tags, notifications and backups are being built;
+each is described here and in the [specification](spec/README.md) as it lands.
 
 ## Word data
 

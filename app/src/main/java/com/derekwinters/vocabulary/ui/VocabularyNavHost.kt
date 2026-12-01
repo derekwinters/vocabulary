@@ -31,13 +31,17 @@ import com.derekwinters.vocabulary.today.TodayRoute
 import com.derekwinters.vocabulary.today.TodayRoutes
 import com.derekwinters.vocabulary.today.navigateIfPresent
 import com.derekwinters.vocabulary.today.practiceDestination
-import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
+import com.derekwinters.vocabulary.ui.backup.backupGraph
 import com.derekwinters.vocabulary.ui.onboarding.placementGraph
 import com.derekwinters.vocabulary.ui.review.ReviewRoutes
 import com.derekwinters.vocabulary.ui.review.ReviewTab
 import com.derekwinters.vocabulary.ui.review.rememberReviewDueCount
 import com.derekwinters.vocabulary.ui.review.reviewScreens
 import com.derekwinters.vocabulary.ui.progress.ProgressTab
+import com.derekwinters.vocabulary.ui.settings.SettingsRoute
+import com.derekwinters.vocabulary.ui.settings.openFromSettings
+import com.derekwinters.vocabulary.ui.settings.settingsGraph
+import com.derekwinters.vocabulary.ui.why.whyGraph
 
 object Routes {
     const val TODAY = "today"
@@ -62,7 +66,8 @@ interface VocabularyScreens {
 
     @Composable fun Progress()
 
-    @Composable fun Settings()
+    /** [onOpen] opens a full-window screen by route (SETTINGS-001). */
+    @Composable fun Settings(onOpen: (route: String) -> Unit)
 }
 
 /**
@@ -86,7 +91,7 @@ object AppScreens : VocabularyScreens {
     override fun Progress() = ProgressTab()
 
     @Composable
-    override fun Settings() = PlaceholderScreen(TopTab.SETTINGS.label)
+    override fun Settings(onOpen: (route: String) -> Unit) = SettingsRoute(onOpen)
 }
 
 /**
@@ -241,10 +246,13 @@ fun VocabularyNavHost(
                 }
                 tab(TopTab.REVIEW, slide) { screens.Review(navigate = { nav.navigate(it) }) }
                 tab(TopTab.PROGRESS, slide) { screens.Progress() }
-                tab(TopTab.SETTINGS, slide) { screens.Settings() }
+                tab(TopTab.SETTINGS, slide) { screens.Settings(onOpen = { nav.openFromSettings(it) }) }
                 placementGraph(nav, slide)
                 practiceDestination(slide, onDone = { nav.popBackStack(TodayRoutes.PRACTICE, inclusive = true) }, onWhy = openWhy)
                 reviewScreens(nav, slide, onWhy = openWhy)
+                settingsGraph(nav, slide)
+                whyGraph(nav, slide)
+                backupGraph(nav)
             }
         }
     }

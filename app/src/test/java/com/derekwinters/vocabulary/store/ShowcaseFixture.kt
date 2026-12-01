@@ -17,6 +17,7 @@ import com.derekwinters.vocabulary.ui.progress.ProgressTabState
 import com.derekwinters.vocabulary.ui.review.ReviewButton
 import com.derekwinters.vocabulary.ui.review.ReviewModels
 import com.derekwinters.vocabulary.ui.review.ReviewTabState
+import com.derekwinters.vocabulary.ui.settings.SettingsUiState
 import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.LevelInfo
 import com.derekwinters.vocabulary.words.TagGroup
@@ -191,6 +192,17 @@ object ShowcaseFixture {
     val todayState: WordUiState = WordUiState.Revealed(
         today,
         TodayCards.card(todayRecord, amusing, levels, tags, contexts),
+    )
+
+    /** STORE-SHOT-004: the Settings tab, its subtitles formatted as en-US shows them (SETTINGS-008). */
+    val settings = SettingsUiState(
+        reminderEnabled = true,
+        reminderTime = "9:00 AM",
+        notificationsBlocked = false,
+        contexts = "Entertainment, Family",
+        level = "Level 6 · B2",
+        tagReset = "Every tag at equal weight until you vote",
+        versionName = "0.1.0",
     )
 
     /**
