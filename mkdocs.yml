@@ -4,7 +4,11 @@
 # their fastlane paths, so github.com renders them; for the site, hooks/store_images.py rewrites
 # those links onto the symlink docs/store/images (pointing at
 # fastlane/metadata/android/en-US/images/), which MkDocs follows, so nothing is copied
-# (STORE-DOCS-001). The symlink is committed with the first recorded images (STORE-SHOT-016). CHANGELOG.md, CLAUDE.md and .ai-sdlc/ are deliberately not part of the site.
+# (STORE-DOCS-001); the folder is kept by a .gitkeep, so the symlink always resolves, and until
+# the first recording the hook shows a note in place of each image (STORE-SHOT-016). The screen
+# gallery page (screens/index.md) shows the PNGs beside it; hooks/screen_gallery.py does the same
+# for it while none is recorded (SCREENS-007). CHANGELOG.md, CLAUDE.md and .ai-sdlc/ are
+# deliberately not part of the site.
 site_name: Simple Vocabulary
 site_description: A small Android app that teaches you one new word a day, at your level.
 repo_url: https://github.com/derekwinters/vocabulary
@@ -14,9 +18,10 @@ docs_dir: docs
 theme:
   name: mkdocs
 
-# MkDocs' built-in hooks (no plugin is installed). See STORE-DOCS-001.
+# MkDocs' built-in hooks (no plugin is installed). See STORE-DOCS-001 and SCREENS-007.
 hooks:
   - hooks/store_images.py
+  - hooks/screen_gallery.py
 
 # A broken internal link, a link to a missing anchor, or a page left out of the nav fails the
 # build (strict turns these warnings into errors).
@@ -29,6 +34,7 @@ validation:
 
 nav:
   - Home: index.md
+  - Screens: screens/index.md
   - Specification:
       - Overview: spec/README.md
       - Words: spec/words.md
@@ -46,6 +52,7 @@ nav:
       - Core: spec/core.md
       - Privacy: spec/privacy.md
       - Store listing: spec/store-listing.md
+      - Screen gallery: spec/screenshots.md
   - Word data:
       - Sources and licences: data/sources-and-licenses.md
       - Levels: data/levels.md

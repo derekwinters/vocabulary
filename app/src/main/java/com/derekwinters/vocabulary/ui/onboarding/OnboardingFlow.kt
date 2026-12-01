@@ -104,13 +104,13 @@ private fun OnboardingStepContent(
     when (ui.screen) {
         null -> Box(Modifier.fillMaxSize())
         OnboardingScreen.WELCOME -> WelcomeContent(enabled) { viewModel.act { next() } }
-        OnboardingScreen.CONTEXTS -> StepLayout(
-            actions = { NextButton(enabled) { viewModel.act { next() } } },
-        ) {
-            StepTitle(stringResource(R.string.onboarding_contexts_title))
-            Text(stringResource(R.string.onboarding_contexts_body), style = MaterialTheme.typography.bodyLarge)
-            ContextChips(ui.topics, ui.contexts) { id -> viewModel.act { toggleContext(id) } }
-        }
+        OnboardingScreen.CONTEXTS -> ContextsStepContent(
+            topics = ui.topics,
+            selected = ui.contexts,
+            enabled = enabled,
+            onToggle = { id -> viewModel.act { toggleContext(id) } },
+            onNext = { viewModel.act { next() } },
+        )
         OnboardingScreen.PLACEMENT_INTRO -> PlacementIntroContent(
             showSkip = true,
             enabled = enabled,
@@ -139,13 +139,32 @@ private fun NextButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** PLACE-001 step 1. */
+/** PLACE-001 step 1. Stateless, so the screen gallery can draw it. */
 @Composable
-private fun WelcomeContent(enabled: Boolean, onNext: () -> Unit) {
+internal fun WelcomeContent(enabled: Boolean, onNext: () -> Unit) {
     StepLayout(actions = { NextButton(enabled, onNext) }) {
         StepTitle(stringResource(R.string.app_name))
         Text(stringResource(R.string.onboarding_welcome_body), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.onboarding_welcome_privacy), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/**
+ * PLACE-001 step 2, PLACE-002: "What do you talk about day to day?" with every topic as a chip
+ * ([selected] chosen) and Next. Stateless, so the screen gallery can draw it.
+ */
+@Composable
+internal fun ContextsStepContent(
+    topics: List<TagInfo>,
+    selected: Set<String>,
+    enabled: Boolean,
+    onToggle: (String) -> Unit,
+    onNext: () -> Unit,
+) {
+    StepLayout(actions = { NextButton(enabled, onNext) }) {
+        StepTitle(stringResource(R.string.onboarding_contexts_title))
+        Text(stringResource(R.string.onboarding_contexts_body), style = MaterialTheme.typography.bodyLarge)
+        ContextChips(topics, selected) { id -> onToggle(id) }
     }
 }
 
@@ -193,40 +212,18 @@ private fun ReminderContent(ui: OnboardingUi, enabled: Boolean, viewModel: Onboa
     // answer; the reminder stays enabled. Below Android 13, or when already granted, at once.
     val requestPermission = rememberNotificationPermissionRequester { viewModel.act { finish() } }
 
-    StepLayout(
-        actions = {
-            Button(
-                onClick = {
-                    viewModel.act {
-                        turnOnReminder()
-                        requestPermission()
-                    }
-                },
-                enabled = enabled,
-                modifier = Modifier.fillMaxWidth().testTag(PlacementTags.TURN_ON),
-            ) {
-                Text(stringResource(R.string.reminder_turn_on))
-            }
-            TextButton(
-                onClick = { viewModel.act { finish() } },
-                enabled = enabled,
-                modifier = Modifier.fillMaxWidth().testTag(PlacementTags.NOT_NOW),
-            ) {
-                Text(stringResource(R.string.reminder_not_now))
+    ReminderStepContent(
+        timeText = timeText,
+        enabled = enabled,
+        onChangeTime = { picking = true },
+        onTurnOn = {
+            viewModel.act {
+                turnOnReminder()
+                requestPermission()
             }
         },
-    ) {
-        StepTitle(stringResource(R.string.reminder_title))
-        Text(stringResource(R.string.reminder_body), style = MaterialTheme.typography.bodyLarge)
-        val changeTime = stringResource(R.string.reminder_change_time, timeText)
-        OutlinedButton(
-            onClick = { picking = true },
-            enabled = enabled,
-            modifier = Modifier.semantics { contentDescription = changeTime },
-        ) {
-            Text(timeText, style = MaterialTheme.typography.headlineSmall)
-        }
-    }
+        onNotNow = { viewModel.act { finish() } },
+    )
 
     if (picking) {
         val state = rememberTimePickerState(
@@ -248,6 +245,49 @@ private fun ReminderContent(ui: OnboardingUi, enabled: Boolean, viewModel: Onboa
                 TextButton(onClick = { picking = false }) { Text(stringResource(R.string.dialog_cancel)) }
             },
         )
+    }
+}
+
+/**
+ * NOTIF-002: the reminder step as drawn: the title, the body, [timeText] (tapping it calls
+ * [onChangeTime]), "Turn on" and "Not now". Stateless, so the screen gallery can draw it.
+ */
+@Composable
+internal fun ReminderStepContent(
+    timeText: String,
+    enabled: Boolean,
+    onChangeTime: () -> Unit,
+    onTurnOn: () -> Unit,
+    onNotNow: () -> Unit,
+) {
+    StepLayout(
+        actions = {
+            Button(
+                onClick = onTurnOn,
+                enabled = enabled,
+                modifier = Modifier.fillMaxWidth().testTag(PlacementTags.TURN_ON),
+            ) {
+                Text(stringResource(R.string.reminder_turn_on))
+            }
+            TextButton(
+                onClick = onNotNow,
+                enabled = enabled,
+                modifier = Modifier.fillMaxWidth().testTag(PlacementTags.NOT_NOW),
+            ) {
+                Text(stringResource(R.string.reminder_not_now))
+            }
+        },
+    ) {
+        StepTitle(stringResource(R.string.reminder_title))
+        Text(stringResource(R.string.reminder_body), style = MaterialTheme.typography.bodyLarge)
+        val changeTime = stringResource(R.string.reminder_change_time, timeText)
+        OutlinedButton(
+            onClick = onChangeTime,
+            enabled = enabled,
+            modifier = Modifier.semantics { contentDescription = changeTime },
+        ) {
+            Text(timeText, style = MaterialTheme.typography.headlineSmall)
+        }
     }
 }
 

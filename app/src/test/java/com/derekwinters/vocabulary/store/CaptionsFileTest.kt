@@ -11,7 +11,7 @@ class CaptionsFileTest {
     // STORE-SHOT-007 / STORE-GRAPHIC-003: docs/store/captions.md holds exactly one entry per
     // shot, in listing order, then the feature graphic's text, and nothing else.
     @Test
-    fun captionFileHasTheFourShotIdsThenTheFeatureGraphic() {
+    fun captionFileHasTheFiveShotIdsThenTheFeatureGraphic() {
         val ids = Captions.load().map { it.id }
         assertEquals(
             listOf(
@@ -19,6 +19,7 @@ class CaptionsFileTest {
                 "STORE-SHOT-002",
                 "STORE-SHOT-003",
                 "STORE-SHOT-004",
+                "STORE-SHOT-005",
                 "STORE-GRAPHIC-003",
             ),
             ids,
@@ -115,6 +116,19 @@ class CaptionsFileTest {
         assertTrue("the supporting line has no <!-- ID --> tag", text.supportingCites.isNotEmpty())
         SpecIds.requireCitable("${text.id} headline", text.headlineCites)
         SpecIds.requireCitable("${text.id} supporting line", text.supportingCites)
+    }
+
+    // STORE-SHOT-007: every shot's caption is a pair of claims too: each line ends with a tag
+    // citing only IDs a spec page defines and has not retired (STORE-GRAPHIC-003's rule).
+    @Test
+    fun shotCaptionsCiteDefinedRequirements() {
+        val defined = SpecIds.load()
+        StoreShot.entries.map(Captions::of).forEach { caption ->
+            assertTrue("${caption.id} headline has no <!-- ID --> tag", caption.headlineCites.isNotEmpty())
+            assertTrue("${caption.id} supporting line has no <!-- ID --> tag", caption.supportingCites.isNotEmpty())
+            SpecIds.requireCitable("${caption.id} headline", caption.headlineCites, defined)
+            SpecIds.requireCitable("${caption.id} supporting line", caption.supportingCites, defined)
+        }
     }
 
     // STORE-GRAPHIC-003 (STORE-LIST-003's rule): an ID no spec page defines, or one the spec has

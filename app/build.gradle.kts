@@ -159,6 +159,11 @@ tasks.withType<Test>().configureEach {
         rootProject.file("fastlane/metadata/android/en-US/images/icon.png"),
         rootProject.file("fastlane/metadata/android/en-US/images/featureGraphic.png"),
     ).withPropertyName("storeImages").withPathSensitivity(PathSensitivity.RELATIVE)
+    // The screen gallery (docs/spec/screenshots.md, SCREENS-004) is compared against the images
+    // committed in docs/screens/, also outside Roborazzi's folder, and its page is read by
+    // ScreenGalleryPageTest (SCREENS-007).
+    inputs.files(rootProject.fileTree("docs/screens"))
+        .withPropertyName("screenGallery").withPathSensitivity(PathSensitivity.RELATIVE)
     testLogging {
         events("passed", "failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

@@ -106,11 +106,22 @@ jobs:
       # which pushes to a side branch, never to the PR branch) or `./gradlew recordRoborazziDebug`
       # locally. The new images then arrive in the PR by a person's push, which runs this workflow
       # to verify them.
-      - name: Run the unit tests and verify the store screenshots
+      - name: Run the unit tests and verify the store screenshots and the screen gallery
         run: ./gradlew testReleaseUnitTest verifyRoborazziDebug --stacktrace
 
-      # On a failure (a test or the verify), the rendered (_actual) and diff (_compare) images, so a reviewer can
-      # see what changed without a local build.
+      # SCREENS-004 (docs/spec/screenshots.md): the same verify run renders the screen gallery,
+      # every screen of the app in light and dark, and compares it with the images committed in
+      # docs/screens/ (skipped only while none is committed, SCREENS-006).
+      #
+      # On a failure (a test or the verify), the job summary lists which store and gallery images
+      # changed, from the files the verify wrote.
+      - name: Summarise the changed screenshots
+        if: failure()
+        run: python3 .github/scripts/screenshot_diff_summary.py app/build/outputs/roborazzi >> "$GITHUB_STEP_SUMMARY"
+
+      # On a failure (a test or the verify), the rendered (_actual) and diff (_compare) images of
+      # the store images and the screen gallery, so a reviewer can see what changed without a
+      # local build.
       - name: Upload the store screenshot diffs
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
