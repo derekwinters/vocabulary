@@ -3,9 +3,19 @@ package com.derekwinters.vocabulary
 import android.app.Application
 import com.derekwinters.vocabulary.data.AppDatabase
 import com.derekwinters.vocabulary.data.VocabularyRepository
+import com.derekwinters.vocabulary.notifications.ReminderNotifications
+import com.derekwinters.vocabulary.notifications.ReminderScheduler
 import java.time.Clock
 
 open class VocabularyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        // NOTIF-001: the reminder's channel exists from the first start.
+        ReminderNotifications.ensureChannel(this)
+        // NOTIF-008: the alarm is recomputed at every app start, in the background.
+        ReminderScheduler.reschedule(this)
+    }
+
     /**
      * CORE-CLOCK-001: the one clock every screen, ViewModel, repository, scheduler and receiver
      * reads the current date, time and zone from. Its zone is the device's default at each call.

@@ -2,4 +2,10 @@
 <resources>
     <!-- STORE-LIST-008: the app's name, equal to the store title (title.txt). -->
     <string name="app_name">Simple Vocabulary</string>
+
+    <!-- NOTIF-001: the notification channel's name. -->
+    <string name="notification_channel_daily_word">Daily word</string>
+    <!-- NOTIF-006: the reminder's title and text. The text names only the level, never the word. -->
+    <string name="notification_daily_title">Word of the day</string>
+    <string name="notification_daily_text">Your word of the day is ready — level %1$d</string>
 </resources>
