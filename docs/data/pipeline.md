@@ -37,7 +37,7 @@ python3 -m pytest tools/wordlist/tests
    that never contains the word itself, suggested tags and a placement flag.
 2. **Authoring.** `data/authored/level-XX.jsonl` holds original examples,
    usage tips and tags for each candidate, or `keep: false`. See
-   [`data/AUTHORING.md`](../../data/AUTHORING.md) for the rules.
+   `data/AUTHORING.md` for the rules.
 3. **Build.** Merges kept words into the published shape described in the
    app spec, plus the fixture of 10 placement-eligible words per level.
 4. **Validate.** Checks the schema, tags, levels, example counts, that every
