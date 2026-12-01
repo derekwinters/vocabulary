@@ -40,7 +40,10 @@ seeded, so it can be repeated exactly, and every draw writes down why it chose w
   3. Pool words are sorted by `id` (ordinal string order); the chosen word is the first whose
      running total of scores exceeds *r* × (sum of all scores).
   4. The same generator, continued, picks the question's distractors and option order
-     (PLACE-004).
+     (PLACE-004): each distractor is drawn in turn as index ⌊*r* × *n*⌋ (a fresh *r* each time)
+     among the *n* qualifying words, sorted by `id`, whose definition differs from those already
+     chosen; then the four options are shuffled by Fisher–Yates, *i* from 3 down to 1 swapping
+     *i* with ⌊*r* × (*i* + 1)⌋.
 
   The same install, date, purpose, word list, level, tag weights and history always give the
   same word and the same options.
@@ -65,14 +68,14 @@ seeded, so it can be repeated exactly, and every draw writes down why it chose w
 
 ## Build checklist
 
-- [ ] Scoring, the draw and FNV-1a/SplitMix64 are pure Kotlin, unit tested with known vectors:
+- [x] Scoring, the draw and FNV-1a/SplitMix64 are pure Kotlin, unit tested with known vectors:
       a fixed seed gives a fixed word; recomputing gives the same word (SELECT-004, SELECT-006).
-- [ ] A property test over random tag weights at their floors asserts every pool word's
+- [x] A property test over random tag weights at their floors asserts every pool word's
       probability is above zero (SELECT-005 invariant).
-- [ ] Pool exhaustion returns the 20 least recently shown words (SELECT-003).
-- [ ] The date's row is insert-if-absent; a test runs two selections for one date and finds one
+- [x] Pool exhaustion returns the 20 least recently shown words (SELECT-003).
+- [x] The date's row is insert-if-absent; a test runs two selections for one date and finds one
       row, and a later vote leaves it unchanged (SELECT-008 invariant).
-- [ ] The trace's probabilities sum to 1 over the pool, and the chosen word is always in the
+- [x] The trace's probabilities sum to 1 over the pool, and the chosen word is always in the
       trace (SELECT-009).
 - [ ] Store listing reviewed: this page is `store: omit`, and any claim in
       `docs/store/listing.md` that cites it is still true (STORE-LIST-002, STORE-LIST-003).

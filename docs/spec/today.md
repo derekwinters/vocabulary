@@ -74,15 +74,15 @@ own life, and a tip for using it in conversation. Each answer nudges the user's 
 
 ## Build checklist
 
-- [ ] Example ranking is pure and unit tested (TODAY-005); `SelectionEngine` has no reference
+- [x] Example ranking is pure and unit tested (TODAY-005); `SelectionEngine` has no reference
       to the user's contexts (TODAY-005 invariant).
-- [ ] `LevelModel.update` is pure and unit tested with the TODAY-008 examples, clamping, and the
+- [x] `LevelModel.update` is pure and unit tested with the TODAY-008 examples, clamping, and the
       7-day hold (TODAY-008, TODAY-009 invariant).
-- [ ] A test feeds 30 correct answers on consecutive days and finds no 7-day window with two
+- [x] A test feeds 30 correct answers on consecutive days and finds no 7-day window with two
       changes of *L* (TODAY-009 invariant).
 - [ ] Robolectric test with a fixed clock: quiz, answer, reveal, re-open shows reveal; advancing
       the clock past midnight shows a new quiz (TODAY-001, TODAY-011).
-- [ ] The answer row is written once; a second answer for the same date is rejected
+- [x] The answer row is written once; a second answer for the same date is rejected
       (TODAY-002).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

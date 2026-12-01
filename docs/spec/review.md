@@ -45,10 +45,10 @@ comes back tomorrow.
 
 ## Build checklist
 
-- [ ] `Leitner.next(box, correct, date)` is pure and unit tested for every box, both outcomes
+- [x] `Leitner.next(box, correct, date)` is pure and unit tested for every box, both outcomes
       and box 5 (REVIEW-003, REVIEW-004).
 - [ ] Due list ordering and count with a fixed clock (REVIEW-004, REVIEW-005).
-- [ ] A test answers a review session and finds the level score and tag weights unchanged
+- [x] A test answers a review session and finds the level score and tag weights unchanged
       (REVIEW-004 invariant).
 - [ ] Robolectric test: history rows show result and vote; the badge shows the due count
       (REVIEW-001, REVIEW-005).

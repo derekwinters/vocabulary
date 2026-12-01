@@ -17,7 +17,7 @@ without ever touching the user's history.
   | `schemaVersion` | integer | `1`. Any other value is a load failure (WORD-006). |
   | `datasetVersion` | string | Non-empty. Any change means "re-seed" (WORD-010); it is compared for equality, never ordered. |
   | `license` | string | The dataset's licence, `CC BY-SA 4.0`. |
-  | `attribution` | string[] | At least one line; shown verbatim in About (SETTINGS-009). |
+  | `attribution` | (string or object)[] | At least one entry, each a line of text or an object `{name, license, note, url}` (only `name` required). Shown in About (SETTINGS-009): a string verbatim, an object as one line "name · license · note · url" with absent parts left out. |
   | `levels` | object[] | Exactly 10, see WORD-002. |
   | `tags` | object[] | `{id, label, group}`, see WORD-003. |
   | `words` | object[] | See WORD-004. |
@@ -52,7 +52,7 @@ without ever touching the user's history.
   | `level` | 1..10, and `zipf` lies in that level's band. |
   | `zipf` | Number, 1.4 ≤ zipf < 8.0. |
   | `pos` | `noun`, `verb`, `adjective` or `adverb`. |
-  | `ipa` | Optional; omitted or a non-empty string. |
+  | `ipa` | Optional; omitted (or `null`) or a non-empty string. |
   | `definition` | Non-empty. Does not contain the headword as a whole word (case-insensitive), so a quiz option never gives the answer away. |
   | `otherDefinitions` | 0 to 5 strings. |
   | `forms` | Optional; 0 or more strings, the word's irregular inflected forms (e.g. `speak` → `["spoke", "spoken"]`). Regular inflections (-s, -es, -ed, -ing, -er, -est and their spelling changes) are not listed. |
@@ -104,13 +104,13 @@ without ever touching the user's history.
 
 ## Build checklist
 
-- [ ] Parser and validator are pure Kotlin (no Android types), unit tested with fixture files
+- [x] Parser and validator are pure Kotlin (no Android types), unit tested with fixture files
       for each rule, unknown fields, and a dropped word (WORD-006, WORD-007).
-- [ ] The real asset passes strict validation in a unit test (WORD-008 invariant).
-- [ ] Re-seed is one `@Transaction`; a test seeds version A with history rows, re-seeds version B
+- [x] The real asset passes strict validation in a unit test (WORD-008 invariant).
+- [x] Re-seed is one `@Transaction`; a test seeds version A with history rows, re-seeds version B
       that removes and changes words, and checks every history row is unchanged (WORD-010
       invariant).
-- [ ] Id → text+pos → text matching is a pure, unit-tested function (WORD-011).
+- [x] Id → text+pos → text matching is a pure, unit-tested function (WORD-011).
 - [ ] The dataset's licence and attribution are shown in About (SETTINGS-009).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

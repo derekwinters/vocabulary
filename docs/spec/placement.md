@@ -49,7 +49,9 @@ and retaken from Settings.
 - **PLACE-006** The word for a question at level *L* is drawn uniformly from placement-eligible
   words at *L* not yet asked in this test, preferring words never asked in an earlier
   placement test (falling back to any unasked word at *L*). The random source is injected, so
-  tests and screenshots are repeatable.
+  tests and screenshots are repeatable. (A list meeting WORD-005 never runs out of words at a
+  level; for a smaller one the pick falls back to any unasked word at *L*, then to the nearest
+  level with one, and the question counts as asked at that level.)
 
   **Invariant — No word appears twice in one test**, either as the asked word or as a correct
   answer; distractors may repeat.
@@ -103,12 +105,12 @@ and retaken from Settings.
 
 ## Build checklist
 
-- [ ] Distractor choice is a pure function of the word list, the word and an injected random
+- [x] Distractor choice is a pure function of the word list, the word and an injected random
       source, unit tested for every rule and each fallback step (PLACE-004).
-- [ ] The staircase and the estimator are pure and unit tested, including the PLACE-009 example,
+- [x] The staircase and the estimator are pure and unit tested, including the PLACE-009 example,
       the bounds at 1 and 10, and the fallback (PLACE-005, PLACE-009 invariant).
-- [ ] A test of a 20-question run asserts no repeated word (PLACE-006 invariant).
-- [ ] A test asserts a finished placement writes no history, review or vote rows (PLACE-011
+- [x] A test of a 20-question run asserts no repeated word (PLACE-006 invariant).
+- [x] A test asserts a finished placement writes no history, review or vote rows (PLACE-011
       invariant).
 - [ ] Robolectric test: onboarding resumes at the step reached; Skip gives level 4 (PLACE-001,
       PLACE-010).
