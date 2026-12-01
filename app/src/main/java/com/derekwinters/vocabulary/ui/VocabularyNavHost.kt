@@ -30,6 +30,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.ui.common.PlaceholderScreen
+import com.derekwinters.vocabulary.ui.onboarding.placementGraph
 
 object Routes {
     const val TODAY = "today"
@@ -151,7 +152,7 @@ fun TabScaffold(selected: TopTab, onSelect: (TopTab) -> Unit, content: @Composab
  * HOME-005: a destination with its enter, exit, pop-enter and pop-exit motion set explicitly
  * from [NavMotion], never the library's default cross-fade.
  */
-private fun NavGraphBuilder.destination(
+internal fun NavGraphBuilder.destination(
     route: String,
     slidePx: Int,
     arguments: List<NamedNavArgument> = emptyList(),
@@ -178,10 +179,12 @@ private fun NavGraphBuilder.tab(tab: TopTab, slidePx: Int, content: @Composable 
  * The app's navigation: the four tabs of HOME-001 under one bottom bar, Today first.
  * [pendingRoute] is a screen requested from outside the UI (for example a notification); it is
  * opened on top of Today and then reported back through [onPendingRouteHandled].
+ * [startDestination] is Today, or onboarding while it is not complete (HOME-006, `AppStart`).
  */
 @Composable
 fun VocabularyNavHost(
     pendingRoute: String? = null,
+    startDestination: String = Routes.TODAY,
     onPendingRouteHandled: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
     screens: VocabularyScreens = AppScreens,
@@ -197,7 +200,7 @@ fun VocabularyNavHost(
         CompositionLocalProvider(LocalTabPadding provides tabPadding) {
             NavHost(
                 navController = nav,
-                startDestination = Routes.TODAY,
+                startDestination = startDestination,
                 modifier = Modifier.fillMaxSize(),
                 // HOME-005: the same motion as every destination's own, so nothing falls back to
                 // the library's cross-fade.
@@ -210,6 +213,7 @@ fun VocabularyNavHost(
                 tab(TopTab.REVIEW, slide) { screens.Review() }
                 tab(TopTab.PROGRESS, slide) { screens.Progress() }
                 tab(TopTab.SETTINGS, slide) { screens.Settings() }
+                placementGraph(nav, slide)
             }
         }
     }

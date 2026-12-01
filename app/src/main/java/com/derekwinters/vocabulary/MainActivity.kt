@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.derekwinters.vocabulary.ui.VocabularyNavHost
+import com.derekwinters.vocabulary.ui.onboarding.AppStart
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             VocabularyTheme {
-                VocabularyNavHost()
+                // HOME-006: onboarding until it is complete, then the tabs.
+                AppStart()
             }
         }
     }

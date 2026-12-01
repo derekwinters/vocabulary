@@ -20,12 +20,14 @@ and retaken from Settings.
   4. The **test** (PLACE-003 to PLACE-008), then its **result** (PLACE-009).
   5. **Daily reminder** (NOTIF-002).
 
-  Back moves to the previous step; Back on Welcome leaves the app. Leaving mid-onboarding and
-  reopening the app resumes at the step reached, except that an unfinished test restarts at
-  the placement intro.
+  Back moves to the previous step; Back on Welcome leaves the app. The previous step of the
+  result is the placement intro, and of the reminder the result (after a test) or the
+  placement intro (after a skip); Back during the test asks first (PLACE-008). The step shown
+  is stored as it changes, Back included, so leaving mid-onboarding and reopening the app
+  resumes at the step reached, except that an unfinished test restarts at the placement intro.
 - **PLACE-002** Daily contexts: every `topic` tag (WORD-003) as a multi-select chip, in label
   order, under "Where do you talk most? Pick any." Zero or more may be chosen. The choice is
-  saved as the user's contexts and only decides which example sentences are shown
+  saved as the user's contexts on each tap and only decides which example sentences are shown
   (TODAY-005); it never changes which word is chosen. It can be changed later (SETTINGS-003).
 
 ## The question
@@ -59,7 +61,8 @@ and retaken from Settings.
   penalty, and a wrong option is not treated worse than "I don't know".
 - **PLACE-008** No right/wrong feedback is shown during the test; the next question follows
   at once. The header shows "Question *n* of 20" and a progress bar. Back during the test asks
-  "Stop the test? Your answers will be discarded." and, if confirmed, discards it.
+  "Stop the test? Your answers will be discarded." and, if confirmed, discards it and shows the
+  placement intro again.
 
 ## The result
 
@@ -94,8 +97,9 @@ and retaken from Settings.
 
 - **PLACE-012** "Retake placement test" in Settings asks "Retake the placement test? Your level
   will be replaced by the new result. Your history, votes and review are kept." On confirm it
-  runs the placement intro, test and result (not Welcome, contexts or reminder) as full-window
-  screens, then returns to Settings. The new result replaces *L* and *s* and resets the weekly
+  runs the placement intro (without the Skip button), test and result (not Welcome, contexts or
+  reminder) as one full-window screen, then returns to Settings; Back on the intro or the result
+  returns to Settings too. The new result replaces *L* and *s* and resets the weekly
   guard (TODAY-009). Stopping a retake changes nothing. A retake never changes a word of the
   day already chosen (SELECT-008).
 - **PLACE-013** Every placement record is kept: date-time, source (placement, skipped,
@@ -112,7 +116,8 @@ and retaken from Settings.
 - [x] A test of a 20-question run asserts no repeated word (PLACE-006 invariant).
 - [x] A test asserts a finished placement writes no history, review or vote rows (PLACE-011
       invariant).
-- [ ] Robolectric test: onboarding resumes at the step reached; Skip gives level 4 (PLACE-001,
+- [x] Robolectric test: onboarding resumes at the step reached; Skip gives level 4 (PLACE-001,
       PLACE-010).
+- [x] Robolectric test: stopping a retake changes nothing (PLACE-012).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).
