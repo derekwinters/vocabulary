@@ -20,10 +20,10 @@ comes back tomorrow.
   card (without "Practice another word"), its date and original answer, its Leitner box and
   next due date, every review answer with its date, the vote controls (TAG-001), and
   "Why this word?" (WHY-002). A word whose id no longer matches the word list (WORD-011) shows
-  its snapshot word, part of speech, level and definition only. The original answer reads
-  "Right", "Wrong" or "I didn't know"; a wrong answer also shows the definition chosen.
-  "Why this word?" is shown only when the record has a trace and the How it works trace screen
-  exists in the app.
+  its snapshot word, part of speech, level and definition only. The card is the one Today and
+  practice show: the original answer is its TODAY-003 answer, and "Why this word?" shows
+  whenever the record has a trace, as on Today. The vote controls are TAG-001's, with
+  TAG-002's sheet, and a vote cast here is stored as cast from history (TAG-004).
 
 ## Leitner review
 
@@ -57,6 +57,8 @@ comes back tomorrow.
 - [x] Due list ordering and count with a fixed clock (REVIEW-004, REVIEW-005).
 - [x] A test answers a review session and finds the level score and tag weights unchanged
       (REVIEW-004 invariant).
+- [x] Robolectric test: the word detail shows the shared card and vote row, and a thumbs down
+      there is stored with source history (REVIEW-002, TAG-001, TAG-004).
 - [x] Robolectric test: history rows show result and vote; the badge shows the due count
       (REVIEW-001, REVIEW-005).
 - [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is

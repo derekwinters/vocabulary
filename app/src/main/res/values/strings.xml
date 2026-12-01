@@ -69,23 +69,18 @@
     <string name="review_result_right">Right</string>
     <string name="review_result_wrong">Wrong</string>
     <string name="review_result_dont_know">I didn\'t know</string>
-    <string name="review_vote_up">Thumbs up</string>
-    <string name="review_vote_down">Thumbs down</string>
     <plurals name="review_badge_description">
         <item quantity="one">%1$s word due for review</item>
         <item quantity="other">%1$s words due for review</item>
     </plurals>
 
     <!-- Word detail (REVIEW-002). -->
-    <string name="detail_synonyms">Synonyms: %1$s</string>
-    <string name="detail_answered_on">Answered %1$s: %2$s</string>
-    <string name="detail_you_chose">You chose: %1$s</string>
+    <string name="detail_answered">Answered %1$s</string>
     <string name="detail_review_heading">Review</string>
     <string name="detail_box">Box %1$d of %2$d · next review %3$s</string>
     <string name="detail_not_in_review">Not in review</string>
     <string name="detail_no_reviews">Not reviewed yet</string>
     <string name="detail_review_answer">%1$s: %2$s</string>
-    <string name="detail_not_for_me">Not for me: %1$s</string>
 
     <!-- Review session (REVIEW-004). -->
     <string name="session_progress">Word %1$d of %2$d</string>
