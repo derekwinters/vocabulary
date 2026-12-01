@@ -2,6 +2,7 @@ package com.derekwinters.vocabulary
 
 import android.app.Application
 import com.derekwinters.vocabulary.data.AppDatabase
+import com.derekwinters.vocabulary.data.VocabularyRepository
 import java.time.Clock
 
 open class VocabularyApp : Application() {
@@ -14,4 +15,19 @@ open class VocabularyApp : Application() {
 
     /** The on-device database (PRIV-002), opened on first use. */
     val database: AppDatabase by lazy { AppDatabase.build(this) }
+
+    /**
+     * All app data goes through here. The word list is read from the bundled asset (WORD-001) and
+     * validated strictly in debug builds (WORD-007). Nothing is loaded until first use.
+     */
+    val repository: VocabularyRepository by lazy {
+        VocabularyRepository(
+            db = database,
+            clock = clock,
+            datasetText = {
+                assets.open(VocabularyRepository.ASSET_PATH).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            },
+            strictDataset = BuildConfig.DEBUG,
+        )
+    }
 }
