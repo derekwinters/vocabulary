@@ -14,12 +14,16 @@ comes back tomorrow.
   answered word of the day and practice word, newest first, grouped by date. Each row shows
   the word, its level, "Practice" for a practice word, the result (✓ correct, ✗ wrong, ? I
   don't know) and the current vote (thumbs up, thumbs down or none). With no history it says
-  "Words you meet will appear here."
+  "Words you meet will appear here." Each date heading is the full local date ("Friday,
+  December 4, 2026"); the level is shown as WORD-012 says.
 - **REVIEW-002** Tapping a row opens the word's detail as a full-window screen: the TODAY-004
   card (without "Practice another word"), its date and original answer, its Leitner box and
   next due date, every review answer with its date, the vote controls (TAG-001), and
   "Why this word?" (WHY-002). A word whose id no longer matches the word list (WORD-011) shows
-  its snapshot word, part of speech, level and definition only.
+  its snapshot word, part of speech, level and definition only. The original answer reads
+  "Right", "Wrong" or "I didn't know"; a wrong answer also shows the definition chosen.
+  "Why this word?" is shown only when the record has a trace and the How it works trace screen
+  exists in the app.
 
 ## Leitner review
 
@@ -31,13 +35,16 @@ comes back tomorrow.
   answer it shows the right definition and the result, and "Next". A correct answer moves the
   word to the next box (box 5 stays 5); a wrong answer or "I don't know" moves it to box 1. The
   word is then due on the answer date plus its new box's interval. The user may stop at any
-  time; answered words keep their new state, unanswered ones stay due. The session ends with
-  "*n* of *m* right".
+  time with Back; answered words keep their new state, unanswered ones stay due, and no summary
+  is shown. After the last due word the session ends with "*n* of *m* right", where *m* is the
+  number of words asked in the session and *n* those answered right, and "Done" returns to the
+  Review tab. The due words are fixed when the session starts.
 
   **Invariant — Review never changes the level or tag weights.** Review answers are stored
   only in the review log.
 - **REVIEW-005** The Review tab's bar item shows a badge with the due count when it is above 0
-  (capped at "99+"), recomputed when the date changes.
+  (capped at "99+"), recomputed when the date changes (the app clock is read again at least
+  once a minute while the app is shown) and whenever a word is answered or reviewed.
 - **REVIEW-006** Words that do not match the current word list (WORD-011) are not due and are
   never asked; their state is kept and resumes if a later word list matches them again.
 - **REVIEW-007** Due dates are local dates from the app clock (CORE-CLOCK-001), not instants,
@@ -47,10 +54,10 @@ comes back tomorrow.
 
 - [x] `Leitner.next(box, correct, date)` is pure and unit tested for every box, both outcomes
       and box 5 (REVIEW-003, REVIEW-004).
-- [ ] Due list ordering and count with a fixed clock (REVIEW-004, REVIEW-005).
+- [x] Due list ordering and count with a fixed clock (REVIEW-004, REVIEW-005).
 - [x] A test answers a review session and finds the level score and tag weights unchanged
       (REVIEW-004 invariant).
-- [ ] Robolectric test: history rows show result and vote; the badge shows the due count
+- [x] Robolectric test: history rows show result and vote; the badge shows the due count
       (REVIEW-001, REVIEW-005).
-- [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
+- [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

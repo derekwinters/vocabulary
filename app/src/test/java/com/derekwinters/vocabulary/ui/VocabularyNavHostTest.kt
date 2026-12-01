@@ -28,6 +28,9 @@ import androidx.navigation.compose.rememberNavController
 import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.store.ShowcaseComposeTest
 import com.derekwinters.vocabulary.store.StoreShotDevice
+import com.derekwinters.vocabulary.ui.review.ReviewButton
+import com.derekwinters.vocabulary.ui.review.ReviewContent
+import com.derekwinters.vocabulary.ui.review.ReviewTabState
 import com.derekwinters.vocabulary.ui.theme.VocabularyTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -40,7 +43,8 @@ import org.robolectric.annotation.Config
 
 /**
  * Requirement IDs refer to docs/spec/screens.md (HOME-). Drives the real [VocabularyNavHost] and
- * bottom bar with the app's own tab screens ([AppScreens]), each wrapped in a full-size box tagged
+ * bottom bar with the app's own tab screens ([AppScreens]; a tab that reads the database through
+ * its stateless content), each wrapped in a full-size box tagged
  * [screenTag], so the motion tests (HOME-005) can follow where each screen is while the clock is
  * paused. No database or VocabularyApp is involved.
  */
@@ -54,8 +58,13 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         @Composable
         override fun Today() = Screen(TopTab.TODAY.route) { AppScreens.Today() }
 
+        // The Review tab reads the database, so it is drawn here from an empty state (REVIEW-001).
         @Composable
-        override fun Review() = Screen(TopTab.REVIEW.route) { AppScreens.Review() }
+        override fun Review(navigate: (route: String) -> Unit) =
+            Screen(TopTab.REVIEW.route) { ReviewContent(EMPTY_REVIEW, onStartReview = {}, onOpenWord = {}) }
+
+        @Composable
+        override fun reviewDueCount(): Int = 0
 
         @Composable
         override fun Progress() = Screen(TopTab.PROGRESS.route) { AppScreens.Progress() }
@@ -216,5 +225,7 @@ class VocabularyNavHostTest : ShowcaseComposeTest() {
         const val DONE = 400L
 
         fun screenTag(route: String) = "screen-$route"
+
+        val EMPTY_REVIEW = ReviewTabState(ReviewButton.NothingYet, days = emptyList(), levels = emptyMap())
     }
 }

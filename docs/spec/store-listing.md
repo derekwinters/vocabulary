@@ -31,7 +31,10 @@ screen is built, its shot shows that screen with the showcase data, and this lis
 on it.
 
 - **STORE-SHOT-001** The Today tab (HOME-001). Light theme.
-- **STORE-SHOT-002** The Review tab (HOME-001). Dark theme.
+- **STORE-SHOT-002** The Review tab (HOME-001). Dark theme. The "Review 3 due words" button
+  (REVIEW-001) over a history of three days:
+  today's word of the day answered right with a thumbs up, a practice word answered wrong with
+  a thumbs down, and earlier words with each result and no vote.
 - **STORE-SHOT-003** The Progress tab (HOME-001). Light theme.
 - **STORE-SHOT-004** The Settings tab (HOME-001). Dark theme.
 

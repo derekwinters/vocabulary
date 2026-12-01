@@ -2,4 +2,53 @@
 <resources>
     <!-- STORE-LIST-008: the app's name, equal to the store title (title.txt). -->
     <string name="app_name">Simple Vocabulary</string>
+
+    <!-- Shared by full-window screens (HOME-004). -->
+    <string name="back">Back</string>
+    <string name="level_number">Level %1$d</string>
+
+    <!-- Review tab (docs/spec/review.md). -->
+    <plurals name="review_start">
+        <item quantity="one">Review %1$d due word</item>
+        <item quantity="other">Review %1$d due words</item>
+    </plurals>
+    <string name="review_nothing_due_next">Nothing due — next review %1$s</string>
+    <string name="review_nothing_due">Nothing due</string>
+    <string name="review_nothing_yet">Nothing to review yet</string>
+    <string name="review_history_empty">Words you meet will appear here.</string>
+    <string name="review_practice">Practice</string>
+    <string name="review_result_right">Right</string>
+    <string name="review_result_wrong">Wrong</string>
+    <string name="review_result_dont_know">I didn\'t know</string>
+    <string name="review_vote_up">Thumbs up</string>
+    <string name="review_vote_down">Thumbs down</string>
+    <plurals name="review_badge_description">
+        <item quantity="one">%1$s word due for review</item>
+        <item quantity="other">%1$s words due for review</item>
+    </plurals>
+
+    <!-- Word detail (REVIEW-002). -->
+    <string name="detail_also_means">Also means</string>
+    <string name="detail_use_it_today">Use it today</string>
+    <string name="detail_synonyms">Synonyms: %1$s</string>
+    <string name="detail_answered_on">Answered %1$s: %2$s</string>
+    <string name="detail_you_chose">You chose: %1$s</string>
+    <string name="detail_review_heading">Review</string>
+    <string name="detail_box">Box %1$d of %2$d · next review %3$s</string>
+    <string name="detail_not_in_review">Not in review</string>
+    <string name="detail_no_reviews">Not reviewed yet</string>
+    <string name="detail_review_answer">%1$s: %2$s</string>
+    <string name="detail_why">Why this word?</string>
+    <string name="detail_not_for_me">Not for me: %1$s</string>
+
+    <!-- Review session (REVIEW-004). -->
+    <string name="session_progress">Word %1$d of %2$d</string>
+    <string name="session_dont_know">I don\'t know</string>
+    <string name="session_next">Next</string>
+    <string name="session_moved">Box %1$d · next review %2$s</string>
+    <string name="session_summary">%1$d of %2$d right</string>
+    <string name="session_done">Done</string>
+    <string name="session_nothing_due">Nothing is due for review.</string>
+    <string name="session_option_right">Right answer</string>
+    <string name="session_option_chosen">Your answer</string>
 </resources>
