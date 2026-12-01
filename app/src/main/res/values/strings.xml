@@ -2,4 +2,32 @@
 <resources>
     <!-- STORE-LIST-008: the app's name, equal to the store title (title.txt). -->
     <string name="app_name">Simple Vocabulary</string>
+
+    <!-- Today and practice (docs/spec/today.md). -->
+    <!-- TODAY-002 -->
+    <string name="today_quiz_header">Word of the day · Level %1$d</string>
+    <!-- TODAY-012 -->
+    <string name="practice_quiz_header">Practice · Level %1$d</string>
+    <!-- PLACE-003 -->
+    <string name="quiz_dont_know">I don\'t know</string>
+    <!-- TODAY-003 -->
+    <string name="answer_correct">Correct</string>
+    <string name="answer_wrong">Not quite</string>
+    <string name="answer_dont_know">You didn\'t know this one</string>
+    <!-- TODAY-004 -->
+    <string name="card_also_means">Also means</string>
+    <string name="card_examples">Examples</string>
+    <string name="card_use_it_today">Use it today</string>
+    <string name="card_synonyms">Synonyms</string>
+    <!-- WHY-002 -->
+    <string name="card_why">Why this word?</string>
+    <!-- TODAY-012 -->
+    <string name="card_practice">Practice another word</string>
+    <string name="practice_title">Practice</string>
+    <string name="practice_another">Another word</string>
+    <string name="practice_done">Done</string>
+    <!-- HOME-004 -->
+    <string name="navigate_back">Back</string>
+    <!-- TODAY-007, WORD-007 -->
+    <string name="word_list_unavailable">The word list could not be loaded</string>
 </resources>
