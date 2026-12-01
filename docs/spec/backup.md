@@ -105,7 +105,13 @@ device backup and phone-to-phone transfer also carry the app's data.
   user table; any failure rolls back to exactly the data before. Nothing user-visible is kept
   outside Room (only the reminder's last-notified date, NOTIF-010, which is not restored).
 - **BACKUP-008** After a restore the reminder alarm is recomputed (NOTIF-008) and the app shows
-  Today.
+  Today, read again from the restored data (TODAY-013). When the file's onboarding is not done,
+  onboarding opens at its first step at once instead (HOME-006), with no restart of the app.
+
+  **Invariant — Today never holds a word record id across a restore.** A restore gives every
+  word record a new row id, so no screen may answer or show a record by an id it read before
+  the restore; Today observes its word by date, and answering a record that no longer exists
+  changes nothing and never crashes.
 - **BACKUP-009** **Invariant — Export then import is lossless.** Restoring a file into an empty
   app and exporting again gives the same JSON apart from `exportedAt` and the one level event
   the restore itself records (BACKUP-007).
@@ -124,5 +130,9 @@ device backup and phone-to-phone transfer also carry the app's data.
 - [x] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
       finds every table unchanged (BACKUP-007 invariant).
 - [x] No storage permission in the manifest; SAF only (PRIV-003).
+- [x] Robolectric test: a restore with no word for today, while Today's quiz is shown, chooses
+      today's word again and answering it is stored (BACKUP-008 invariant, TODAY-013).
+- [x] Start routing reopens onboarding when a restore stores a step below done (BACKUP-008,
+      HOME-006).
 - [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is
       still true, and at least one does (`store: headline`; STORE-LIST-003, STORE-LIST-004).

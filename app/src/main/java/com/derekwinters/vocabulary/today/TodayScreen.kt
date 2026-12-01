@@ -38,8 +38,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 
 /**
@@ -65,15 +66,29 @@ class TodayViewModel(
         .flatMapLatest { date -> dayState(date) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, WordUiState.Loading)
 
-    private fun dayState(date: LocalDate): Flow<WordUiState> = flow {
-        emit(WordUiState.Loading)
-        // SELECT-007: chosen now if not chosen yet; null only when the word list failed (TODAY-007).
-        if (repository.wordOfTheDay(date) == null) {
-            emit(WordUiState.Unavailable)
-            return@flow
+    /**
+     * TODAY-013: the day's word is observed by its date, never by a remembered record id, so a
+     * restore that replaces it (BACKUP-008) shows the restored word. When the date has no word
+     * (none chosen yet, or a restore removed it), today's is chosen now (SELECT-007); a past date
+     * left without its word moves on to today instead of choosing a word for a day gone by.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun dayState(date: LocalDate): Flow<WordUiState> =
+        repository.observeWordOfTheDay(date).transformLatest { record ->
+            if (record != null) {
+                emitAll(repository.observeWordState(flowOf(record)))
+                return@transformLatest
+            }
+            emit(WordUiState.Loading)
+            val now = repository.today()
+            if (now != date) {
+                shownDate.value = now
+                return@transformLatest
+            }
+            // SELECT-007: chosen now; it then arrives through the observed flow. Null only when
+            // the word list failed (TODAY-007).
+            if (repository.wordOfTheDay(date) == null) emit(WordUiState.Unavailable)
         }
-        emitAll(repository.observeWordState(repository.observeWordOfTheDay(date)))
-    }
 
     /**
      * TODAY-011: re-reads the date. A new day's word shows from local midnight, except that a
@@ -114,7 +129,9 @@ class TodayViewModel(
         val quiz = state.value as? WordUiState.Quiz ?: return
         if (answerJob?.isActive == true) return
         answerJob = viewModelScope.launch {
-            val result = repository.answerWord(quiz.quiz.recordId, option)
+            // TODAY-013: null when a restore removed the record; the observed day then shows the
+            // word that replaced it, so there is nothing to do here.
+            val result = repository.answerWord(quiz.quiz.recordId, option) ?: return@launch
             if (result.levelUpdate != null && result.record.date == repository.today()) cancelReminder()
         }
     }

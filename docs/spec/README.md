@@ -9,7 +9,7 @@ tests reference these IDs. Change the spec before the code.
 | [placement.md](placement.md) | PLACE-001 … PLACE-013 | Onboarding, daily contexts, the question form and distractors, the adaptive placement test, its estimator, skip and retake |
 | [selection.md](selection.md) | SELECT-001 … SELECT-010 | Target level, pool, the score factors, the seeded weighted draw, one word per day, selection traces |
 | [steering.md](steering.md) | TAG-001 … TAG-006 | Thumbs up/down, "not relevant" tags, tag weights recomputed from the vote log, reset |
-| [today.md](today.md) | TODAY-001 … TODAY-012 | The Today tab: quiz then reveal, example choice, level adaptation and its weekly limit, midnight, practice words |
+| [today.md](today.md) | TODAY-001 … TODAY-013 | The Today tab: quiz then reveal, example choice, level adaptation and its weekly limit, midnight, practice words, re-reading after a restore |
 | [review.md](review.md) | REVIEW-001 … REVIEW-007 | History list, word detail, Leitner review quizzes, due badge |
 | [progress.md](progress.md) | PROG-001 … PROG-006 | Level card and chart, streak, words learned, accuracy by level |
 | [notifications.md](notifications.md) | NOTIF-001 … NOTIF-010 | The daily reminder: permission, inexact alarm, rescheduling, content that never reveals the word, suppression |

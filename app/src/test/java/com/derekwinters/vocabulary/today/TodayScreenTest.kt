@@ -22,6 +22,9 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.derekwinters.vocabulary.R
+import com.derekwinters.vocabulary.backup.BackupCodec
+import com.derekwinters.vocabulary.backup.BackupDecode
+import com.derekwinters.vocabulary.backup.BackupService
 import com.derekwinters.vocabulary.data.RepositoryTestSupport
 import com.derekwinters.vocabulary.data.VocabularyRepository
 import com.derekwinters.vocabulary.data.VoteSource
@@ -239,6 +242,62 @@ class TodayScreenTest : ShowcaseComposeTest() {
         assertEquals(VoteSource.TODAY, vote.source)
         waitFor(hasTestTag(VoteTags.UP) and isOn())
         assertEquals(answered, record(today))
+    }
+
+    /** backup.md BACKUP-001: a backup made on 3 December, with no word for today. */
+    private fun restoreYesterdaysBackup() = runBlocking {
+        val text = checkNotNull(javaClass.getResource("/backup/backup-v1.json")).readText(Charsets.UTF_8)
+        val file = (BackupCodec.decode(text) as BackupDecode.Valid).file
+        assertTrue(file.days.none { it.date == today.toString() })
+        val repo = RepositoryTestSupport.repository(db, clock)
+        BackupService(db, repo, clock, appVersion = "0.1.0").restore(file)
+    }
+
+    private fun waitForQuizOf(vm: TodayViewModel, record: WordRecordEntity) =
+        composeRule.waitUntil(TIMEOUT) { (vm.state.value as? WordUiState.Quiz)?.quiz?.recordId == record.id }
+
+    // TODAY-013 invariant, backup.md BACKUP-008: a restore replaces today's word record with a
+    // file that has none for today, while Today's quiz is shown. Today re-reads the day from the
+    // database: today's word is chosen again as a new record, and answering it is stored, with
+    // no crash on the record the restore removed.
+    @Test
+    fun aRestoreRemovingTodaysWordChoosesAgainAndAnswers() {
+        val vm = newViewModel()
+        show(vm)
+        waitForQuiz()
+        val before = checkNotNull(record(today))
+
+        restoreYesterdaysBackup()
+        composeRule.waitUntil(TIMEOUT) { record(today) != null }
+        val chosen = checkNotNull(record(today))
+        assertNotEquals(before.id, chosen.id)
+        waitForQuizOf(vm, chosen)
+
+        tap(WordTags.option(chosen.correctOption))
+        waitForCard()
+        composeRule.onNodeWithText(context.getString(R.string.answer_correct)).assertIsDisplayed()
+        val stored = checkNotNull(record(today))
+        assertEquals(chosen.id, stored.id)
+        assertTrue(stored.answered)
+        assertEquals(1, reminderCancels)
+    }
+
+    // TODAY-013, TODAY-011: an unanswered quiz kept past midnight whose record a restore removed
+    // moves on to the new day's quiz; no word is chosen for the day gone by.
+    @Test
+    fun aRestoreRemovingAKeptQuizMovesToTheNewDay() {
+        val vm = newViewModel()
+        show(vm)
+        waitForQuiz()
+        clock.set(LocalDateTime.of(2026, 12, 5, 0, 1))
+        composeRule.runOnIdle { vm.refreshDate() }
+        composeRule.onNodeWithTag(WordTags.QUIZ).assertExists()
+
+        restoreYesterdaysBackup()
+        composeRule.waitUntil(TIMEOUT) { record(tomorrow) != null }
+        val next = checkNotNull(record(tomorrow))
+        waitForQuizOf(vm, next)
+        assertNull(record(today))
     }
 
     // TODAY-007: when the word list failed to load, Today shows that message and nothing else.

@@ -56,7 +56,7 @@ class WordDetailTest : ShowcaseComposeTest() {
     fun answerAWord() {
         record = runBlocking {
             val chosen = repo.todayWord()!!
-            repo.answerWord(chosen.id, chosen.correctOption).record
+            checkNotNull(repo.answerWord(chosen.id, chosen.correctOption)).record
         }
     }
 

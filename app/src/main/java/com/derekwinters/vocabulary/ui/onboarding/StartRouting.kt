@@ -36,15 +36,17 @@ object StartRouting {
 
     /**
      * HOME-006: what to show for the dataset state and the stored onboarding step (null while the
-     * profile is not read yet). [mainShown] is whether this process has already shown the tabs.
+     * profile is not read yet). [mainShown] is whether the tabs are shown now.
      *
      * HOME-006 invariant: onboarding is shown only while the step is before
-     * [OnboardingStep.DONE], and never again once the tabs have been shown; the tabs are shown
-     * only once it is done.
+     * [OnboardingStep.DONE]; the tabs are shown only once it is done. Once the tabs are shown,
+     * nothing but a step below done brings onboarding back, and only a restore of a backup whose
+     * onboarding is not done stores one (BACKUP-008): a retake keeps the step (PLACE-012).
      */
     fun start(dataset: DatasetState, onboardingStep: Int?, mainShown: Boolean): AppStartState = when {
-        mainShown -> AppStartState.MAIN
         onboardingStep != null && onboardingStep >= OnboardingStep.DONE -> AppStartState.MAIN
+        mainShown && onboardingStep != null -> AppStartState.ONBOARDING
+        mainShown -> AppStartState.MAIN
         dataset is DatasetState.Failed -> AppStartState.FAILED
         onboardingStep == null -> AppStartState.LOADING
         else -> AppStartState.ONBOARDING
