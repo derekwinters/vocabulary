@@ -64,10 +64,17 @@ class StoreArtTest {
     fun iconDrawsTheLauncherForegroundScaledFromTheSafeZone() {
         val icon = StoreArt.icon(context)
         fun px(dp: Float) = ((dp - 18f) * 512f / 72f).toInt()
-        // The A's crossbar, a #1361A7 line 5 dp thick along y = 54 dp, here at x = 44 dp.
-        assertEquals(blue, icon[px(44f), px(54f)])
-        // The speech bubble's top edge, a #818589 line 5 dp thick along y = 30 dp, here at x = 54 dp.
-        assertEquals(outlineGrey, icon[px(54f), px(30f)])
+        // The book's spine, a #818589 line 5 dp thick along x = 54 dp from y = 39 to 73 dp, here at
+        // y = 56 dp.
+        assertEquals(outlineGrey, icon[px(54f), px(56f)])
+        // The stem of the small a on the left page, a #1361A7 line 5 dp thick along x = 46 dp from
+        // y = 47.5 to 58.5 dp, here at y = 56 dp.
+        assertEquals(blue, icon[px(46f), px(56f)])
+        // The first text line on the right page, a #818589 line 4 dp thick along y = 48 dp from
+        // x = 61 to 74 dp, here at x = 67 dp.
+        assertEquals(outlineGrey, icon[px(67f), px(48f)])
+        // The right page between its two text lines (y = 48 and 57 dp): the white background.
+        assertEquals(white, icon[px(67f), px(52.5f)])
         // Inside the viewport but away from the figure: the white background layer.
         assertEquals(white, icon[px(24f), px(24f)])
     }
