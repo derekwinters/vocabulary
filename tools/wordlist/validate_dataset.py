@@ -8,13 +8,16 @@ Usage::
 Checks
     * top-level schema: keys, schemaVersion, datasetVersion (YYYY.MM.DD),
       license, attribution entries;
-    * levels 1-10 present with their bands; tag vocabulary well formed
+    * levels 1-N present (N = the levels in ``levels.json``, 12) with their
+      bands; tag vocabulary well formed
       (groups ``topic`` and ``register`` only, unique ids);
     * every word: required keys only, unique id, valid level / POS, Zipf inside
-      its level band, >= 1 topic tag and >= 1 register tag (all known ids),
+      its level band, or, for a demoted transparent derivative, inside the band
+      of its ``frequencyLevel`` (one or two levels above ``level``),
+      >= 1 topic tag and >= 1 register tag (all known ids),
       usage tip present, examples are ``{text, contexts}`` objects whose text
       uses the word (or an inflection / listed form) and whose contexts are
-      topic tag ids; levels 1-3 need >= 1 example, levels 4-10 need >= 3;
+      topic tag ids; levels 1-3 need >= 1 example, levels 4 and up need >= 3;
     * definitions and otherDefinitions never contain the headword or an
       obvious inflection; all four register tags exist;
     * per level: at least ``--min-per-level`` (100) words and
@@ -43,7 +46,8 @@ WORD_REQUIRED = {
     "id", "word", "level", "zipf", "pos", "definition", "otherDefinitions", "examples",
     "usageTip", "synonyms", "forms", "tags", "placementEligible",
 }
-WORD_OPTIONAL = {"ipa"}
+WORD_OPTIONAL = {"ipa", "frequencyLevel"}
+MAX_DEMOTION = 2
 POS_VALUES = {"noun", "verb", "adjective", "adverb"}
 TAG_GROUPS = {wl.TOPIC_GROUP, wl.REGISTER_GROUP}
 VERSION_RE = re.compile(r"^\d{4}\.\d{2}\.\d{2}$")
@@ -92,8 +96,12 @@ def validate(
             err(f"attribution[{i}] needs non-empty name, url, license, note")
 
     levels = {lv.get("level"): lv for lv in data.get("levels") or [] if isinstance(lv, dict)}
-    if sorted(levels) != list(range(1, 11)):
-        err(f"levels must be exactly 1-10, got {sorted(k for k in levels if k is not None)}")
+    expected_levels = [lv["level"] for lv in wl.load_levels()]
+    if sorted(levels) != expected_levels:
+        err(
+            f"levels must be exactly {expected_levels[0]}-{expected_levels[-1]}, "
+            f"got {sorted(k for k in levels if k is not None)}"
+        )
     for n, lv in levels.items():
         for k in ("name", "cefr", "zipfMin"):
             if lv.get(k) in (None, ""):
@@ -141,10 +149,16 @@ def validate(
         if level not in levels:
             err(f"{where}: unknown level {level}")
             continue
-        lv = levels[level]
+        band_level = w.get("frequencyLevel", level)
+        if "frequencyLevel" in w and (
+            not isinstance(band_level, int) or band_level not in levels or not 1 <= band_level - level <= MAX_DEMOTION
+        ):
+            err(f"{where}: frequencyLevel {band_level!r} must be 1 to {MAX_DEMOTION} levels above level {level}")
+            band_level = level
+        lv = levels[band_level]
         z = w["zipf"]
         if not isinstance(z, (int, float)) or z < lv["zipfMin"] or (lv["zipfMax"] is not None and z >= lv["zipfMax"]):
-            err(f"{where}: zipf {z} outside level {level} band")
+            err(f"{where}: zipf {z} outside level {band_level} band")
         if w["pos"] not in POS_VALUES:
             err(f"{where}: pos must be one of {sorted(POS_VALUES)}")
         forms = w["forms"] if isinstance(w["forms"], list) else []

@@ -38,8 +38,8 @@ class DatasetSeedingTest {
         val repo = RepositoryTestSupport.repository(db)
         val state = repo.prepare()
         assertTrue(state is DatasetState.Ready)
-        assertEquals(100, db.datasetDao().wordCount())
-        assertEquals(10, db.datasetDao().levels().size)
+        assertEquals(120, db.datasetDao().wordCount())
+        assertEquals(12, db.datasetDao().levels().size)
         assertEquals(WordFixtures.dataset.datasetVersion, db.datasetDao().info()?.datasetVersion)
         assertEquals(listOf("became"), db.datasetDao().word("become")?.forms)
         val profile = repo.currentProfile()
@@ -72,7 +72,8 @@ class DatasetSeedingTest {
     }
 
     // WORD-010 invariant: re-seeding never deletes or rewrites user data. Version A is seeded and
-    // history written; version B removes one word and changes another; every user row is unchanged.
+    // history written; version B removes one word, and changes another's definition and moves it a
+    // level down as a demoted derivative (WORD-004 frequencyLevel); every user row is unchanged.
     @Test
     fun reseedKeepsUserData() = runBlocking<Unit> {
         RepositoryTestSupport.repository(db).prepare()
@@ -89,7 +90,13 @@ class DatasetSeedingTest {
                     .map {
                         val o = it.jsonObject
                         if (o["id"] == JsonPrimitive("angry")) {
-                            kotlinx.serialization.json.JsonObject(o + ("definition" to JsonPrimitive("with plenty to do")))
+                            kotlinx.serialization.json.JsonObject(
+                                o + mapOf(
+                                    "definition" to JsonPrimitive("with plenty to do"),
+                                    "level" to JsonPrimitive(1),
+                                    "frequencyLevel" to JsonPrimitive(2),
+                                ),
+                            )
                         } else {
                             o
                         }
@@ -100,7 +107,9 @@ class DatasetSeedingTest {
         assertEquals("B", (state as DatasetState.Ready).datasetVersion)
         assertNull(db.datasetDao().word("able"))
         assertEquals("with plenty to do", db.datasetDao().word("angry")?.definition)
-        assertEquals(99, db.datasetDao().wordCount())
+        assertEquals(1, db.datasetDao().word("angry")?.level)
+        assertEquals(2, busy.level)
+        assertEquals(119, db.datasetDao().wordCount())
         assertEquals(before, userTables())
     }
 

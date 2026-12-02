@@ -7,9 +7,9 @@ the user's, where each word's weight is the product of three explainable factors
 seeded, so it can be repeated exactly, and every draw writes down why it chose what it chose
 (WHY-001).
 
-- **SELECT-001** The **target level** is *T* = clamp(*L* + 1, 1, 10), where *L* is the user's
+- **SELECT-001** The **target level** is *T* = clamp(*L* + 1, 1, 12), where *L* is the user's
   level (TODAY-008) at the moment of selection. The **level range** is *T* − 1 to *T* + 1,
-  limited to 1..10.
+  limited to 1..12.
 - **SELECT-002** The **pool** is every word in the level range that has never been shown as a
   word of the day or a practice word (TODAY-012), matched by WORD-011. Placement and review
   never remove a word from the pool.
@@ -64,7 +64,9 @@ seeded, so it can be repeated exactly, and every draw writes down why it chose w
   tagFactor, noveltyFactor, score and probability (score ÷ sum) — plus the chosen word with the
   same fields even when it is not in the top 10.
 - **SELECT-010** Changing any formula, constant or rule on this page bumps the algorithm
-  version. Traces are kept forever and shown on the transparency screen (WHY-001).
+  version. Traces are kept forever and shown on the transparency screen (WHY-001). Version 2
+  widened the levels from 1..10 to 1..12 (WORD-002); nothing else changed, so the same seed
+  still gives the same *r*.
 
 ## Build checklist
 

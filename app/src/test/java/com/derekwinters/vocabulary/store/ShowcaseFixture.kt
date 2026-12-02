@@ -70,7 +70,7 @@ object ShowcaseFixture {
     val clock: Clock = Clock.fixed(now.atZone(zone).toInstant(), zone)
     val today: LocalDate = now.toLocalDate()
 
-    /** WORD-002: the word list's ten levels, names and CEFR labels. */
+    /** WORD-002: the word list's twelve levels, names and CEFR labels. */
     val levels: List<LevelInfo> = listOf(
         LevelInfo(1, "Everyday", "A1", 5.0, 8.0),
         LevelInfo(2, "Familiar", "A2", 4.6, 5.0),
@@ -82,6 +82,8 @@ object ShowcaseFixture {
         LevelInfo(8, "Refined", "C1", 2.2, 2.6),
         LevelInfo(9, "Erudite", "C2", 1.8, 2.2),
         LevelInfo(10, "Rare gems", "C2", 1.4, 1.8),
+        LevelInfo(11, "Scholarly", "C2+", 1.2, 1.4),
+        LevelInfo(12, "Lexicographer", "C2+", 1.0, 1.2),
     )
 
     /** WORD-003: the word list's tags, in its order. */
@@ -570,7 +572,7 @@ object ShowcaseFixture {
 
     /** SETTINGS-009: the bundled word list's version, licence and attribution, as seeded. */
     val datasetInfo = DatasetInfoEntity(
-        datasetVersion = "2026.12.01",
+        datasetVersion = "2026.12.02",
         schemaVersion = 1,
         license = "CC BY-SA 4.0",
         attribution = listOf(

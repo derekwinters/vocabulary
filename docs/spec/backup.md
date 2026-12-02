@@ -82,7 +82,7 @@ device backup and phone-to-phone transfer also carry the app's data.
 
   The full check also refuses: a date, time or date-time that does not parse; text that is not
   UTF-8; a word reference with neither `id` nor `word`, or without `pos`, `level` or
-  `definition`; an option index outside its `options`; *L* outside 1 to 10 or a review box
+  `definition`; an option index outside its `options`; *L* outside 1 to 12 or a review box
   outside 1 to 5; and two entries the database keeps one of (two `days` on one date, two
   `practice` or two `traces` with one `date` and `purpose`, two `votes` or two `review` entries
   for one word). An oversize file shows the invalid-file message.

@@ -30,14 +30,16 @@ class SelectionEngineTest {
         words = list, lastShown = lastShown, placementCorrect = placementCorrect, tagWeights = tagWeights,
     )
 
-    // SELECT-001: T = clamp(L + 1, 1, 10); the range is T ± 1 within 1..10.
+    // SELECT-001: T = clamp(L + 1, 1, 12); the range is T ± 1 within 1..12.
     @Test
     fun targetAndRange() {
         assertEquals(5, SelectionEngine.targetLevel(4))
-        assertEquals(10, SelectionEngine.targetLevel(10))
+        assertEquals(11, SelectionEngine.targetLevel(10))
+        assertEquals(12, SelectionEngine.targetLevel(12))
         assertEquals(2, SelectionEngine.targetLevel(1))
         assertEquals(4..6, SelectionEngine.levelRange(5))
-        assertEquals(9..10, SelectionEngine.levelRange(10))
+        assertEquals(9..11, SelectionEngine.levelRange(10))
+        assertEquals(11..12, SelectionEngine.levelRange(12))
         assertEquals(1..3, SelectionEngine.levelRange(2))
     }
 
@@ -111,7 +113,7 @@ class SelectionEngineTest {
         val a = SelectionEngine.select(input())!!
         val b = SelectionEngine.select(input())!!
         assertEquals(a, b)
-        // Regression vector for algorithm version 1 on the fixture: r = 0.02928… and the sum is
+        // Regression vector (unchanged since algorithm version 1) on the fixture: r = 0.02928… and the sum is
         // 20, so the draw takes the first word by id whose running total passes 0.586: the
         // first id, abnormal, is at the target level and scores 1.0.
         assertEquals(0.029280485929241595, a.trace.r, 0.0)
@@ -167,9 +169,9 @@ class SelectionEngineTest {
     // SELECT-009: probabilities over the whole pool sum to 1 (a pool of ten is listed whole).
     @Test
     fun probabilitiesSumToOne() {
-        val small = words.filter { it.level == 10 }
-        val t = SelectionEngine.select(input(level = 9, list = small))!!.trace
-        assertEquals(9..10, t.rangeMin..t.rangeMax)
+        val small = words.filter { it.level == 12 }
+        val t = SelectionEngine.select(input(level = 11, list = small))!!.trace
+        assertEquals(11..12, t.rangeMin..t.rangeMax)
         assertEquals(10, t.poolSize)
         assertEquals(10, t.candidates.size)
         assertEquals(1.0, t.candidates.sumOf { it.probability }, 1e-12)

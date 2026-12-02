@@ -1,6 +1,6 @@
 Simple Vocabulary teaches you one new English word a day, at your level, and keeps everything you do in it on your phone.
 
-- Start with a short placement test of 20 questions that finds your level on a 10-level scale built from how often words are used. You can skip it, and retake it any time from Settings.
+- Start with a short placement test of 20 questions that finds your level on a 12-level scale built from how often words are used. You can skip it, and retake it any time from Settings.
 - Each day, guess the meaning of your word from four definitions, then see the answer with other meanings, synonyms and a tip on using it.
 - Want more? Practice extra words any time; practice never changes your word of the day.
 - Examples come from the everyday situations you choose, like work, family or food, so the words fit your own conversations.

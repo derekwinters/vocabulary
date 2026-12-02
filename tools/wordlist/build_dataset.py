@@ -21,7 +21,9 @@ Inputs
 
 Outputs
     * ``app/src/main/assets/vocabulary/words.json``: every authored word with
-      ``keep: true``, sorted by level then word.
+      ``keep: true``, sorted by level then word. A word demoted as a
+      transparent derivative also carries ``frequencyLevel``, the level its
+      Zipf value alone would give it.
     * ``app/src/test/resources/vocabulary/words-fixture.json``: same schema,
       the first 10 placement-eligible words (alphabetical) of each level, for
       fast app unit tests.
@@ -44,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wordlist_lib as wl  # noqa: E402
 
 SCHEMA_VERSION = 1
-DATASET_VERSION = "2026.12.01"
+DATASET_VERSION = "2026.12.02"
 LICENSE = "CC BY-SA 4.0"
 FIXTURE_WORDS_PER_LEVEL = 10
 
@@ -112,8 +114,14 @@ def word_record(cand: dict, authored: dict) -> dict:
         "word": cand["word"],
         "level": cand["level"],
         "zipf": cand["zipf"],
-        "pos": cand["pos"],
     }
+    # A transparent derivative sits below the level its Zipf gives it
+    # (select_candidates rule 8); the frequency level is kept so the band
+    # check still holds.
+    freq_level = cand.get("frequencyLevel", cand["level"])
+    if freq_level != cand["level"]:
+        rec["frequencyLevel"] = freq_level
+    rec["pos"] = cand["pos"]
     if cand.get("ipa"):
         rec["ipa"] = cand["ipa"]
     rec.update(

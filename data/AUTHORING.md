@@ -19,7 +19,7 @@ Rules
 - Examples sound like real casual speech or texting: daily life, friends, family, work, errands, hobbies.
   Each example must contain the headword or an inflected form of it (e.g. vouch, vouched, vouching).
   The example must use the word in the sense of the candidate's `definition`.
-- Levels 1-3: 1-3 examples. Levels 4-10: exactly 3 examples, each in a different everyday context.
+- Levels 1-3: 1-3 examples. Levels 4-12: exactly 3 examples, each in a different everyday context. The level is the word's published level, after any demotion.
 - `contexts` on each example: 1-2 topic tag ids describing the situation.
 - `usageTip`: one sentence (max ~160 chars) on when/how to use it in conversation; may contrast a common synonym.
   Must not just restate the definition.

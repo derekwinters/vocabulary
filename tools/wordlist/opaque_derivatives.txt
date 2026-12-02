@@ -1,0 +1,32 @@
+# Words that look like a transparent derivative of a common word but are not,
+# so they keep the level their own frequency gives them
+# (select_candidates.transparent_base, docs/data/levels.md). One lowercase word
+# per line; '#' starts a comment. Add a word here when a review of the
+# candidates finds a look-alike: the base is a different word ("bashful" is
+# from "abash", not "bash") or the meaning is not guessable from the parts
+# ("hoodwink", "dismiss").
+baleful
+bashful
+billowing
+blackball
+blackmail
+browbeat
+chasten
+disabuse
+disclose
+disconcert
+dismiss
+dissimulate
+hardly
+hoodwink
+lionize
+listless
+listlessness
+logogram
+misgiving
+overlooking
+retroversion
+roundly
+stonewall
+undertaking
+underwrite
