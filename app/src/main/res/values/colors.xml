@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FFFFFF</color>
-    <!-- The launcher icon's letters ("Aa") and the speech bubble around them. -->
+    <!-- The launcher icon's open book: the small "a" on its left page is the figure; the book's
+         outline, spine and the text lines on its right page are the outline. -->
     <color name="launcher_icon_figure">#1361A7</color>
     <color name="launcher_icon_outline">#818589</color>
 </resources>
