@@ -12,7 +12,7 @@ moved, their streak, how many words they have met, and how well they do at each 
   to one decimal ("score 6.3"), and the next possible change, "Level can change from *date*"
   when the weekly limit holds (TODAY-009).
 - **PROG-003** The level chart is a step line of the level *L* over time, one point per level
-  event that changed *L* or came from placement, a retake, a skip or a restore, plus today, y axis 1 to 10, x axis dates, with "30 days / 90 days /
+  event that changed *L* or came from placement, a retake, a skip or a restore, plus today, y axis 1 to 12, x axis dates, with "30 days / 90 days /
   All" (default 90 days). Placement and retake points are marked. With one point it shows the
   single level and "Your level history starts here."
 - **PROG-007** The chart's x axis runs from the range's first date (today minus 30 or 90 days;
@@ -35,7 +35,7 @@ moved, their streak, how many words they have met, and how well they do at each 
 - **PROG-005** Counts: **words learned** = distinct words answered as word of the day or
   practice (placement does not count, PLACE-011); **mastered** = words in Leitner box 5
   (REVIEW-003); **due for review** (REVIEW-005).
-- **PROG-006** Accuracy by level: a row per level 1 to 10 that has answers, with answered,
+- **PROG-006** Accuracy by level: a row per level 1 to 12 that has answers, with answered,
   correct and % for word-of-the-day and practice answers (first answers only, not review),
   grouped by the word's level when it was answered. With no answers it says "Answer words to
   see your accuracy."

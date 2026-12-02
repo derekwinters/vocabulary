@@ -35,12 +35,12 @@ own life, and a tip for using it in conversation. Each answer nudges the user's 
 
 ## Level adaptation
 
-- **TODAY-008** The user has a whole level *L* (1..10, shown everywhere) and a level score *s*
+- **TODAY-008** The user has a whole level *L* (1..12, shown everywhere) and a level score *s*
   (a real number). Each answered word of the day or practice word *w* updates *s*:
   1. expected chance of a correct answer: *p* = 1 / (1 + e^(level(*w*) − *s* − 1)), so a word
      one level above *s* is a 50% chance;
   2. outcome *o* = 1 if correct, 0 if wrong or "I don't know";
-  3. *s*′ = *s* + 0.3 × (*o* − *p*), then clamped to [max(1, *L* − 1), min(10, *L* + 1)].
+  3. *s*′ = *s* + 0.3 × (*o* − *p*), then clamped to [max(1, *L* − 1), min(12, *L* + 1)].
 
   So an answer one level above *s* moves *s* by ±0.15; a surprise (right at two above, wrong at
   the user's own level) by about ±0.22. Examples from *s* = 6.0: right at level 7 → 6.15; wrong
@@ -86,8 +86,9 @@ own life, and a tip for using it in conversation. Each answer nudges the user's 
 
 - [x] Example ranking is pure and unit tested (TODAY-005); `SelectionEngine` has no reference
       to the user's contexts (TODAY-005 invariant).
-- [x] `LevelModel.update` is pure and unit tested with the TODAY-008 examples, clamping, and the
-      7-day hold (TODAY-008, TODAY-009 invariant).
+- [x] `LevelModel.update` is pure and unit tested with the TODAY-008 examples, clamping at 1
+      and 12 (a user at 10 can now move up), and the 7-day hold (TODAY-008, TODAY-009
+      invariant).
 - [x] A test feeds 30 correct answers on consecutive days and finds no 7-day window with two
       changes of *L* (TODAY-009 invariant).
 - [x] Robolectric test with a fixed clock: quiz, answer, reveal, re-open shows reveal; advancing

@@ -70,8 +70,8 @@ def build(repo):
 def test_build_shape_and_fixture(repo):
     data, fixture = build(repo)
     assert list(data) == validate_dataset.TOP_KEYS
-    assert len(data["words"]) == 120
-    assert len(fixture["words"]) == 100
+    assert len(data["words"]) == 12 * len(LEVELS)
+    assert len(fixture["words"]) == 10 * len(LEVELS)
     assert validate_dataset.validate(data, min_per_level=12, min_placement=10, warn_placement=0) == []
     assert validate_dataset.validate(fixture, min_per_level=10, min_placement=10, warn_placement=0) == []
     first = fixture["words"][0]
@@ -157,7 +157,7 @@ def test_duplicate_ids_levels_and_counts(valid):
     assert any("duplicate id" in p for p in problems(d))
     d = copy.deepcopy(valid)
     d["levels"] = d["levels"][:-1]
-    assert any("levels must be exactly 1-10" in p for p in problems(d))
+    assert any("levels must be exactly 1-12" in p for p in problems(d))
     errs = validate_dataset.validate(valid, min_per_level=100, min_placement=30)
     assert any("need >= 100" in p for p in errs)
     assert any("placement-eligible words, need >= 30" in p for p in errs)
@@ -166,13 +166,13 @@ def test_duplicate_ids_levels_and_counts(valid):
 def test_placement_warning(valid):
     warnings = []
     assert validate_dataset.validate(valid, min_per_level=12, min_placement=10, warn_placement=40, warnings=warnings) == []
-    assert len(warnings) == 10
+    assert len(warnings) == len(LEVELS)
 
 
 def test_pos_and_zipf_band(valid):
     d = copy.deepcopy(valid)
     d["words"][0]["pos"] = "preposition"
-    d["words"][1]["zipf"] = 1.0
+    d["words"][1]["zipf"] = 0.5
     errs = problems(d)
     assert any("pos must be" in p for p in errs)
     assert any("outside level" in p for p in errs)
@@ -187,3 +187,26 @@ def test_check_reproducible(repo, tmp_path):
     assert validate_dataset.check_reproducible(out, fix, "2026.12.01", cand_dir, auth_dir) == []
     out.write_text(out.read_text().replace("Example 0", "Changed 0", 1))
     assert validate_dataset.check_reproducible(out, fix, "2026.12.01", cand_dir, auth_dir)
+
+
+# WORD-004, docs/data/levels.md: a demoted transparent derivative keeps its
+# frequency level, and its Zipf must lie in that level's band.
+def test_frequency_level_of_a_demoted_word(repo):
+    cand_dir, auth_dir = repo
+    lv10 = LEVELS[9]
+    with open(cand_dir / "level-09.jsonl", "a") as fh:
+        fh.write(json.dumps(candidate("zzzdemoted", 9, zipf=round(lv10["zipfMin"] + 0.1, 2), frequencyLevel=10)) + "\n")
+    with open(auth_dir / "level-09.jsonl", "a") as fh:
+        fh.write(json.dumps(authored("zzzdemoted", 3)) + "\n")
+    data = build(repo)[0]
+    word = next(w for w in data["words"] if w["word"] == "zzzdemoted")
+    assert word["level"] == 9 and word["frequencyLevel"] == 10
+    plain = next(w for w in data["words"] if w["word"] != "zzzdemoted")
+    assert "frequencyLevel" not in plain
+    assert problems(data) == []
+    d = copy.deepcopy(data)
+    next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"] = 12  # three levels
+    assert any("frequencyLevel 12 must be 1 to 2 levels above" in p for p in problems(d))
+    d = copy.deepcopy(data)
+    del next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"]
+    assert any("outside level 9 band" in p for p in problems(d))

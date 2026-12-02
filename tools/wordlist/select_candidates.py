@@ -35,7 +35,8 @@ Selection rules (all deterministic; ties break on the word itself)
        offensive/vulgar/obscene/derogatory/disparaging/slur usage label
        (``wordlist_lib.is_offensive_definition``) or the word is listed in
        ``blocklist.txt``.
-    5. Level = Zipf band from ``levels.json``; Zipf < 1.4 is dropped.
+    5. Frequency level = Zipf band from ``levels.json``; Zipf < 1.0 (below
+       wordfreq's list) is dropped.
     6. Primary POS = POS with most senses (tie: n, v, a, r). Primary sense =
        its first sense in OEWN order whose definition does not contain the
        headword or an inflection of it (falling back through later senses and
@@ -43,9 +44,17 @@ Selection rules (all deterministic; ties break on the word itself)
        candidate gets ``definition: null`` + ``needsDefinitionOverride`` and
        ``build_dataset.py`` drops it unless an authored definition exists.
     7. Score = conversational usefulness (see ``score_candidate``); top 300 per
-       level (150 for L1 and L2, which mainly feed the placement test), with a
-       part-of-speech mix (``POS_MIX``: 40% adjectives, 30% verbs, 25% nouns,
-       5% adverbs; shortfalls filled by score).
+       level (150 for L1 and L2, which mainly feed the placement test; 650 for
+       L11 and L12, where writers drop more), with a part-of-speech mix
+       (``POS_MIX``: 40% adjectives, 30% verbs, 25% nouns, 5% adverbs;
+       shortfalls filled by score). Words already in ``data/authored/`` are
+       always selected and count towards those slots (``select_top``).
+    8. Level = frequency level, moved one level easier for a transparent
+       derivative of a much more common base, two when the base is very common
+       (``transparent_base``, ``demotion_steps``): "dishearten" (Zipf 1.63) is
+       built on "heart" (5.31) and lands on level 8, not 10. Candidates carry
+       ``frequencyLevel`` and ``derivedFrom`` ({base, affix, baseZipf} or null).
+       Look-alikes listed in ``opaque_derivatives.txt`` are never demoted.
 """
 
 from __future__ import annotations
@@ -66,10 +75,13 @@ import wordlist_lib as wl  # noqa: E402
 
 DEFAULT_OEWN = wl.HERE / ".cache" / "english-wordnet-2024.xml.gz"
 DEFAULT_OUT = wl.REPO_ROOT / "data" / "candidates"
+DEFAULT_AUTHORED = wl.REPO_ROOT / "data" / "authored"
 
 POS_ORDER = ("n", "v", "a", "r")
 PER_LEVEL_DEFAULT = 300
-PER_LEVEL_OVERRIDES = {1: 150, 2: 150}
+# L1 and L2 mainly feed the placement test. L11 and L12 offer more because
+# writers drop more of the rarest words (archaic, technical, spelling variants).
+PER_LEVEL_OVERRIDES = {1: 150, 2: 150, 11: 650, 12: 650}
 # Share of each level's slots reserved per part of speech (rest filled by score).
 POS_MIX = {"adjective": 0.40, "verb": 0.30, "noun": 0.25, "adverb": 0.05}
 SYNONYM_MIN_ZIPF = 2.0
@@ -210,17 +222,176 @@ def score_candidate(c: dict, level_min: float) -> float:
     return round(primary + 0.5 * mean - concrete + band + examples + placement - caveats - override, 4)
 
 
-def build_candidates(entries: list[dict], synsets: dict[str, dict], zipf_fn, levels: list[dict], blocklist: set[str]):
-    """Return (candidates_by_level, stats). ``zipf_fn(word) -> float``."""
+# --------------------------------------------------------------------------
+# Transparent derivatives (effective level)
+# --------------------------------------------------------------------------
+
+# A word is a transparent derivative when it is its base plus a productive
+# affix (or two common words joined) and the base is much more common. Its
+# Zipf frequency then over-rates its difficulty, so it is placed one level
+# easier, or two when the base is very common.
+DERIVATIVE_MIN_GAP = 1.0        # base Zipf at least this much above the word's
+DERIVATIVE_BASE_MIN_ZIPF = 2.5  # and at least this (level 8 or easier: a word adults know)
+DERIVATIVE_VERY_COMMON_ZIPF = 4.5  # base this common: two levels easier
+COMPOUND_PART_MIN_ZIPF = 3.5    # both halves of a compound at least this common
+MAX_DERIVATION_STEPS = 2        # fearfulness -> fearful -> fear
+
+# Which parts of speech the word and its base must have for each affix
+# (word POS, allowed base POS). Prefixes keep the POS of their base.
+SAME_POS = None
+AFFIX_POS: dict[str, tuple[frozenset[str], frozenset[str] | None]] = {
+    "un-": (frozenset("nva"), SAME_POS), "dis-": (frozenset("nva"), SAME_POS),
+    "mis-": (frozenset("nva"), SAME_POS), "re-": (frozenset("v"), SAME_POS),
+    "over-": (frozenset("nva"), SAME_POS), "under-": (frozenset("nva"), SAME_POS),
+    "out-": (frozenset("nva"), SAME_POS), "en-": (frozenset("v"), frozenset("na")),
+    "-ness": (frozenset("n"), frozenset("a")), "-less": (frozenset("a"), frozenset("nv")),
+    "-ful": (frozenset("a"), frozenset("nv")), "-ish": (frozenset("a"), frozenset("na")),
+    "-ly": (frozenset("ra"), frozenset("an")), "-ment": (frozenset("n"), frozenset("v")),
+    "-able": (frozenset("a"), frozenset("vn")), "-ity": (frozenset("n"), frozenset("a")),
+    "-ize": (frozenset("v"), frozenset("na")), "-er": (frozenset("n"), frozenset("v")),
+    "-en": (frozenset("v"), frozenset("na")),
+}
+
+# Affixes whose look-alikes are common ("repose" is not "pose" again, "liver"
+# is not someone who lives, "entail" is not about a tail): a definition of the
+# word's first (most common) definition must carry the affix's meaning or use
+# the base itself.
+AFFIX_GLOSS = {
+    "re-": re.compile(r"\b(again|anew|once more)\b"),
+    "en-": re.compile(r"\b(make|put|cause to)\b"),
+    "-er": re.compile(r"\b(person|someone|somebody|one who|one that|whoever|device|machine)\b"),
+}
+# "-ly" making an adjective from a noun (friendly, cowardly) must mean "like a ...".
+LY_ADJECTIVE_GLOSS = re.compile(r"\b(like|befitting|characteristic|typical|suitable|manner)\b")
+
+
+def _uses_base(definitions: list[str], base: str) -> bool:
+    """True when a definition uses ``base``, an inflection of it, or a word
+    built on it ("not cheerful" uses "cheer")."""
+    return any(wl.text_uses_word(d, base) for d in definitions)
+
+
+def _step_ok(affix: str, word_pos: set[str], base: str, base_pos: set[str], definitions: list[str]) -> bool:
+    """The part-of-speech and meaning checks for one derivation step.
+
+    ``definitions`` are the derived word's, most common sense first."""
+    allowed_word, allowed_base = AFFIX_POS[affix]
+    if affix == "-ly":
+        # An adverb from an adjective (sadly), or an adjective from a noun
+        # that means "like a ..." (cowardly), never a look-alike (comely).
+        if "r" in word_pos and "a" in base_pos:
+            return True
+        first = definitions[:1]
+        return "a" in word_pos and "n" in base_pos and (
+            _uses_base(first, base) or any(LY_ADJECTIVE_GLOSS.search(d.lower()) for d in first)
+        )
+    if not word_pos & allowed_word:
+        return False
+    if allowed_base is SAME_POS:
+        if not word_pos & base_pos & allowed_word:
+            return False
+    elif not base_pos & allowed_base:
+        return False
+    gloss = AFFIX_GLOSS.get(affix)
+    if gloss is not None:
+        first = definitions[:1]
+        return _uses_base(first, base) or any(gloss.search(d.lower()) for d in first)
+    return True
+
+
+def transparent_base(word, word_pos, zipf_fn, lemma_pos, definitions_of, opaque=frozenset()):
+    """The most common base ``word`` is a transparent derivative of, or None.
+
+    Returns ``{"base", "affix", "baseZipf"}``. ``word_pos`` is the word's set
+    of POS letters, ``lemma_pos`` maps every WordNet lemma to its POS letters,
+    ``definitions_of(w)`` returns a lemma's definitions and ``zipf_fn(w)`` its
+    Zipf frequency. A base must be a WordNet lemma (lowercase, not a function
+    word), pass the affix's POS and meaning checks, be at least
+    DERIVATIVE_BASE_MIN_ZIPF and DERIVATIVE_MIN_GAP more common than the word.
+    A derivation may take up to MAX_DERIVATION_STEPS steps (fearfulness ->
+    fearful -> fear, dishearten -> hearten -> heart); the intermediate word need
+    not be common. Compounds (barehanded, backdate) count when both halves are
+    common lemmas; their base frequency is the rarer half's. Words listed in
+    ``opaque`` (look-alikes such as "remiss") are never derivatives.
+    """
+    if word in opaque:
+        return None
+    z = zipf_fn(word)
+    best = None
+
+    def consider(base, affix, base_zipf):
+        nonlocal best
+        if base_zipf < DERIVATIVE_BASE_MIN_ZIPF or base_zipf < z + DERIVATIVE_MIN_GAP:
+            return
+        key = (-round(base_zipf, 2), base, affix)
+        if best is None or key < best["_key"]:
+            best = {"base": base, "affix": affix, "baseZipf": round(base_zipf, 2), "_key": key}
+
+    def is_lemma(w):
+        return w in lemma_pos and w not in FUNCTION_WORDS and CANDIDATE_RE.match(w)
+
+    frontier = [(word, set(word_pos), definitions_of(word), [])]
+    for _step in range(MAX_DERIVATION_STEPS):
+        nxt = []
+        for current, cur_pos, cur_defs, affixes in frontier:
+            for base, affix in wl.derivation_bases(current):
+                if base == word or not is_lemma(base) or base in opaque:
+                    continue
+                if not _step_ok(affix, cur_pos, base, lemma_pos[base], cur_defs):
+                    continue
+                chain = affixes + [affix]
+                consider(base, "+".join(chain), zipf_fn(base))
+                nxt.append((base, set(lemma_pos[base]), definitions_of(base), chain))
+        frontier = nxt
+    for a, b in wl.compound_splits(word):
+        parts = [a, b]
+        if not is_lemma(a):
+            continue
+        if not is_lemma(b):
+            # "handed" in "barehanded": a noun plus -ed.
+            stem = b[:-2] if b.endswith("ed") else None
+            if not (stem and len(stem) >= 3 and is_lemma(stem) and "n" in lemma_pos[stem]):
+                continue
+            parts = [a, stem]
+        za, zb = zipf_fn(parts[0]), zipf_fn(parts[1])
+        if min(za, zb) >= COMPOUND_PART_MIN_ZIPF:
+            consider(f"{parts[0]}+{parts[1]}", "compound", min(za, zb))
+    if best is not None:
+        del best["_key"]
+    return best
+
+
+def demotion_steps(base_zipf: float) -> int:
+    """Levels a transparent derivative is moved down: 2 for a very common base, else 1."""
+    return 2 if base_zipf >= DERIVATIVE_VERY_COMMON_ZIPF else 1
+
+
+def build_candidates(
+    entries: list[dict],
+    synsets: dict[str, dict],
+    zipf_fn,
+    levels: list[dict],
+    blocklist: set[str],
+    opaque: frozenset[str] | set[str] = frozenset(),
+):
+    """Return (candidates_by_level, stats). ``zipf_fn(word) -> float``.
+
+    ``opaque`` lists words that look like derivatives but are not
+    (``opaque_derivatives.txt``); they keep their frequency level."""
     entry_by_id = {e["id"]: e for e in entries}
     lemma_pos: dict[str, set[str]] = defaultdict(set)
     by_word: dict[str, list[dict]] = defaultdict(list)
     irregular_of: dict[str, list[tuple[str, str]]] = defaultdict(list)  # form -> [(base, pos)]
+    defs_by_lemma: dict[str, list[str]] = defaultdict(list)  # first definition per sense, OEWN order
     for e in entries:
         lemma_pos[e["lemma"]].add(e["pos"])
         by_word[e["lemma"]].append(e)
         for f in e["forms"]:
             irregular_of[f].append((e["lemma"], e["pos"]))
+        for sid in e["senses"]:
+            d = synsets[sid]["definitions"] if sid in synsets else []
+            if d and d[0]:
+                defs_by_lemma[e["lemma"]].append(d[0])
 
     # Regular inflection index: form -> {(base, pos)}; only for plausible bases.
     regular_of: dict[str, set[tuple[str, str]]] = defaultdict(set)
@@ -263,8 +434,8 @@ def build_candidates(entries: list[dict], synsets: dict[str, dict], zipf_fn, lev
             continue
 
         z = zipf(word)
-        level = wl.level_for_zipf(z, levels)
-        if level is None:
+        zipf_level = wl.level_for_zipf(z, levels)
+        if zipf_level is None:
             stats["drop_low_frequency"] += 1
             continue
 
@@ -368,9 +539,22 @@ def build_candidates(entries: list[dict], synsets: dict[str, dict], zipf_fn, lev
         lexfiles = list(dict.fromkeys(sense_lexfiles))
         pos_name = {"n": "noun", "v": "verb", "a": "adjective", "r": "adverb"}
 
+        # Effective level: a transparent derivative of a much more common base
+        # is easier than its frequency says (rule 8).
+        derived = transparent_base(
+            word, set(senses_by_pos), zipf, lemma_pos, lambda w: defs_by_lemma.get(w, []), opaque
+        )
+        level = zipf_level
+        if derived is not None:
+            level = max(levels[0]["level"], zipf_level - demotion_steps(derived["baseZipf"]))
+            if level != zipf_level:
+                stats["demoted_derivative"] += 1
+
         cand = {
             "word": word,
             "level": level,
+            "frequencyLevel": zipf_level,
+            "derivedFrom": derived,
             "zipf": round(z, 2),
             "pos": pos_name[primary_pos],
             "otherPos": [pos_name[p] for p in pos_order if p != primary_pos],
@@ -398,12 +582,21 @@ def build_candidates(entries: list[dict], synsets: dict[str, dict], zipf_fn, lev
     return by_level, dict(stats)
 
 
-def select_top(by_level: dict[int, list[dict]], pos_mix: dict[str, float] | None = None) -> dict[int, list[dict]]:
+def select_top(
+    by_level: dict[int, list[dict]],
+    pos_mix: dict[str, float] | None = None,
+    pinned: frozenset[str] | set[str] = frozenset(),
+) -> dict[int, list[dict]]:
     """Pick the best candidates per level with a part-of-speech mix.
 
     Scores alone favour adjectives (few, clean senses), so each POS first gets
     its quota of the level's slots (``POS_MIX``), best score first; unused
     slots are then filled from the best remaining candidates of any POS.
+
+    ``pinned`` words (already authored in ``data/authored/``) are always
+    selected, at whatever level they now fall in, and count towards the
+    level's slots and POS quotas, so authored content is never orphaned and
+    re-running the selection after authoring changes nothing.
     Output is sorted by score, ties broken by word.
     """
     pos_mix = POS_MIX if pos_mix is None else pos_mix
@@ -412,13 +605,28 @@ def select_top(by_level: dict[int, list[dict]], pos_mix: dict[str, float] | None
     for level, cands in by_level.items():
         limit = PER_LEVEL_OVERRIDES.get(level, PER_LEVEL_DEFAULT)
         ranked = sorted(cands, key=key)
-        chosen: list[dict] = []
-        for pos, share in pos_mix.items():
-            chosen += [c for c in ranked if c["pos"] == pos][: int(limit * share)]
+        chosen: list[dict] = [c for c in ranked if c["word"] in pinned]
         picked = {c["word"] for c in chosen}
-        chosen += [c for c in ranked if c["word"] not in picked][: limit - len(chosen)]
+        for pos, share in pos_mix.items():
+            have = sum(1 for c in chosen if c["pos"] == pos)
+            room = max(0, min(int(limit * share) - have, limit - len(chosen)))
+            chosen += [c for c in ranked if c["pos"] == pos and c["word"] not in picked][:room]
+        picked = {c["word"] for c in chosen}
+        chosen += [c for c in ranked if c["word"] not in picked][: max(0, limit - len(chosen))]
         out[level] = sorted(chosen, key=key)
     return out
+
+
+def load_authored_words(authored_dir: Path) -> set[str]:
+    """Every word with a row in ``data/authored/level-*.jsonl`` (kept or not)."""
+    words: set[str] = set()
+    for path in sorted(authored_dir.glob("level-*.jsonl")):
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    words.add(json.loads(line)["word"])
+    return words
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -432,6 +640,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--oewn", type=Path, default=DEFAULT_OEWN, help="OEWN 2024 LMF XML(.gz)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory for level-XX.jsonl")
+    ap.add_argument(
+        "--authored", type=Path, default=DEFAULT_AUTHORED, help="authored rows whose words stay selected (pinned)"
+    )
     args = ap.parse_args(argv)
 
     from wordfreq import zipf_frequency  # imported lazily so tests need no wordfreq data
@@ -442,9 +653,13 @@ def main(argv: list[str] | None = None) -> int:
     t1 = time.monotonic()
     levels = wl.load_levels()
     by_level, stats = build_candidates(
-        entries, synsets, lambda w: zipf_frequency(w, "en"), levels, wl.load_blocklist()
+        entries, synsets, lambda w: zipf_frequency(w, "en"), levels, wl.load_blocklist(), wl.load_opaque()
     )
-    selected = select_top(by_level)
+    pinned = load_authored_words(args.authored) if args.authored.is_dir() else set()
+    selected = select_top(by_level, pinned=pinned)
+    missing = sorted(pinned - {c["word"] for rows in selected.values() for c in rows})
+    if missing:
+        print(f"warning: {len(missing)} authored word(s) are no longer candidates: {', '.join(missing)}", file=sys.stderr)
     for lv in levels:
         n = lv["level"]
         write_jsonl(args.out / f"level-{n:02d}.jsonl", selected.get(n, []))
@@ -456,7 +671,13 @@ def main(argv: list[str] | None = None) -> int:
         n = lv["level"]
         rows = selected.get(n, [])
         pe = sum(1 for r in rows if r["placementEligible"])
-        print(f"L{n:<2} pool={len(by_level.get(n, [])):5d} selected={len(rows):3d} placementEligible={pe}", file=sys.stderr)
+        new = sum(1 for r in rows if r["word"] not in pinned)
+        dem = sum(1 for r in rows if r["level"] != r["frequencyLevel"])
+        print(
+            f"L{n:<2} pool={len(by_level.get(n, [])):5d} selected={len(rows):3d} new={new:3d} "
+            f"demoted={dem:3d} placementEligible={pe}",
+            file=sys.stderr,
+        )
     print(f"parse {t1 - t0:.1f}s, select {t2 - t1:.1f}s, total {t2 - t0:.1f}s", file=sys.stderr)
     return 0
 

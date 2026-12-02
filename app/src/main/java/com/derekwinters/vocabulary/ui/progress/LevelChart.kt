@@ -22,7 +22,7 @@ import com.derekwinters.vocabulary.ui.review.ReviewModels
 
 /**
  * PROG-003, PROG-007: the level as a step line over [series], drawn with Compose Canvas: y from
- * level 1 (bottom) to 10 (top), x from the series' first date to today, placement and retake
+ * level 1 (bottom) to 12 (top), x from the series' first date to today, placement and retake
  * points circled. Its content description lists every point.
  */
 @Composable

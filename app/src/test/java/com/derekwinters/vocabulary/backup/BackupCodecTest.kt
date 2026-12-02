@@ -170,7 +170,10 @@ class BackupCodecTest {
         assertInvalid(root().editItem("days", 0) { d -> d.edit("word") { it.withoutField("definition") } }.toString())
         assertInvalid(root().editItem("review", 0) { it.withField("box", str("two")) }.toString())
         assertInvalid(root().withField("days", str("none")).toString())
-        assertInvalid(root().edit("level") { it.withField("level", num(11)) }.toString())
+        assertInvalid(root().edit("level") { it.withField("level", num(13)) }.toString())
+        assertInvalid(root().edit("level") { it.withField("level", num(0)) }.toString())
+        // Levels 11 and 12 exist since the word list grew to twelve levels (WORD-002).
+        assertEquals(12, valid(root().edit("level") { it.withField("level", num(12)) }.toString()).level.level)
         assertInvalid(root().editItem("review", 0) { it.withField("box", num(6)) }.toString())
     }
 

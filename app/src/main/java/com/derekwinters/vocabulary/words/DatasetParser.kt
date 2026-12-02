@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.words
 
+import com.derekwinters.vocabulary.rules.Rules
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -57,9 +58,17 @@ data class DatasetLimits(
 object DatasetParser {
 
     const val SCHEMA_VERSION = 1
-    const val LEVEL_COUNT = 10
-    const val ZIPF_MIN = 1.4
+    const val LEVEL_COUNT = Rules.MAX_LEVEL
+    const val ZIPF_MIN = 1.0
     const val ZIPF_CAP = 8.0
+
+    /** WORD-002: levels 2 to [LAST_WIDE_BAND_LEVEL] are [WIDE_BAND] wide, the levels below [NARROW_BAND]. */
+    const val LAST_WIDE_BAND_LEVEL = 10
+    const val WIDE_BAND = 0.4
+    const val NARROW_BAND = 0.2
+
+    /** WORD-004: a demoted transparent derivative's `frequencyLevel` is 1 to this many levels above its `level`. */
+    const val MAX_DEMOTION = 2
     const val MAX_OTHER_DEFINITIONS = 5
     const val MIN_EXAMPLES = 1
     const val MAX_EXAMPLES = 5
@@ -70,11 +79,16 @@ object DatasetParser {
 
     /** WORD-002: level [level]'s Zipf band, [min, max). */
     fun expectedBand(level: Int): Pair<Double, Double> =
-        if (level == 1) {
-            5.0 to ZIPF_CAP
-        } else {
-            val max = 5.0 - 0.4 * (level - 2)
-            (max - 0.4) to max
+        when {
+            level == 1 -> 5.0 to ZIPF_CAP
+            level <= LAST_WIDE_BAND_LEVEL -> {
+                val max = 5.0 - WIDE_BAND * (level - 2)
+                (max - WIDE_BAND) to max
+            }
+            else -> {
+                val max = expectedBand(LAST_WIDE_BAND_LEVEL).first - NARROW_BAND * (level - LAST_WIDE_BAND_LEVEL - 1)
+                (max - NARROW_BAND) to max
+            }
         }
 
     /**
@@ -178,7 +192,7 @@ object DatasetParser {
         return issues
     }
 
-    /** WORD-002: exactly ten levels, 1 to 10 once each, on the fixed Zipf bands. */
+    /** WORD-002: exactly [LEVEL_COUNT] levels, 1 to 12 once each, on the fixed Zipf bands. */
     private fun parseLevels(element: JsonElement?, issues: MutableList<DatasetIssue>): List<LevelInfo>? {
         val array = element as? JsonArray
         if (array == null) {
@@ -267,12 +281,26 @@ object DatasetParser {
         if (headword.isNullOrBlank()) fail("word must be a non-empty string")
         val level = o.int("level")
         val levelInfo = level?.let { levels[it] }
-        if (levelInfo == null) fail("level must be 1..10")
+        if (levelInfo == null) fail("level must be 1..$LEVEL_COUNT")
+        // WORD-004: a demoted transparent derivative names the level its frequency gives it, and
+        // its zipf is checked against that level's band instead.
+        val frequencyElement = o["frequencyLevel"]
+        var bandInfo = levelInfo
+        if (frequencyElement != null && frequencyElement !is JsonNull) {
+            val frequencyLevel = o.int("frequencyLevel")
+            val frequencyInfo = frequencyLevel?.let { levels[it] }
+            if (level == null || frequencyInfo == null || frequencyInfo.level - level !in 1..MAX_DEMOTION) {
+                fail("frequencyLevel must be omitted or 1 to $MAX_DEMOTION levels above level")
+                bandInfo = null
+            } else {
+                bandInfo = frequencyInfo
+            }
+        }
         val zipf = o.number("zipf")
         if (zipf == null || zipf < ZIPF_MIN || zipf >= ZIPF_CAP) {
             fail("zipf must be a number with $ZIPF_MIN <= zipf < $ZIPF_CAP")
-        } else if (levelInfo != null && (zipf < levelInfo.zipfMin || zipf >= levelInfo.zipfMax)) {
-            fail("zipf $zipf is outside level ${levelInfo.level}'s band ${levelInfo.zipfMin} to ${levelInfo.zipfMax}")
+        } else if (bandInfo != null && (zipf < bandInfo.zipfMin || zipf >= bandInfo.zipfMax)) {
+            fail("zipf $zipf is outside level ${bandInfo.level}'s band ${bandInfo.zipfMin} to ${bandInfo.zipfMax}")
         }
         val pos = o.string("pos")
         if (pos == null || pos !in PartsOfSpeech.ALL) fail("pos must be one of ${PartsOfSpeech.ALL.joinToString()}")

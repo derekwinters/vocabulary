@@ -21,7 +21,7 @@ OEWN 2024 XML + wordfreq ──select_candidates.py──▶ data/candidates/lev
 pip install -r tools/wordlist/requirements.txt
 tools/wordlist/fetch_sources.sh                 # downloads OEWN 2024, checks sha256
 python3 tools/wordlist/select_candidates.py     # regenerate candidates (rarely needed)
-python3 tools/wordlist/build_dataset.py --dataset-version 2026.12.01
+python3 tools/wordlist/build_dataset.py --dataset-version 2026.12.02
 python3 tools/wordlist/validate_dataset.py --check-reproducible
 python3 -m pytest tools/wordlist/tests
 ```
@@ -35,6 +35,13 @@ python3 -m pytest tools/wordlist/tests
    removed, as is anything on `tools/wordlist/blocklist.txt`. Each candidate
    gets its Zipf frequency and level (`levels.json`), a primary definition
    that never contains the word itself, suggested tags and a placement flag.
+   A transparent derivative (*dishearten*, *cheerless*) is moved one or two
+   levels easier and keeps its Zipf level as `frequencyLevel`; the rule and
+   its exceptions list, `tools/wordlist/opaque_derivatives.txt`, are in
+   [Word levels](levels.md). Every word already in `data/authored/` is kept
+   as a candidate at its current level, so re-running the selection never
+   drops authored work; a word whose level changes is moved to the new
+   level's authored file with its content unchanged.
 2. **Authoring.** `data/authored/level-XX.jsonl` holds original examples,
    usage tips and tags for each candidate, or `keep: false`. See
    `data/AUTHORING.md` for the rules.
@@ -42,7 +49,9 @@ python3 -m pytest tools/wordlist/tests
    app spec, plus the fixture of 10 placement-eligible words per level.
 4. **Validate.** Checks the schema, tags, levels, example counts, that every
    example uses the word, that no definition contains its own word, at least
-   100 words and 30 placement-eligible words per level, and reproducibility.
+   100 words and 30 placement-eligible words per level, that a
+   `frequencyLevel` is 1 or 2 above the word's level and its Zipf lies in
+   that level's band, and reproducibility.
 
 ## Tags
 

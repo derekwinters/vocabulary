@@ -18,27 +18,30 @@ without ever touching the user's history.
   | `datasetVersion` | string | Non-empty. Any change means "re-seed" (WORD-010); it is compared for equality, never ordered. |
   | `license` | string | The dataset's licence, `CC BY-SA 4.0`. |
   | `attribution` | (string or object)[] | At least one entry, each a line of text or an object `{name, license, note, url}` (only `name` required). Shown in About (SETTINGS-009): a string verbatim, an object as one line "name · license · note · url" with absent parts left out. |
-  | `levels` | object[] | Exactly 10, see WORD-002. |
+  | `levels` | object[] | Exactly 12, see WORD-002. |
   | `tags` | object[] | `{id, label, group}`, see WORD-003. |
   | `words` | object[] | See WORD-004. |
 
-- **WORD-002** `levels` holds levels 1 to 10, each `{level, name, cefr, zipfMin, zipfMax}`.
-  `level` is 1..10, each once. Bands are on the Zipf scale (log10 of frequency per billion
-  words, as published by wordfreq), `zipfMin` inclusive and `zipfMax` exclusive, 0.4 wide and
-  contiguous (`zipfMax` of level *n*+1 = `zipfMin` of level *n*):
+- **WORD-002** `levels` holds levels 1 to 12, each `{level, name, cefr, zipfMin, zipfMax}`.
+  `level` is 1..12, each once. Bands are on the Zipf scale (log10 of frequency per billion
+  words, as published by wordfreq), `zipfMin` inclusive and `zipfMax` exclusive, and
+  contiguous (`zipfMax` of level *n*+1 = `zipfMin` of level *n*). Levels 2 to 10 are 0.4
+  wide; levels 11 and 12 are 0.2 wide, because wordfreq lists nothing below Zipf 1.0:
 
   | Level | Zipf band | | Level | Zipf band |
   | --- | --- | --- | --- | --- |
-  | 1 | 5.0 – 8.0 | | 6 | 3.0 – 3.4 |
-  | 2 | 4.6 – 5.0 | | 7 | 2.6 – 3.0 |
-  | 3 | 4.2 – 4.6 | | 8 | 2.2 – 2.6 |
-  | 4 | 3.8 – 4.2 | | 9 | 1.8 – 2.2 |
-  | 5 | 3.4 – 3.8 | | 10 | 1.4 – 1.8 |
+  | 1 | 5.0 – 8.0 | | 7 | 2.6 – 3.0 |
+  | 2 | 4.6 – 5.0 | | 8 | 2.2 – 2.6 |
+  | 3 | 4.2 – 4.6 | | 9 | 1.8 – 2.2 |
+  | 4 | 3.8 – 4.2 | | 10 | 1.4 – 1.8 |
+  | 5 | 3.4 – 3.8 | | 11 | 1.2 – 1.4 |
+  | 6 | 3.0 – 3.4 | | 12 | 1.0 – 1.2 |
 
   Level 1's upper bound is the cap 8.0 (above any real word). `name` (e.g. "Everyday") and
   `cefr` (a CEFR-style label such as "A1" or "C2") are display text chosen by the dataset; the
-  app shows them as given and never hard-codes them. Level 1 is the most common words, level 10
-  the rarest.
+  app shows them as given and never hard-codes them. Level 1 is the most common words, level 12
+  the rarest. The app's level bound (`Rules.MAX_LEVEL`) is the level count, and a file with any
+  other number of levels is a load failure.
 - **WORD-003** Each tag is `{id, label, group}`: `id` matches `[a-z][a-z0-9-]*` and is unique;
   `group` is `topic` (work, family, food, tech, money, health, travel, social, emotions,
   school, …) or `register` (`casual`, `formal`, `written`, `slang`). The four register tags
@@ -49,8 +52,9 @@ without ever touching the user's history.
   | --- | --- |
   | `id` | Unique, stable string (e.g. `ubiquitous-adj`). Kept across dataset versions even if the word's level, text casing or definition changes. |
   | `word` | Non-empty headword. `word` + `pos` is unique (case-insensitive). |
-  | `level` | 1..10, and `zipf` lies in that level's band. |
-  | `zipf` | Number, 1.4 ≤ zipf < 8.0. |
+  | `level` | 1..12, and `zipf` lies in the band of `frequencyLevel` if present, otherwise of `level`. |
+  | `frequencyLevel` | Optional; omitted (or `null`) or an integer 1 or 2 above `level`: the level the word's Zipf value alone gives it, kept when the dataset demotes a transparent derivative (WORD-013). |
+  | `zipf` | Number, 1.0 ≤ zipf < 8.0. |
   | `pos` | `noun`, `verb`, `adjective` or `adverb`. |
   | `ipa` | Optional; omitted (or `null`) or a non-empty string. |
   | `definition` | Non-empty. Does not contain the headword as a whole word (case-insensitive), so a quiz option never gives the answer away. |
@@ -64,6 +68,17 @@ without ever touching the user's history.
 
 - **WORD-005** Every level has at least 100 words and at least 30 placement-eligible words
   (enough for 20 placement questions at one level, PLACE-005, with room to spare).
+
+- **WORD-013** A **transparent derivative** is a word built from a much more common English
+  word by a covered affix (prefixes dis-, un-, re-, mis-, over-, under-, out-, en-/em-;
+  suffixes -ness, -less, -ful, -ish, -ly, -ment, -able, -ity, -ize, -er, -en) or by joining two
+  common words. The dataset places it one level easier than its Zipf value gives, or two when
+  the base is very common (Zipf ≥ 4.5), and records the Zipf level as `frequencyLevel`
+  (docs/data/levels.md has the exact checks).
+
+  **Invariant — Demotion only ever makes a word easier, by one or two levels, and only when the
+  base is a real word much more common than the derivative**, so an opaque rare word
+  (*finagle*, *obsequious*) keeps the level its frequency gives it.
 
 ## Loading and validation
 
@@ -93,7 +108,8 @@ without ever touching the user's history.
   votes, review state, placement records, selection traces and level events reference words by
   `id` plus a snapshot of `word`, `pos`, `level` and `definition` taken when they were written,
   with no foreign key to the dataset tables, so a word removed or changed by a new dataset still
-  shows as it was in history.
+  shows as it was in history. A word whose `level` changes keeps its `id`, so it is upserted
+  with the new level while every snapshot keeps the level it was written with.
 - **WORD-011** A user record whose word id is missing from the current dataset is matched by
   `word` + `pos` (case-insensitive), then by `word` alone if exactly one word has that text;
   a match is used as that word from then on (review, selection exclusion). An unmatched record
@@ -110,6 +126,11 @@ without ever touching the user's history.
 - [x] Re-seed is one `@Transaction`; a test seeds version A with history rows, re-seeds version B
       that removes and changes words, and checks every history row is unchanged (WORD-010
       invariant).
+- [x] `frequencyLevel` is parsed and band-checked, and a word with a bad one is dropped
+      (WORD-004); the derivative rule is tested in `tools/wordlist/tests/test_derivatives.py`
+      with *dishearten*, *cheerless* and *fearfulness* demoted and *finagle*, *obsequious* and
+      *pusillanimous* not (WORD-013 invariant).
+- [x] A re-seed that changes a word's level keeps every snapshot's level (WORD-010).
 - [x] Id → text+pos → text matching is a pure, unit-tested function (WORD-011).
 - [ ] The dataset's licence and attribution are shown in About (SETTINGS-009).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is

@@ -12,12 +12,15 @@ import kotlin.random.Random
 /** Requirement IDs refer to docs/spec/placement.md. */
 class PlacementTest {
 
-    // PLACE-005: up after right, down after wrong, bounded to 1..10.
+    // PLACE-005: up after right, down after wrong, bounded to 1..12.
     @Test
     fun staircase() {
         assertEquals(5, PlacementStaircase.next(4, true))
         assertEquals(3, PlacementStaircase.next(4, false))
-        assertEquals(10, PlacementStaircase.next(10, true))
+        assertEquals(11, PlacementStaircase.next(10, true))
+        assertEquals(12, PlacementStaircase.next(11, true))
+        assertEquals(12, PlacementStaircase.next(12, true))
+        assertEquals(11, PlacementStaircase.next(12, false))
         assertEquals(1, PlacementStaircase.next(1, false))
     }
 
@@ -50,7 +53,7 @@ class PlacementTest {
     }
 
     // PLACE-009: no level qualifies: the mean of the levels of the last 12 questions, rounded
-    // half up, clamped to 1..10.
+    // half up, clamped to 1..12.
     @Test
     fun fallback() {
         val list = answers("2+ " + "3- 4- ".repeat(9) + "3-")
@@ -71,9 +74,9 @@ class PlacementTest {
     fun pure() {
         val rnd = Random(3)
         repeat(100) {
-            val list = List(20) { PlacementAnswer(rnd.nextInt(1, 11), rnd.nextBoolean()) }
+            val list = List(20) { PlacementAnswer(rnd.nextInt(1, 13), rnd.nextBoolean()) }
             assertEquals(PlacementEstimator.estimate(list), PlacementEstimator.estimate(list.toList()))
-            assertTrue(PlacementEstimator.estimate(list).level in 1..10)
+            assertTrue(PlacementEstimator.estimate(list).level in 1..12)
         }
     }
 
