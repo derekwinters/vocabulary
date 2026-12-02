@@ -4,19 +4,20 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- the launcher icon's speech bubble, with a capital A inside -->
+    <!-- the launcher icon's open book scaled down, with text lines on both pages
+         instead of the "a", which fills in at notification size -->
     <path
         android:strokeColor="#FFFFFF"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"
-        android:pathData="M10,17 L18,17 A2.5,2.5 0 0,0 20.5,14.5 L20.5,6 A2.5,2.5 0 0,0 18,3.5 L6,3.5 A2.5,2.5 0 0,0 3.5,6 L3.5,14.5 A2.5,2.5 0 0,0 6,17 L7,17 L6.5,21 Z" />
+        android:pathData="M12,7 C9.33,5 5.67,5 3,6 L3,17.67 C5.67,16.67 9.33,16.67 12,18.33 C14.67,16.67 18.33,16.67 21,17.67 L21,6 C18.33,5 14.67,5 12,7 Z M12,7 L12,18.33" />
     <path
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"
-        android:pathData="M9,14 L12,6.5 L15,14 M10,11.5 L14,11.5" />
+        android:pathData="M5.5,10 L9.5,10 M5.5,13 L8.5,13 M14.5,10 L18.5,10 M14.5,13 L17.5,13" />
 </vector>
