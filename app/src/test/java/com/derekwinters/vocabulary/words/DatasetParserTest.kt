@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.words
 
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -242,12 +243,20 @@ class DatasetParserTest {
     )
 
     // WORD-004: irregular forms count as the word ("backbit" for backbite), only when listed.
+    // The fixture holds no word with an irregular form, so one fixture entry is turned into
+    // "backbite" with its listed forms.
     @Test
     fun irregularFormsCount() {
         val onlyForm = JsonArray(listOf(JsonObject(mapOf("text" to JsonPrimitive("He backbit his whole team."), "contexts" to JsonArray(emptyList())))))
-        val withForms = WordFixtures.mutateWord("backbite") { it["examples"] = onlyForm }
+        val forms = JsonArray(listOf(JsonPrimitive("backbit"), JsonPrimitive("backbitten")))
+        val asBackbite: (MutableMap<String, JsonElement>) -> Unit = {
+            it["word"] = JsonPrimitive("backbite")
+            it["forms"] = forms
+            it["examples"] = onlyForm
+        }
+        val withForms = WordFixtures.mutateWord("abet", asBackbite)
         assertTrue((lenient(withForms) as DatasetLoad.Loaded).dropped.isEmpty())
-        assertDropped(WordFixtures.mutateWord("backbite") { it["examples"] = onlyForm; it.remove("forms") }, "backbite")
+        assertDropped(WordFixtures.mutateWord("abet") { asBackbite(it); it.remove("forms") }, "abet")
     }
 
     // WORD-004: forms is optional, but must be an array of strings when present.
