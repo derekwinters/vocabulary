@@ -23,7 +23,9 @@ Outputs
     * ``app/src/main/assets/vocabulary/words.json``: every authored word with
       ``keep: true``, sorted by level then word. A word demoted as a
       transparent derivative also carries ``frequencyLevel``, the level its
-      Zipf value alone would give it.
+      Zipf value alone would give it. So does a spoken-register word
+      (select_candidates rule 9, WORD-015); why a word moved is recorded in
+      its candidate row (``derivedFrom``, ``registerLabel``), not here.
     * ``app/src/test/resources/vocabulary/words-fixture.json``: same schema,
       the first 10 placement-eligible words (alphabetical) of each level, for
       fast app unit tests.
@@ -46,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wordlist_lib as wl  # noqa: E402
 
 SCHEMA_VERSION = 1
-DATASET_VERSION = "2026.12.03"
+DATASET_VERSION = "2026.12.04"
 LICENSE = "CC BY-SA 4.0"
 FIXTURE_WORDS_PER_LEVEL = 10
 
@@ -73,6 +75,12 @@ ATTRIBUTION = [
         "url": "https://wordnet.princeton.edu/",
         "license": "WordNet 3.0 License",
         "note": "Open English WordNet is derived from Princeton WordNet. WordNet 3.0 Copyright 2006 by Princeton University.",
+    },
+    {
+        "name": "English Wiktionary",
+        "url": "https://en.wiktionary.org/",
+        "license": "CC BY-SA 4.0",
+        "note": "Informal, colloquial and slang labels, extracted by Kaikki.org (wiktextract), used to move spoken words to easier levels.",
     },
 ]
 
@@ -115,8 +123,8 @@ def word_record(cand: dict, authored: dict) -> dict:
         "level": cand["level"],
         "zipf": cand["zipf"],
     }
-    # A transparent derivative sits below the level its Zipf gives it
-    # (select_candidates rule 8); the frequency level is kept so the band
+    # A transparent derivative or a spoken-register word sits below the level
+    # its Zipf gives it (select_candidates rules 8 and 9); the frequency level is kept so the band
     # check still holds.
     freq_level = cand.get("frequencyLevel", cand["level"])
     if freq_level != cand["level"]:

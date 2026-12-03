@@ -57,6 +57,19 @@ Selection rules (all deterministic; ties break on the word itself)
        on level 8. Candidates carry ``frequencyLevel`` and ``derivedFrom``
        ({base, affix, baseZipf} or null). Look-alikes listed in
        ``opaque_derivatives.txt`` are never demoted.
+    9. Spoken-register words (WORD-015): a word that English Wiktionary labels
+       informal, colloquial or slang in its primary sense moves
+       ``REGISTER_STEPS`` (2) levels easier (``register_label``). The primary
+       sense is the Wiktionary sense of the word's primary POS whose gloss best
+       matches its primary OEWN definition (and synonyms), when one matches
+       clearly (two shared content words, ``GLOSS_MATCH_MIN``, no tie); otherwise more than half of that
+       POS's senses must carry such a label. It stacks with rule 8, but the
+       total move is capped at ``MAX_TOTAL_STEPS`` (4) and never goes below
+       level 1. Labels only ever move a word easier and never add or drop a
+       candidate. Candidates carry ``registerLabel`` ({labels, match, gloss} or
+       null). The labels are the pinned input ``data/wiktionary-labels.tsv``
+       (``extract_wiktionary_labels.py``); formal, literary, archaic and dated
+       labels in it move nothing.
 """
 
 from __future__ import annotations
@@ -78,6 +91,7 @@ import wordlist_lib as wl  # noqa: E402
 DEFAULT_OEWN = wl.HERE / ".cache" / "english-wordnet-2024.xml.gz"
 DEFAULT_OUT = wl.REPO_ROOT / "data" / "candidates"
 DEFAULT_AUTHORED = wl.REPO_ROOT / "data" / "authored"
+DEFAULT_LABELS = wl.REPO_ROOT / "data" / "wiktionary-labels.tsv"
 
 POS_ORDER = ("n", "v", "a", "r")
 PER_LEVEL_DEFAULT = 150
@@ -376,6 +390,101 @@ def demotion_steps(base_zipf: float) -> int:
     return DEMOTION_VERY_COMMON if base_zipf >= DERIVATIVE_VERY_COMMON_ZIPF else DEMOTION_DEFAULT
 
 
+# --------------------------------------------------------------------------
+# Spoken-register words (rule 9, WORD-015)
+# --------------------------------------------------------------------------
+
+REGISTER_EASIER_LABELS = frozenset({"informal", "colloquial", "slang"})
+REGISTER_STEPS = 2       # levels a spoken-register word moves easier
+MAX_TOTAL_STEPS = 4      # rules 8 and 9 together never move a word further (WORD-004 frequencyLevel bound)
+GLOSS_MATCH_MIN = 0.25   # Dice overlap of content words for a gloss to match the primary definition
+GLOSS_MATCH_MIN_SHARED = 2  # ... sharing at least this many content words (one shared word is chance)
+
+GLOSS_STOPWORDS = frozenset(
+    """
+    a an the of to or and in on at by for from with as into onto about that which who whom whose this
+    these those it its be is are was were been being have has had do does did not no one ones some any
+    something someone somebody especially esp usually often very more most so such than other another
+    used use also etc way manner state quality act
+    """.split()
+)
+
+
+def _stem(tok: str) -> str:
+    for suf in ("ing", "ed", "es", "ly", "s"):
+        if tok.endswith(suf) and len(tok) - len(suf) >= 3:
+            tok = tok[: -len(suf)]
+            break
+    return tok.rstrip("e")
+
+
+def gloss_tokens(text: str, headword: str = "") -> set[str]:
+    """Content-word stems of a definition or gloss (stopwords and the headword left out)."""
+    toks = re.findall(r"[a-z]+", text.lower())
+    return {_stem(t) for t in toks if len(t) >= 3 and t not in GLOSS_STOPWORDS and t != headword}
+
+
+def _dice(a: set[str], b: set[str]) -> float:
+    return 2 * len(a & b) / (len(a) + len(b)) if a and b else 0.0
+
+
+def register_label(senses, definition: str, synonyms, word: str = ""):
+    """Rule 9: the spoken-register labels of a word's primary sense, or None.
+
+    ``senses`` are the word's Wiktionary senses for its primary POS, as
+    ``(labels, gloss)`` pairs in Wiktionary order. Returns
+    ``{"labels", "match", "gloss"}``: ``match`` is ``"sense"`` when one gloss
+    matches ``definition`` (plus ``synonyms``) clearly (shares at least
+    GLOSS_MATCH_MIN_SHARED content words, Dice at least GLOSS_MATCH_MIN, and
+    scores higher than every other gloss) and carries an
+    informal, colloquial or slang label, ``"majority"`` when none matches
+    clearly and more than half of the senses carry one. Other labels never
+    count. A clearly matched unlabelled sense means no move."""
+    if not senses:
+        return None
+    target = gloss_tokens(definition, word)
+    for syn in synonyms or []:
+        target |= gloss_tokens(syn, word)
+    scores = []
+    for _labels, gloss in senses:
+        toks = gloss_tokens(gloss, word)
+        scores.append(_dice(target, toks) if len(target & toks) >= GLOSS_MATCH_MIN_SHARED else 0.0)
+    best = max(scores)
+    if best >= GLOSS_MATCH_MIN and scores.count(best) == 1:
+        labels, gloss = senses[scores.index(best)]
+        easier = sorted(REGISTER_EASIER_LABELS & set(labels))
+        return {"labels": easier, "match": "sense", "gloss": gloss} if easier else None
+    labelled = [set(labels) & REGISTER_EASIER_LABELS for labels, _gloss in senses]
+    if 2 * sum(1 for lb in labelled if lb) > len(senses):
+        return {"labels": sorted(set().union(*labelled)), "match": "majority", "gloss": None}
+    return None
+
+
+def level_steps(derived, register) -> int:
+    """Levels a candidate moves easier under rules 8 and 9 together, capped at MAX_TOTAL_STEPS."""
+    steps = demotion_steps(derived["baseZipf"]) if derived is not None else 0
+    if register is not None:
+        steps += REGISTER_STEPS
+    return min(steps, MAX_TOTAL_STEPS)
+
+
+def load_register_labels(path: Path = DEFAULT_LABELS) -> dict[tuple[str, str], list[tuple[tuple[str, ...], str]]]:
+    """Read ``data/wiktionary-labels.tsv``: (word, pos) -> [(labels, gloss)] in sense order.
+
+    A missing file means no labels (every word keeps its other levels)."""
+    out: dict[tuple[str, str], list[tuple[tuple[str, ...], str]]] = defaultdict(list)
+    if not Path(path).is_file():
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            word, pos, _n, labels, gloss = line.split("\t", 4)
+            out[(word, pos)].append((tuple(lb for lb in labels.split(",") if lb), gloss))
+    return dict(out)
+
+
 def build_candidates(
     entries: list[dict],
     synsets: dict[str, dict],
@@ -383,11 +492,14 @@ def build_candidates(
     levels: list[dict],
     blocklist: set[str],
     opaque: frozenset[str] | set[str] = frozenset(),
+    register_labels: dict | None = None,
 ):
     """Return (candidates_by_level, stats). ``zipf_fn(word) -> float``.
 
     ``opaque`` lists words that look like derivatives but are not
-    (``opaque_derivatives.txt``); they keep their frequency level."""
+    (``opaque_derivatives.txt``); they keep their frequency level.
+    ``register_labels`` is ``load_register_labels()``'s map (rule 9)."""
+    register_labels = register_labels or {}
     entry_by_id = {e["id"]: e for e in entries}
     lemma_pos: dict[str, set[str]] = defaultdict(set)
     by_word: dict[str, list[dict]] = defaultdict(list)
@@ -554,17 +666,22 @@ def build_candidates(
         derived = transparent_base(
             word, set(senses_by_pos), zipf, lemma_pos, lambda w: defs_by_lemma.get(w, []), opaque
         )
-        level = zipf_level
-        if derived is not None:
-            level = max(levels[0]["level"], zipf_level - demotion_steps(derived["baseZipf"]))
-            if level != zipf_level:
-                stats["demoted_derivative"] += 1
+        # A spoken-register word is easier than its written frequency says (rule 9).
+        register = register_label(
+            register_labels.get((word, pos_name[primary_pos]), []), first_defs[primary_sid], synonyms, word
+        )
+        level = max(levels[0]["level"], zipf_level - level_steps(derived, register))
+        if derived is not None and zipf_level - level > 0:
+            stats["demoted_derivative"] += 1
+        if register is not None and level < max(levels[0]["level"], zipf_level - level_steps(derived, None)):
+            stats["register_label_moved"] += 1
 
         cand = {
             "word": word,
             "level": level,
             "frequencyLevel": zipf_level,
             "derivedFrom": derived,
+            "registerLabel": register,
             "zipf": round(z, 2),
             "pos": pos_name[primary_pos],
             "otherPos": [pos_name[p] for p in pos_order if p != primary_pos],
@@ -639,6 +756,35 @@ def load_authored_words(authored_dir: Path) -> set[str]:
     return words
 
 
+def relocate_authored(authored_dir: Path, level_of: dict[str, int]) -> int:
+    """Move each authored row to ``level-XX.jsonl`` of its word's current level.
+
+    A moved line is appended to its new file byte for byte, so its content is
+    unchanged; rows whose word has no level in ``level_of`` stay put. Returns
+    how many rows moved."""
+    files = {int(p.stem.split("-")[1]): p for p in sorted(authored_dir.glob("level-*.jsonl"))}
+    lines = {lv: p.read_text(encoding="utf-8").splitlines() for lv, p in files.items()}
+    moved: dict[int, list[str]] = defaultdict(list)
+    count = 0
+    for lv in sorted(lines):
+        keep = []
+        for line in lines[lv]:
+            target = level_of.get(json.loads(line)["word"], lv) if line.strip() else lv
+            if target == lv:
+                keep.append(line)
+            else:
+                moved[target].append(line)
+                count += 1
+        lines[lv] = keep
+    for lv, extra in moved.items():
+        lines.setdefault(lv, [])
+        lines[lv] += extra
+    for lv, rows in lines.items():
+        path = files.get(lv, authored_dir / f"level-{lv:02d}.jsonl")
+        path.write_text("".join(r + "\n" for r in rows), encoding="utf-8", newline="\n")
+    return count
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -653,6 +799,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--authored", type=Path, default=DEFAULT_AUTHORED, help="authored rows whose words stay selected (pinned)"
     )
+    ap.add_argument("--labels", type=Path, default=DEFAULT_LABELS, help="Wiktionary register labels (rule 9)")
     args = ap.parse_args(argv)
 
     from wordfreq import zipf_frequency  # imported lazily so tests need no wordfreq data
@@ -663,7 +810,8 @@ def main(argv: list[str] | None = None) -> int:
     t1 = time.monotonic()
     levels = wl.load_levels()
     by_level, stats = build_candidates(
-        entries, synsets, lambda w: zipf_frequency(w, "en"), levels, wl.load_blocklist(), wl.load_opaque()
+        entries, synsets, lambda w: zipf_frequency(w, "en"), levels, wl.load_blocklist(), wl.load_opaque(),
+        load_register_labels(args.labels),
     )
     pinned = load_authored_words(args.authored) if args.authored.is_dir() else set()
     selected = select_top(by_level, pinned=pinned)
@@ -673,6 +821,10 @@ def main(argv: list[str] | None = None) -> int:
     for lv in levels:
         n = lv["level"]
         write_jsonl(args.out / f"level-{n:02d}.jsonl", selected.get(n, []))
+    if args.authored.is_dir():
+        level_of = {c["word"]: n for n, rows in selected.items() for c in rows}
+        moved = relocate_authored(args.authored, level_of)
+        print(f"moved {moved} authored row(s) to their new level's file", file=sys.stderr)
     t2 = time.monotonic()
 
     for k in sorted(stats):
@@ -683,9 +835,10 @@ def main(argv: list[str] | None = None) -> int:
         pe = sum(1 for r in rows if r["placementEligible"])
         new = sum(1 for r in rows if r["word"] not in pinned)
         dem = sum(1 for r in rows if r["level"] != r["frequencyLevel"])
+        reg = sum(1 for r in rows if r.get("registerLabel"))
         print(
             f"L{n:<2} pool={len(by_level.get(n, [])):5d} selected={len(rows):3d} new={new:3d} "
-            f"demoted={dem:3d} placementEligible={pe}",
+            f"demoted={dem:3d} register={reg:3d} placementEligible={pe}",
             file=sys.stderr,
         )
     print(f"parse {t1 - t0:.1f}s, select {t2 - t1:.1f}s, total {t2 - t0:.1f}s", file=sys.stderr)

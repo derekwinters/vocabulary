@@ -245,7 +245,6 @@
 {"word": "precocial", "keep": false}
 {"word": "renascent", "keep": true, "examples": [{"text": "There's a renascent interest in vinyl records.", "contexts": ["arts", "shopping"]}, {"text": "Our renascent garden finally has flowers again.", "contexts": ["home", "nature"]}, {"text": "The renascent team won three games in a row.", "contexts": ["sports"]}], "usageTip": "Use it for something coming back to life or popularity.", "tags": ["arts", "everyday", "written"]}
 {"word": "septuple", "keep": false}
-{"word": "zaftig", "keep": false}
 {"word": "zygomorphic", "keep": false}
 {"word": "assimilable", "keep": false}
 {"word": "beshrew", "keep": false}
@@ -257,7 +256,6 @@
 {"word": "lxxi", "keep": false}
 {"word": "multistoried", "keep": false}
 {"word": "prototypic", "keep": false}
-{"word": "rackety", "keep": false}
 {"word": "sceptred", "keep": false}
 {"word": "spinose", "keep": false}
 {"word": "splotched", "keep": false}
@@ -283,7 +281,6 @@
 {"word": "discombobulate", "keep": true, "examples": [{"text": "The new subway map totally discombobulated me.", "contexts": ["travel"]}, {"text": "Too many notifications discombobulate me.", "contexts": ["tech"]}, {"text": "The surprise party left him discombobulated.", "contexts": ["social"]}], "usageTip": "A fun, bouncy word for confusing or flustering someone.", "tags": ["emotions", "casual"]}
 {"word": "pother", "keep": false}
 {"word": "maleficence", "keep": true, "examples": [{"text": "The villain's maleficence was almost cartoonish.", "contexts": ["entertainment"]}, {"text": "There was no maleficence, just a careless mistake.", "contexts": ["work"]}, {"text": "The trial focused on the company's maleficence.", "contexts": ["law"]}], "usageTip": "A formal word for doing harm or evil on purpose.", "tags": ["social", "law", "formal"]}
-{"word": "nobble", "keep": true, "examples": [{"text": "Someone tried to nobble the referee.", "contexts": ["sports"]}, {"text": "She nobbled me in the hallway to ask for a favor.", "contexts": ["work"]}, {"text": "They nobbled the jury, the papers said.", "contexts": ["law"]}], "usageTip": "British slang for getting at or tampering with someone by sneaky means, like bribing or grabbing.", "tags": ["everyday", "slang"], "definition": "to get hold of, bribe or tamper with someone by sneaky means"}
 {"word": "controvert", "keep": true, "examples": [{"text": "No one could controvert her evidence.", "contexts": ["law"]}, {"text": "He tried to controvert my point but had no data.", "contexts": ["work"]}, {"text": "The facts controvert the rumor about the store closing.", "contexts": ["shopping"]}], "usageTip": "A formal word for arguing against or denying a claim.", "tags": ["communication", "formal"], "definition": "to argue against or deny"}
 {"word": "sensualism", "keep": false}
 {"word": "moralise", "keep": false}
@@ -327,7 +324,6 @@
 {"word": "mentation", "keep": false}
 {"word": "morceau", "keep": false}
 {"word": "oceanology", "keep": false}
-{"word": "precalc", "keep": false}
 {"word": "pugnacity", "keep": true, "examples": [{"text": "His pugnacity in meetings wears everyone out.", "contexts": ["work"]}, {"text": "The boxer's pugnacity won fans.", "contexts": ["sports"]}, {"text": "My toddler's pugnacity at bedtime is impressive.", "contexts": ["family"]}], "usageTip": "Use it for a readiness to fight or argue.", "tags": ["emotions", "sports", "formal"]}
 {"word": "roadworthiness", "keep": false}
 {"word": "thaumaturgy", "keep": false}
@@ -441,7 +437,6 @@
 {"word": "impiously", "keep": false}
 {"word": "feelingly", "keep": false}
 {"word": "ignobly", "keep": true, "examples": [{"text": "He ignobly blamed the intern for his mistake.", "contexts": ["work"]}, {"text": "The champs lost ignobly after arguing with the ref.", "contexts": ["sports"]}, {"text": "I ignobly ate the last cookie and hid the box.", "contexts": ["food"]}], "usageTip": "Use it for acting in a low, dishonorable or cowardly way.", "tags": ["social", "written"]}
-{"word": "regift", "keep": true, "examples": [{"text": "I regifted the candle my boss gave me.", "contexts": ["work"]}, {"text": "Is it rude to regift a sweater?", "contexts": ["family"]}, {"text": "She regifts everything, even the wrapping paper.", "contexts": ["shopping"]}], "usageTip": "Use it for passing on a present you got to someone else, often a bit sheepishly.", "tags": ["shopping", "social", "casual"]}
 {"word": "chaffer", "keep": false}
 {"word": "dorsoventrally", "keep": false}
 {"word": "angulate", "keep": false}
@@ -527,7 +522,6 @@
 {"word": "plash", "keep": false}
 {"word": "euthanise", "keep": false}
 {"word": "plicate", "keep": false}
-{"word": "canoodle", "keep": true, "examples": [{"text": "They were canoodling in the back of the cinema.", "contexts": ["entertainment", "relationships"]}, {"text": "Stop canoodling and help with the dishes.", "contexts": ["home"]}, {"text": "We caught the newlyweds canoodling at the buffet.", "contexts": ["food"]}], "usageTip": "A playful word for cuddling and kissing, often in public.", "tags": ["relationships", "casual"]}
 {"word": "drub", "keep": true, "examples": [{"text": "We got drubbed six to nothing.", "contexts": ["sports"]}, {"text": "My little sister drubbed me at chess.", "contexts": ["family", "entertainment"]}, {"text": "They drub us every year at trivia night.", "contexts": ["social"]}], "usageTip": "Use it for beating someone thoroughly in a game or contest.", "tags": ["sports", "casual"]}
 {"word": "enlace", "keep": false}
 {"word": "furbish", "keep": false}
@@ -555,7 +549,6 @@
 {"word": "umbilicate", "keep": false}
 {"word": "welfarist", "keep": false}
 {"word": "xcii", "keep": false}
-{"word": "airheaded", "keep": true, "examples": [{"text": "I felt airheaded all day after the night flight.", "contexts": ["travel", "health"]}, {"text": "The airheaded character is actually the smartest one.", "contexts": ["entertainment"]}, {"text": "Sorry, that was an airheaded mistake.", "contexts": ["work"]}], "usageTip": "Use it, teasingly, for someone scatterbrained and not serious.", "tags": ["social", "casual"]}
 {"word": "boxlike", "keep": true, "examples": [{"text": "The new apartments are ugly and boxlike.", "contexts": ["home"]}, {"text": "Old cars were so boxlike.", "contexts": ["travel"]}, {"text": "The boxlike office has no windows.", "contexts": ["work"]}], "usageTip": "Use it for things shaped like a box.", "tags": ["home", "arts", "casual"]}
 {"word": "crosshatched", "keep": true, "examples": [{"text": "His crosshatched sketches look like old engravings.", "contexts": ["arts"]}, {"text": "The grill left crosshatched marks on the steak.", "contexts": ["food"]}, {"text": "The field was crosshatched with tire tracks.", "contexts": ["nature"]}], "usageTip": "Use it for drawings shaded with crossing lines, or surfaces marked that way.", "tags": ["arts", "written"]}
 {"word": "dismissible", "keep": true, "examples": [{"text": "Being late twice is a dismissible offense here.", "contexts": ["work"]}, {"text": "His worries aren't easily dismissible.", "contexts": ["emotions"]}, {"text": "The case was found dismissible.", "contexts": ["law"]}], "usageTip": "Use it for something that can be dismissed or ignored.", "tags": ["work", "law", "formal"]}
@@ -618,3 +611,10 @@
 {"word": "scienter", "keep": false}
 {"word": "seriatim", "keep": true, "examples": [{"text": "The committee discussed the points seriatim.", "contexts": ["work"]}, {"text": "She answered the questions seriatim.", "contexts": ["school"]}, {"text": "The judge dealt with the claims seriatim.", "contexts": ["law"]}], "usageTip": "Use it, in formal speech, for 'one by one, in order'.", "tags": ["law", "communication", "formal"]}
 {"word": "lasciviously", "keep": false}
+{"word": "undermentioned", "keep": false}
+{"word": "centrosymmetric", "keep": false}
+{"word": "gimel", "keep": false}
+{"word": "unmourned", "keep": true, "examples": [{"text": "My old flip phone died last week, completely unmourned.", "contexts": ["tech"]}, {"text": "That awful office printer went to the dump unmourned by anyone.", "contexts": ["work"]}, {"text": "The show got cancelled after one season and went pretty much unmourned.", "contexts": ["entertainment"]}], "usageTip": "Use it, often jokingly, for something that ends or disappears and nobody misses it.", "tags": ["emotions", "everyday", "written"]}
+{"word": "unresisting", "keep": true, "examples": [{"text": "The cat went limp and unresisting the second I picked her up for the vet.", "contexts": ["home", "health"]}, {"text": "He let his kids drag him onto the dance floor, totally unresisting.", "contexts": ["family", "social"]}, {"text": "I was unresisting when they offered me a second slice of cake.", "contexts": ["food"]}], "usageTip": "Use it for someone who goes along without a fight; 'not fighting it' is the everyday way to say the same.", "tags": ["everyday", "emotions", "written"]}
+{"word": "caparisoned", "keep": true, "examples": [{"text": "The parade horses were caparisoned in red and gold, the kids loved it.", "contexts": ["entertainment", "family"]}, {"text": "My sister showed up caparisoned in sequins for a casual brunch.", "contexts": ["social", "food"]}, {"text": "At the fair we saw a camel caparisoned with bells and tassels.", "contexts": ["travel"]}], "usageTip": "Use it for a horse or, jokingly, a person decked out in showy, decorated gear.", "tags": ["arts", "entertainment", "written"]}
+{"word": "earsplitting", "keep": true, "examples": [{"text": "The smoke alarm went off with an earsplitting shriek at 3 a.m.", "contexts": ["home"]}, {"text": "The crowd let out an earsplitting cheer when we scored.", "contexts": ["sports"]}, {"text": "My nephew has an earsplitting scream when he doesn't get his way.", "contexts": ["family"]}], "usageTip": "Use it for a noise so loud it almost hurts; it is stronger than 'deafening' in casual talk.", "tags": ["everyday", "casual"]}

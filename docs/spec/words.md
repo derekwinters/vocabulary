@@ -54,7 +54,7 @@ without ever touching the user's history.
   | `id` | Unique, stable string (e.g. `ubiquitous-adj`). Kept across dataset versions even if the word's level, text casing or definition changes. |
   | `word` | Non-empty headword. `word` + `pos` is unique (case-insensitive). |
   | `level` | 1..15, and `zipf` lies in the band of `frequencyLevel` if present, otherwise of `level`. |
-  | `frequencyLevel` | Optional; omitted (or `null`) or an integer 1 to 4 above `level`: the level the word's Zipf value alone gives it, kept when the dataset demotes a transparent derivative (WORD-013). |
+  | `frequencyLevel` | Optional; omitted (or `null`) or an integer 1 to 4 above `level`: the level the word's Zipf value alone gives it, kept when the dataset moves a word easier as a transparent derivative (WORD-013), a spoken-register word (WORD-015), or both. Why a word moved is recorded in the pipeline's candidate files, not in this file. |
   | `zipf` | Number, 1.0 ≤ zipf < 8.0. |
   | `pos` | `noun`, `verb`, `adjective` or `adverb`. |
   | `ipa` | Optional; omitted (or `null`) or a non-empty string. |
@@ -79,9 +79,25 @@ without ever touching the user's history.
   records the Zipf level as `frequencyLevel` (docs/data/levels.md has the exact checks).
 
   **Invariant — Demotion only ever makes a word easier, by two or four levels (fewer only where
-  level 1 stops it), and only when the base is a real word much more common than the
-  derivative**, so an opaque rare word
-  (*finagle*, *obsequious*) keeps the level its frequency gives it.
+  level 1 stops it, or WORD-015's cap), and only when the base is a real word much more common
+  than the derivative**, so an opaque rare word with no spoken-register label (*obsequious*)
+  keeps the level its frequency gives it.
+
+- **WORD-015** A **spoken-register word** is one that English Wiktionary labels *informal*,
+  *colloquial* or *slang* in its primary sense: the Wiktionary sense, of the word's primary part
+  of speech, whose gloss matches the word's primary definition, or, when no sense matches
+  reliably, more than half of its senses of that part of speech. Written frequency underrates
+  such words (*nitpick*, *kibitz*), so the dataset places one two levels easier than its Zipf
+  value gives, never below level 1, and records the Zipf level as `frequencyLevel`. It stacks
+  with WORD-013, but a word moves at most **four** levels in all, so `frequencyLevel` stays one
+  to four above `level` (WORD-004). The labels come from a pinned extract of English Wiktionary
+  (CC BY-SA 4.0, via Kaikki.org) committed with the pipeline; other labels it records (*formal*,
+  *literary*, *archaic*, *dated*) move no word (docs/data/levels.md has the exact checks).
+
+  **Invariant — Labels make words easier, never harder, and never remove a word.** A label only
+  ever lowers a word's level, by two (fewer where level 1 or the four-level cap stops it); a
+  word with no matching label, or with no Wiktionary entry, keeps the level the other rules give
+  it, and no label adds or drops a candidate.
 
 ## Loading and validation
 
@@ -162,6 +178,10 @@ without ever touching the user's history.
       with *dishearten*, *cheerless* and *fearfulness* demoted and *finagle*, *obsequious* and
       *pusillanimous* not (WORD-013 invariant).
 - [x] A re-seed that changes a word's level keeps every snapshot's level (WORD-010).
+- [x] The register rule is tested in `tools/wordlist/tests/test_register.py`: a matched informal
+      sense moves a word two levels, an unmatched one falls back to the majority of senses,
+      formal, literary, archaic and dated labels move nothing, the total move stops at four and
+      at level 1, and no label ever raises or removes a word (WORD-015 invariant).
 - [ ] The level map and score map are pure functions, unit tested with every old level, a
       score between levels, and the clamp (WORD-014).
 - [ ] A re-seed from a 12-level dataset to the 15-level one remaps the profile and level events

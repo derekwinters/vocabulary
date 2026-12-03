@@ -16,7 +16,8 @@ object AboutText {
     const val STATEMENT =
         "Word frequencies from wordfreq 3.1 by Robyn Speer (CC BY-SA 4.0), which includes data derived from " +
             "SUBTLEX and OpenSubtitles. Definitions from Open English WordNet 2024 (CC BY 4.0), based on " +
-            "Princeton WordNet 3.0 (WordNet License). The word list is shared under CC BY-SA 4.0."
+            "Princeton WordNet 3.0 (WordNet License). Informal, colloquial and slang labels from English " +
+            "Wiktionary (CC BY-SA 4.0), extracted by Kaikki.org. The word list is shared under CC BY-SA 4.0."
 
     /** docs/licenses.md: the repository grants no open-source licence for the app's own code. */
     const val APP_LICENCE = "The app's own code is not open source: no licence is granted for it."

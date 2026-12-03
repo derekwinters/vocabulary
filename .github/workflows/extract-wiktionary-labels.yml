@@ -1,0 +1,120 @@
+name: extract-wiktionary-labels
+
+# WORD-015 (docs/spec/words.md): extracts the English Wiktionary register labels the word-list
+# pipeline reads (data/wiktionary-labels.tsv, select_candidates.py rule 9) when a person applies
+# the `extract-wiktionary-labels` label to a pull request from a branch of this repository. Never
+# for a fork: this job runs with a token that can push.
+#
+# The Kaikki.org extract is several gigabytes and its host is not reachable from every
+# environment, so it is only ever downloaded here. The committed TSV is the pinned input: its
+# header records the URL, the retrieval date and the SHA-256 of the file it was extracted from.
+#
+# Like record-store-screenshots.yml, this workflow never pushes to the pull request's branch (a
+# push made with GITHUB_TOKEN starts no checks). It commits the TSV onto the pull request's head
+# and force-pushes it to the side branch `wiktionary-labels/pr-<number>`; a person brings that
+# commit into the pull request with their own push. The label is always removed at the end, so
+# applying it again extracts again.
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: extract-wiktionary-labels-${{ github.event.pull_request.number }}-${{ github.event.label.name }}
+  cancel-in-progress: true
+
+jobs:
+  extract:
+    name: extract the Wiktionary register labels
+    if: >-
+      github.event.label.name == 'extract-wiktionary-labels' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      LABELS_FILE: data/wiktionary-labels.tsv
+      SIDE_BRANCH: wiktionary-labels/pr-${{ github.event.pull_request.number }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      # The Kaikki.org English extract, gzip first; the first that downloads is used and recorded.
+      KAIKKI_URLS: >-
+        https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
+        https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl
+    steps:
+      - name: Check out the pull request's head branch
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/wordlist/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r tools/wordlist/requirements.txt
+
+      - name: Fetch Open English WordNet
+        run: tools/wordlist/fetch_sources.sh
+
+      - name: Download the Kaikki.org English extract
+        id: download
+        run: |
+          dest="$RUNNER_TEMP/kaikki-english"
+          for url in $KAIKKI_URLS; do
+            echo "Trying $url"
+            if curl --fail --location --silent --show-error --retry 3 --output "$dest" "$url"; then
+              echo "url=$url" >> "$GITHUB_OUTPUT"
+              echo "path=$dest" >> "$GITHUB_OUTPUT"
+              echo "retrieved=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+              ls -l "$dest"
+              sha256sum "$dest"
+              exit 0
+            fi
+          done
+          echo "::error::None of the Kaikki.org URLs downloaded. Download links on the index page:"
+          curl --fail --location --silent https://kaikki.org/dictionary/English/index.html \
+            | grep -oE 'href="[^"]*json[^"]*"' | sort -u || true
+          exit 1
+
+      - name: Extract the labels
+        run: >-
+          python tools/wordlist/extract_wiktionary_labels.py "${{ steps.download.outputs.path }}"
+          --source-url "${{ steps.download.outputs.url }}"
+          --retrieved "${{ steps.download.outputs.retrieved }}"
+          --oewn tools/wordlist/.cache/english-wordnet-2024.xml.gz
+          --out "$LABELS_FILE"
+
+      - name: Commit the labels to the side branch
+        run: |
+          ls -l "$LABELS_FILE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$LABELS_FILE"
+          if git diff --cached --quiet -- "$LABELS_FILE"; then
+            echo "No change to $LABELS_FILE; nothing pushed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -q -m "feat(data): extract the Wiktionary register labels" -- "$LABELS_FILE"
+          git push --force origin "HEAD:refs/heads/$SIDE_BRANCH"
+          {
+            echo "## Wiktionary register labels"
+            echo
+            echo "Commit \`$(git rev-parse HEAD)\` is on \`$SIDE_BRANCH\`, on top of \`$HEAD_REF\`. Bring it in with your own push:"
+            echo
+            echo '```sh'
+            echo "git fetch origin $SIDE_BRANCH && git checkout $HEAD_REF && git merge --ff-only FETCH_HEAD && git push"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label extract-wiktionary-labels
