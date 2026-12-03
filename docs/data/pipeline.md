@@ -22,7 +22,7 @@ OEWN 2024 XML + wordfreq
 pip install -r tools/wordlist/requirements.txt
 tools/wordlist/fetch_sources.sh                 # downloads OEWN 2024, checks sha256
 python3 tools/wordlist/select_candidates.py     # regenerate candidates (rarely needed)
-python3 tools/wordlist/build_dataset.py --dataset-version 2026.12.05
+python3 tools/wordlist/build_dataset.py --dataset-version 2026.12.06
 python3 tools/wordlist/validate_dataset.py --check-reproducible
 python3 -m pytest tools/wordlist/tests
 ```
