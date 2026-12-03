@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Today - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../steering/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../review/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/today.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#today" class="nav-link">Today</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-word-of-the-day" class="nav-link">The word of the day</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#level-adaptation" class="nav-link">Level adaptation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#day-change-and-practice" class="nav-link">Day change and practice</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="today">Today</h1>
+<p>The Today tab holds the word of the day. It starts as a question, so the user finds out whether
+they already know it; then the word is revealed with its meaning, examples close to the user's
+own life, and a tip for using it in conversation. Each answer nudges the user's level.</p>
+<h2 id="the-word-of-the-day">The word of the day</h2>
+<ul>
+<li><strong>TODAY-001</strong> Today shows the word chosen for the current local date (SELECT-007), read from
+  the app clock (CORE-CLOCK-001). Its states are <strong>quiz</strong> (not yet answered) and <strong>revealed</strong>
+  (answered). Re-opening the app after answering shows the revealed card, never the quiz again.</li>
+<li><strong>TODAY-002</strong> The quiz is the PLACE-003 question with the options stored for the date
+  (SELECT-008), under "Word of the day · Level <em>n</em>". Choosing an option or "I don't know"
+  answers at once; there is no separate submit. The answer is stored once and cannot be
+  changed.</li>
+<li><strong>TODAY-003</strong> The answer is shown at the top of the revealed card: "Correct" with the chosen
+  definition, or "Not quite" with the chosen definition struck through (or "You didn't know
+  this one" for "I don't know"); the right definition is highlighted.</li>
+<li><strong>TODAY-004</strong> The revealed card shows, in order: the word; IPA (if any); part of speech;
+  level with CEFR label and name (WORD-012); definition; other definitions (if any, under
+  "Also means"); examples (TODAY-005); usage tip, under "Use it today"; synonyms (if any);
+  thumbs up and down (TAG-001); "Why this word?" (WHY-002); and "Practice another word"
+  (TODAY-012).</li>
+<li><strong>TODAY-005</strong> Up to 3 of the word's examples are shown, ranked by: 2 points per context tag
+  the user chose (PLACE-002), plus 1 point if it has the <code>casual</code> tag; ties keep the dataset's
+  order. Each shown example lists the user's contexts it matched as small labels.</li>
+</ul>
+<p><strong>Invariant — Contexts choose examples, never words.</strong> The user's contexts are read only
+  here; selection (SELECT-004) never reads them.
+- <strong>TODAY-006</strong> Answering cancels the day's reminder notification if it is showing (NOTIF-005).
+- <strong>TODAY-007</strong> If no word can be chosen (the word list failed to load, WORD-007) Today shows
+  that message and nothing else.</p>
+<h2 id="level-adaptation">Level adaptation</h2>
+<ul>
+<li><strong>TODAY-008</strong> The user has a whole level <em>L</em> (1..15, shown everywhere) and a level score <em>s</em>
+  (a real number). Each answered word of the day or practice word <em>w</em> updates <em>s</em>:</li>
+<li>expected chance of a correct answer: <em>p</em> = 1 / (1 + e^(level(<em>w</em>) − <em>s</em> − 1)), so a word
+     one level above <em>s</em> is a 50% chance;</li>
+<li>outcome <em>o</em> = 1 if correct, 0 if wrong or "I don't know";</li>
+<li><em>s</em>′ = <em>s</em> + 0.3 × (<em>o</em> − <em>p</em>), then clamped to [max(1, <em>L</em> − 1), min(15, <em>L</em> + 1)].</li>
+</ul>
+<p>So an answer one level above <em>s</em> moves <em>s</em> by ±0.15; a surprise (right at two above, wrong at
+  the user's own level) by about ±0.22. Examples from <em>s</em> = 6.0: right at level 7 → 6.15; wrong
+  at 7 → 5.85; right at 8 → 6.22; wrong at 6 → 5.78. Review answers (REVIEW-004) never change
+  <em>s</em>.
+- <strong>TODAY-009</strong> After each update, if round-half-up(<em>s</em>′) ≠ <em>L</em>, <em>L</em> moves one step toward it,
+  but only when no adaptive change happened in the last 7 days (the last change date is unset,
+  or at least 7 days before today). Otherwise <em>L</em> stays, the event is recorded as "held by the
+  weekly limit", and <em>s</em> keeps its clamped value. Placement, a retake or a skip (PLACE-011) sets
+  <em>L</em> and <em>s</em> = <em>L</em> and unsets the last change date.</p>
+<p><strong>Invariant — The shown level changes by at most one step per 7 days through answers.</strong> Only
+  placement can move it further. Because <em>s</em> never leaves <em>L</em> ± 1, a held change can never
+  later turn into a jump of two.
+- <strong>TODAY-010</strong> Every update is stored as a level event: date-time, source (daily, practice,
+  placement, retake, skipped, restore), word id + snapshot and its level, <em>o</em>, <em>p</em>, <em>s</em> before
+  and after, <em>L</em> before and after, and whether the weekly limit held a change.</p>
+<h2 id="day-change-and-practice">Day change and practice</h2>
+<ul>
+<li><strong>TODAY-011</strong> A new word of the day is available from local midnight. Today re-reads the
+  date on resume and once a minute while shown. A quiz still unanswered when the date changes
+  stays on screen and its answer is recorded for its own date; after its reveal, the next
+  re-read shows the new day's quiz.</li>
+<li>
+<p><strong>TODAY-012</strong> "Practice another word" opens a full-window practice screen: a word chosen by
+  SELECT with purpose <code>practice-&lt;n&gt;</code>, as a quiz then the TODAY-004 card (without "Practice
+  another word"), with "Another word" and "Done". Practice never changes the word of the day.
+  A practice word is stored like the word of the day (kind "practice"): it counts for level
+  adaptation, votes, review and words learned, and not for the streak (PROG-003). Practice
+  words have no daily limit.</p>
+</li>
+<li>
+<p><strong>TODAY-013</strong> Today reads the word of the day by its date from the database, never by a
+  record it remembered, so whatever replaces the day's record (a restore, BACKUP-008) shows at
+  once. If the shown date has no word, today's is chosen (SELECT-007); a quiz kept from a past
+  date (TODAY-011) whose record is gone moves on to today, and no word is chosen for a past
+  date. Answering a record that no longer exists stores nothing and does not fail; Today then
+  shows the day's current word.</p>
+</li>
+</ul>
+<p><strong>Invariant — Today never holds a word record id across a restore.</strong> The id answered is
+  always the one of the record shown now for the date.</p>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Example ranking is pure and unit tested (TODAY-005); <code>SelectionEngine</code> has no reference
+      to the user's contexts (TODAY-005 invariant).</li>
+<li>[x] <code>LevelModel.update</code> is pure and unit tested with the TODAY-008 examples, clamping at 1
+      and 15 (a user at 12 can now move up), and the 7-day hold (TODAY-008, TODAY-009
+      invariant).</li>
+<li>[x] A test feeds 30 correct answers on consecutive days and finds no 7-day window with two
+      changes of <em>L</em> (TODAY-009 invariant).</li>
+<li>[x] Robolectric test with a fixed clock: quiz, answer, reveal, re-open shows reveal; advancing
+      the clock past midnight shows a new quiz (TODAY-001, TODAY-011).</li>
+<li>[x] The answer row is written once; a second answer for the same date is rejected
+      (TODAY-002).</li>
+<li>[x] Robolectric test: a restore removes the shown quiz's record; Today chooses again and the
+      answer is stored, with no crash; answering a missing record changes nothing (TODAY-013).</li>
+<li>[x] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

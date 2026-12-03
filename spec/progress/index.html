@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Progress - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../review/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../notifications/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/progress.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#progress" class="nav-link">Progress</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="progress">Progress</h1>
+<p>The Progress tab shows where the user stands and how they got there: their level, how it has
+moved, their streak, how many words they have met, and how well they do at each level.</p>
+<ul>
+<li><strong>PROG-001</strong> The Progress tab, titled "Progress", shows from the top: the current level card
+  (PROG-002), the level chart (PROG-003), streak (PROG-004), word counts (PROG-005) and accuracy
+  by level (PROG-006).</li>
+<li><strong>PROG-002</strong> The level card: "Level <em>n</em>" with CEFR label and name (WORD-012), the level score
+  to one decimal ("score 6.3"), and the next possible change, "Level can change from <em>date</em>"
+  when the weekly limit holds (TODAY-009).</li>
+<li><strong>PROG-003</strong> The level chart is a step line of the level <em>L</em> over time, one point per level
+  event that changed <em>L</em> or came from placement, a retake, a skip or a restore, plus today, y axis 1 to 15, x axis dates, with "30 days / 90 days /
+  All" (default 90 days). Placement and retake points are marked. With one point it shows the
+  single level and "Your level history starts here."</li>
+<li><strong>PROG-007</strong> The chart's x axis runs from the range's first date (today minus 30 or 90 days;
+  for All, the first point's date, or yesterday if that is today) to today. When a range starts
+  after the first point, the level in force at its first date (from the last point before it)
+  is drawn from that date, unmarked, so the line always begins at the left edge. "One point"
+  (PROG-003) means the whole history has at most one level event point plus today, both at the
+  same level. The chart has a content description listing each visible point's date and level.</li>
+</ul>
+<p><strong>Invariant — The range changes only which dates are drawn, never the points themselves.</strong>
+  Every drawn level comes from a level event point or today (PROG-003); nothing is
+  interpolated.
+- <strong>PROG-004</strong> <strong>Streak</strong> = the number of consecutive local dates, ending today if today's word
+  of the day is answered, otherwise ending yesterday, on which the word of the day was
+  answered. Practice words do not count. Also shown: the longest streak ever.</p>
+<p><strong>Invariant — The streak is derived from stored answers and the app clock (CORE-CLOCK-001),
+  never stored as a counter</strong>, so a restore, a time-zone change or a missed day can never leave
+  it wrong.
+- <strong>PROG-005</strong> Counts: <strong>words learned</strong> = distinct words answered as word of the day or
+  practice (placement does not count, PLACE-011); <strong>mastered</strong> = words in Leitner box 5
+  (REVIEW-003); <strong>due for review</strong> (REVIEW-005).
+- <strong>PROG-006</strong> Accuracy by level: a row per level 1 to 15 that has answers, with answered,
+  correct and % for word-of-the-day and practice answers (first answers only, not review),
+  grouped by the word's level when it was answered (a snapshot, WORD-010; answers from before the
+  level-scale change keep their old level, WORD-014). With no answers it says "Answer words to
+  see your accuracy."
+- <strong>PROG-008</strong> Labels: the streak reads "<em>n</em> days" (singular "1 day") with "Longest: <em>n</em> days";
+  the counts read "Words learned", "Mastered" and "Due for review"; each accuracy row reads
+  "<em>correct</em> of <em>answered</em> · <em>%</em>". The tab recomputes when its data changes and when it is opened
+  again; it does not tick over midnight while left open.</p>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Streak and longest streak are pure functions of answered dates and today, unit tested for
+      today unanswered, gaps and a single day (PROG-004 invariant).</li>
+<li>[x] Level chart points come from level events only (PROG-003).</li>
+<li>[x] Accuracy groups by the snapshot level (PROG-006).</li>
+<li>[x] The chart's range window and carried-in level are pure functions, unit tested (PROG-007).</li>
+<li>[x] Robolectric test: the tab shows the level card, chart, streak, counts and accuracy rows
+      from its state (PROG-001 to PROG-008).</li>
+<li>[x] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

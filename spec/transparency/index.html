@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>How it works - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../settings/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../screens/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/transparency.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#how-it-works" class="nav-link">How it works</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="how-it-works">How it works</h1>
+<p>A read-only "How it works" screen shows the reasoning behind everything the app decides: why
+each word was chosen, what the tag weights are and which votes made them, how the level moved,
+and every placement question. It is there so the user, and whoever tunes the algorithm next,
+can see exactly what happened.</p>
+<ul>
+<li><strong>WHY-001</strong> "How it works" (Settings → Advanced) is a full-window screen with five entries:
+  <strong>Word choices</strong> (WHY-003), <strong>Tag weights</strong> (WHY-004), <strong>Level history</strong> (WHY-005),
+  <strong>Placement tests</strong> (WHY-005) and <strong>The rules</strong> (WHY-006).</li>
+<li><strong>WHY-002</strong> "Why this word?" on a revealed word (TODAY-004, REVIEW-002) opens that word's
+  trace (WHY-003). It is never shown before the word is answered.</li>
+</ul>
+<p><strong>Invariant — The transparency screens never spoil an unanswered word.</strong> While today's word
+  of the day, or an open practice word, is unanswered, its trace is listed as "Answer today's
+  word to see why it was chosen" and cannot be opened. A word left unanswered on an earlier
+  day stays locked the same way: a trace opens only once its word is answered.
+- <strong>WHY-003</strong> <strong>Word choices</strong> lists every selection trace (SELECT-009), newest first, with date,
+  purpose and chosen word. A trace shows, with each value labelled in plain words:
+  - your level <em>L</em> and score <em>s</em>; target level <em>T</em> and the level range;
+  - pool size, and "pool exhausted" if so;
+  - the seed, <em>r</em> and the score sum;
+  - a table of the top 10 candidates and the chosen word (highlighted): word, level,
+    levelFit, tagFactor, noveltyFactor, score and probability %, each row expandable to its
+    tags and their weights;
+  - one sentence, e.g. "<em>word</em> was drawn with a 3.1% chance. It is one level above your target
+    (levelFit 0.5) and its tags weigh slightly above average (tagFactor 1.08).";
+  - the algorithm version.</p>
+<p>The sentence compares the word's level with <em>T</em> ("at your target level", "one level above
+  your target"), describes tagFactor as average (exactly 1), slightly above or below average
+  (within 0.1 of 1) or above or below average, and adds a clause when noveltyFactor is below 1
+  (answered right in a placement test, or back from an exhausted pool).
+- <strong>WHY-004</strong> <strong>Tag weights</strong>: a table of every tag with group, current weight (TAG-003),
+  counted ups <em>u</em> and downs <em>d</em>, sorted by weight; tapping a tag lists the votes that produced
+  it (word, date, up/down), with votes before the last reset shown as "not counted (before
+  reset on <em>date</em>)".
+- <strong>WHY-005</strong> <strong>Level history</strong>: every level event (TODAY-010), newest first, showing source,
+  word and level, outcome, <em>p</em>, <em>s</em> before → after, <em>L</em> before → after, and "held by the weekly
+  limit" where it applies. <strong>Placement tests</strong>: every placement record (PLACE-013); a record
+  shows the per-level table and every question with the word, level asked at, the four
+  options, the answer chosen, correct or not, and the placed level with the rule that gave it
+  (highest level at ≥ 2/3, or the fallback).
+- <strong>WHY-006</strong> <strong>The rules</strong> shows the current formulas and constants in words, generated from
+  the same constants the code uses: SELECT-001 to SELECT-006, TAG-003, TODAY-008, TODAY-009,
+  PLACE-005, PLACE-009 and REVIEW-003, with the selection and placement algorithm versions.</p>
+<p><strong>Invariant — The rules page cannot drift from the code.</strong> Its numbers are read from the
+  constants the algorithms use, never typed into strings.
+- <strong>WHY-007</strong> Every screen here is read-only: nothing on it changes data.</p>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Trace and rules text are built by pure functions from stored traces and the algorithm
+      constants, unit tested (WHY-003, WHY-006 invariant; <code>WhyTextTest</code>).</li>
+<li>[x] Robolectric test: an unanswered day's trace cannot be opened; after answering it can
+      (WHY-002 invariant; <code>WhyScreensTest</code>).</li>
+<li>[x] The screens' ViewModels expose no write methods (WHY-007; <code>WhyViewModelsTest</code>).</li>
+<li>[x] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Words - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../placement/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/words.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#words" class="nav-link">Words</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-bundled-file" class="nav-link">The bundled file</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#loading-and-validation" class="nav-link">Loading and validation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#seeding" class="nav-link">Seeding</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#level-scale-change" class="nav-link">Level scale change</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="words">Words</h1>
+<p>The app ships one word list, built outside the app from public, openly licensed sources and
+bundled as an asset. Nothing is downloaded. This page is the contract between that file and the
+app: what the file must contain, how the app checks it, and how it gets into the database
+without ever touching the user's history.</p>
+<h2 id="the-bundled-file">The bundled file</h2>
+<ul>
+<li><strong>WORD-001</strong> The word list is the asset <code>app/src/main/assets/vocabulary/words.json</code>, UTF-8
+  JSON, one object:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemaVersion</code></td>
+<td>integer</td>
+<td><code>1</code>. Any other value is a load failure (WORD-006).</td>
+</tr>
+<tr>
+<td><code>datasetVersion</code></td>
+<td>string</td>
+<td>Non-empty. Any change means "re-seed" (WORD-010); it is compared for equality, never ordered.</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>string</td>
+<td>The dataset's licence, <code>CC BY-SA 4.0</code>.</td>
+</tr>
+<tr>
+<td><code>attribution</code></td>
+<td>(string or object)[]</td>
+<td>At least one entry, each a line of text or an object <code>{name, license, note, url}</code> (only <code>name</code> required). Shown in About (SETTINGS-009): a string verbatim, an object as one line "name · license · note · url" with absent parts left out.</td>
+</tr>
+<tr>
+<td><code>levels</code></td>
+<td>object[]</td>
+<td>Exactly 15, see WORD-002.</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>object[]</td>
+<td><code>{id, label, group}</code>, see WORD-003.</td>
+</tr>
+<tr>
+<td><code>words</code></td>
+<td>object[]</td>
+<td>See WORD-004.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>WORD-002</strong> <code>levels</code> holds levels 1 to 15, each <code>{level, name, cefr, zipfMin, zipfMax}</code>.
+  <code>level</code> is 1..15, each once. Bands are on the Zipf scale (log10 of frequency per billion
+  words, as published by wordfreq), <code>zipfMin</code> inclusive and <code>zipfMax</code> exclusive, and
+  contiguous (<code>zipfMax</code> of level <em>n</em>+1 = <code>zipfMin</code> of level <em>n</em>). The scale is for adult native
+  speakers: level 1 is everything from Zipf 4.2 up, levels 2 and 3 are 0.4 wide, and levels 4
+  to 15 are 0.2 wide, because the rare end is where adults differ and wordfreq lists nothing
+  below Zipf 1.0:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Zipf band</th>
+<th></th>
+<th>Level</th>
+<th>Zipf band</th>
+<th></th>
+<th>Level</th>
+<th>Zipf band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>4.2 – 8.0</td>
+<td></td>
+<td>6</td>
+<td>2.8 – 3.0</td>
+<td></td>
+<td>11</td>
+<td>1.8 – 2.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3.8 – 4.2</td>
+<td></td>
+<td>7</td>
+<td>2.6 – 2.8</td>
+<td></td>
+<td>12</td>
+<td>1.6 – 1.8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.4 – 3.8</td>
+<td></td>
+<td>8</td>
+<td>2.4 – 2.6</td>
+<td></td>
+<td>13</td>
+<td>1.4 – 1.6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.2 – 3.4</td>
+<td></td>
+<td>9</td>
+<td>2.2 – 2.4</td>
+<td></td>
+<td>14</td>
+<td>1.2 – 1.4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.0 – 3.2</td>
+<td></td>
+<td>10</td>
+<td>2.0 – 2.2</td>
+<td></td>
+<td>15</td>
+<td>1.0 – 1.2</td>
+</tr>
+</tbody>
+</table>
+<p>Level 1's upper bound is the cap 8.0 (above any real word). <code>name</code> (e.g. "Everyday") and
+  <code>cefr</code> (a CEFR-style label such as "B2" or "C2+") are display text chosen by the dataset; the
+  app shows them as given and never hard-codes them. Level 1 is the most common words, level 15
+  the rarest. The app's level bound (<code>Rules.MAX_LEVEL</code>) is the level count, and a file with any
+  other number of levels is a load failure.
+- <strong>WORD-003</strong> Each tag is <code>{id, label, group}</code>: <code>id</code> matches <code>[a-z][a-z0-9-]*</code> and is unique;
+  <code>group</code> is <code>topic</code> (work, family, food, tech, money, health, travel, social, emotions,
+  school, …) or <code>register</code> (<code>casual</code>, <code>formal</code>, <code>written</code>, <code>slang</code>). The four register tags
+  always exist with those ids.
+- <strong>WORD-004</strong> Each word is:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Unique, stable string (e.g. <code>ubiquitous-adj</code>). Kept across dataset versions even if the word's level, text casing or definition changes.</td>
+</tr>
+<tr>
+<td><code>word</code></td>
+<td>Non-empty headword. <code>word</code> + <code>pos</code> is unique (case-insensitive).</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>1..15, and <code>zipf</code> lies in the band of <code>frequencyLevel</code> if present, otherwise of <code>level</code>.</td>
+</tr>
+<tr>
+<td><code>frequencyLevel</code></td>
+<td>Optional; omitted (or <code>null</code>) or an integer 1 to 4 above <code>level</code>: the level the word's Zipf value alone gives it, kept when the dataset moves a word easier as a transparent derivative (WORD-013), a spoken-register word (WORD-015), or both. Why a word moved is recorded in the pipeline's candidate files, not in this file.</td>
+</tr>
+<tr>
+<td><code>zipf</code></td>
+<td>Number, 1.0 ≤ zipf &lt; 8.0.</td>
+</tr>
+<tr>
+<td><code>pos</code></td>
+<td><code>noun</code>, <code>verb</code>, <code>adjective</code> or <code>adverb</code>.</td>
+</tr>
+<tr>
+<td><code>ipa</code></td>
+<td>Optional; omitted (or <code>null</code>) or a non-empty string.</td>
+</tr>
+<tr>
+<td><code>definition</code></td>
+<td>Non-empty. Does not contain the headword as a whole word (case-insensitive), so a quiz option never gives the answer away.</td>
+</tr>
+<tr>
+<td><code>otherDefinitions</code></td>
+<td>0 to 5 strings.</td>
+</tr>
+<tr>
+<td><code>forms</code></td>
+<td>Optional; 0 or more strings, the word's irregular inflected forms (e.g. <code>speak</code> → <code>["spoke", "spoken"]</code>). Regular inflections (-s, -es, -ed, -ing, -er, -est and their spelling changes) are not listed.</td>
+</tr>
+<tr>
+<td><code>examples</code></td>
+<td>1 to 5 <code>{text, contexts}</code>; <code>text</code> contains the headword, a regular inflection of it, or one of its <code>forms</code>; <code>contexts</code> are tag ids (topic or register), possibly empty. Where an example is shown, that occurrence of the word is highlighted, found the same way.</td>
+</tr>
+<tr>
+<td><code>usageTip</code></td>
+<td>Non-empty, one or two sentences on using the word in casual conversation.</td>
+</tr>
+<tr>
+<td><code>synonyms</code></td>
+<td>0 to 8 strings.</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>1 or more tag ids.</td>
+</tr>
+<tr>
+<td><code>placementEligible</code></td>
+<td>Boolean; true for words clear enough to test without context (one dominant sense).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>WORD-005</strong> Every level has at least 150 words and at least 30 placement-eligible words
+  (enough for 20 placement questions at one level, PLACE-005, with room to spare), so a learner
+  who stays on one level for months still meets new words.</p>
+</li>
+<li>
+<p><strong>WORD-013</strong> A <strong>transparent derivative</strong> is a word built from a much more common English
+  word by a covered affix (prefixes dis-, un-, re-, mis-, over-, under-, out-, en-/em-;
+  suffixes -ness, -less, -ful, -ish, -ly, -ment, -able, -ity, -ize, -er, -en) or by joining two
+  common words. The dataset places it two levels easier than its Zipf value gives (0.4 Zipf in
+  levels 4 to 15), or four when the base is very common (Zipf ≥ 4.5), never below level 1, and
+  records the Zipf level as <code>frequencyLevel</code> (docs/data/levels.md has the exact checks).</p>
+</li>
+</ul>
+<p><strong>Invariant — Demotion only ever makes a word easier, by two or four levels (fewer only where
+  level 1 stops it, or WORD-015's cap), and only when the base is a real word much more common
+  than the derivative</strong>, so an opaque rare word with no spoken-register label (<em>obsequious</em>)
+  keeps the level its frequency gives it.</p>
+<ul>
+<li><strong>WORD-015</strong> A <strong>spoken-register word</strong> is one that English Wiktionary labels <em>informal</em>,
+  <em>colloquial</em> or <em>slang</em> in its primary sense: the Wiktionary sense, of the word's primary part
+  of speech, whose gloss matches the word's primary definition, or, when no sense matches
+  reliably, more than half of its senses of that part of speech. Written frequency underrates
+  such words (<em>nitpick</em>, <em>kibitz</em>), so the dataset places one two levels easier than its Zipf
+  value gives, never below level 1, and records the Zipf level as <code>frequencyLevel</code>. It stacks
+  with WORD-013, but a word moves at most <strong>four</strong> levels in all, so <code>frequencyLevel</code> stays one
+  to four above <code>level</code> (WORD-004). The labels come from a pinned extract of English Wiktionary
+  (CC BY-SA 4.0, via Kaikki.org) committed with the pipeline; other labels it records (<em>formal</em>,
+  <em>literary</em>, <em>archaic</em>, <em>dated</em>) move no word (docs/data/levels.md has the exact checks).</li>
+</ul>
+<p><strong>Invariant — Labels make words easier, never harder, and never remove a word.</strong> A label only
+  ever lowers a word's level, by two (fewer where level 1 or the four-level cap stops it); a
+  word with no matching label, or with no Wiktionary entry, keeps the level the other rules give
+  it, and no label adds or drops a candidate.</p>
+<h2 id="loading-and-validation">Loading and validation</h2>
+<ul>
+<li><strong>WORD-006</strong> The file is parsed and validated once per process, before anything reads words.
+  Validation checks every rule in WORD-001 to WORD-005, every tag id referenced by a word or an
+  example exists, and ids are unique.</li>
+</ul>
+<p><strong>Invariant — Unknown fields are ignored, never an error</strong>, at every level of the file, so a
+  newer dataset with extra fields loads in this app unchanged.
+- <strong>WORD-007</strong> In a debug build any validation failure throws at startup with a message naming
+  every failing word id and rule. In a release build a word that fails is dropped and the rest
+  load; a failure of the top-level fields, <code>levels</code>, <code>tags</code> or WORD-005 shows a full-window
+  "The word list could not be loaded" screen with no navigation, and nothing is seeded.
+- <strong>WORD-008</strong> <strong>Invariant — The shipped file passes strict validation.</strong> A unit test loads the
+  real bundled asset with the debug rules, so a release never relies on WORD-007's dropping.</p>
+<h2 id="seeding">Seeding</h2>
+<ul>
+<li><strong>WORD-009</strong> On first run the levels, tags and words are copied into Room in one transaction,
+  and the <code>datasetVersion</code> is stored with them. Screens and selection read words from Room only.</li>
+<li><strong>WORD-010</strong> At each app start, if the bundled <code>datasetVersion</code> differs from the stored one,
+  the dataset tables are re-seeded in one transaction: words are upserted by <code>id</code>, words no
+  longer in the file are deleted from the dataset tables, levels and tags are replaced, and the
+  new version is stored.</li>
+</ul>
+<p><strong>Invariant — Re-seeding never deletes or rewrites user data,</strong> except the one level-scale
+  remap of WORD-014. History, the word of the day,
+  votes, review state, placement records, selection traces and level events reference words by
+  <code>id</code> plus a snapshot of <code>word</code>, <code>pos</code>, <code>level</code> and <code>definition</code> taken when they were written,
+  with no foreign key to the dataset tables, so a word removed or changed by a new dataset still
+  shows as it was in history. A word whose <code>level</code> changes keeps its <code>id</code>, so it is upserted
+  with the new level while every snapshot keeps the level it was written with.
+- <strong>WORD-011</strong> A user record whose word id is missing from the current dataset is matched by
+  <code>word</code> + <code>pos</code> (case-insensitive), then by <code>word</code> alone if exactly one word has that text;
+  a match is used as that word from then on (review, selection exclusion). An unmatched record
+  stays in history from its snapshot, is never chosen again, and is left out of review quizzes
+  (REVIEW-006).
+- <strong>WORD-012</strong> A level is shown everywhere as "Level <em>n</em>" with its CEFR label and name, e.g.
+  "Level 6 · B2 · Advanced".</p>
+<h2 id="level-scale-change">Level scale change</h2>
+<ul>
+<li><strong>WORD-014</strong> Until dataset 2026.12.03 the list had 12 levels (old bands: 1 = Zipf 5.0 up, then
+  0.4 wide down to level 10 at 1.4 – 1.8, then 11 and 12 at 0.2 wide). An old level <em>k</em> maps to
+  a new level <em>m</em>(<em>k</em>):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Old <em>k</em></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New <em>m</em>(<em>k</em>)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+<td>8</td>
+<td>10</td>
+<td>12</td>
+<td>14</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>Old levels 6 to 10 were each split in two and map to the easier half (<em>m</em>(<em>k</em>) = 2<em>k</em> − 8).
+  A level score <em>s</em> maps by the same rule: piecewise linear between those points (<em>s</em> = 7.5 →
+  7.0, <em>s</em> = 4.5 → 2.5, <em>s</em> = 2.0 → 1.0), then clamped to [max(1, <em>L</em>′ − 1), min(15, <em>L</em>′ + 1)]
+  for the mapped level <em>L</em>′, so the TODAY-008 band still holds.</p>
+<p>When the dataset tables hold 12 levels and the bundled file 15, the re-seed (WORD-010)
+  remaps, in the same transaction: the profile's <em>L</em> and <em>s</em>, and every level event's <em>L</em>
+  before and after and <em>s</em> before and after (so the level chart, PROG-003, stays on one
+  scale). Nothing else changes: word snapshots keep the level they were written with, and
+  placement records and selection traces keep theirs, read on the scale their algorithm version
+  names (PLACE-009, SELECT-009). A backup of <code>formatVersion</code> 1 is remapped the same way on
+  restore (BACKUP-012).</p>
+<p><strong>Invariant — The remap runs exactly once per install.</strong> It is keyed on the stored level
+  count, not a flag: the re-seed that stores 15 levels is the same transaction that remaps, so a
+  crash leaves either both or neither, and no later start remaps again.</p>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Parser and validator are pure Kotlin (no Android types), unit tested with fixture files
+      for each rule, unknown fields, and a dropped word (WORD-006, WORD-007).</li>
+<li>[x] The real asset passes strict validation in a unit test (WORD-008 invariant).</li>
+<li>[x] Re-seed is one <code>@Transaction</code>; a test seeds version A with history rows, re-seeds version B
+      that removes and changes words, and checks every history row is unchanged (WORD-010
+      invariant).</li>
+<li>[x] <code>frequencyLevel</code> is parsed and band-checked, and a word with a bad one is dropped
+      (WORD-004); the derivative rule is tested in <code>tools/wordlist/tests/test_derivatives.py</code>
+      with <em>dishearten</em>, <em>cheerless</em> and <em>fearfulness</em> demoted and <em>finagle</em>, <em>obsequious</em> and
+      <em>pusillanimous</em> not (WORD-013 invariant).</li>
+<li>[x] A re-seed that changes a word's level keeps every snapshot's level (WORD-010).</li>
+<li>[x] The register rule is tested in <code>tools/wordlist/tests/test_register.py</code>: a matched informal
+      sense moves a word two levels, an unmatched one falls back to the majority of senses,
+      formal, literary, archaic and dated labels move nothing, the total move stops at four and
+      at level 1, and no label ever raises or removes a word (WORD-015 invariant).</li>
+<li>[ ] The level map and score map are pure functions, unit tested with every old level, a
+      score between levels, and the clamp (WORD-014).</li>
+<li>[ ] A re-seed from a 12-level dataset to the 15-level one remaps the profile and level events
+      and nothing else; a second start does not remap again (WORD-014 invariant).</li>
+<li>[x] Id → text+pos → text matching is a pure, unit-tested function (WORD-011).</li>
+<li>[ ] The dataset's licence and attribution are shown in About (SETTINGS-009).</li>
+<li>[ ] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

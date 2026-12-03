@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Backup - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../notifications/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../settings/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/backup.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#backup" class="nav-link">Backup</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-file" class="nav-link">The file</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#export" class="nav-link">Export</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#import" class="nav-link">Import</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#android-backup" class="nav-link">Android backup</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="backup">Backup</h1>
+<p>The user can save everything to one file and restore it on another phone, with no storage
+permission and no network: the system file picker chooses where the file goes. Android's own
+device backup and phone-to-phone transfer also carry the app's data.</p>
+<h2 id="the-file">The file</h2>
+<ul>
+<li><strong>BACKUP-001</strong> A backup is one UTF-8 JSON object:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td>Always <code>"simple-vocabulary-backup"</code>.</td>
+</tr>
+<tr>
+<td><code>formatVersion</code></td>
+<td>Integer, <code>2</code> for this page (BACKUP-012).</td>
+</tr>
+<tr>
+<td><code>exportedAt</code></td>
+<td>ISO-8601 instant with offset.</td>
+</tr>
+<tr>
+<td><code>appVersion</code>, <code>datasetVersion</code></td>
+<td>Of the exporting app.</td>
+</tr>
+<tr>
+<td><code>installId</code></td>
+<td>SELECT-006.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Reminder on/off and time, contexts, onboarding done, tag reset time.</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><em>L</em>, <em>s</em>, last change date (TODAY-008, TODAY-009).</td>
+</tr>
+<tr>
+<td><code>levelEvents</code></td>
+<td>TODAY-010.</td>
+</tr>
+<tr>
+<td><code>placements</code></td>
+<td>PLACE-013.</td>
+</tr>
+<tr>
+<td><code>days</code></td>
+<td>Each date's word of the day with its options and answer (SELECT-008, TODAY-002).</td>
+</tr>
+<tr>
+<td><code>practice</code></td>
+<td>Practice words with options and answers (TODAY-012).</td>
+</tr>
+<tr>
+<td><code>votes</code></td>
+<td>TAG-004.</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Each word's box, due date and review answers (REVIEW-003, REVIEW-004).</td>
+</tr>
+<tr>
+<td><code>traces</code></td>
+<td>Selection traces (SELECT-009); present only if included (BACKUP-004).</td>
+</tr>
+</tbody>
+</table>
+<p>Every reference to a word is <code>{"id", "word", "pos", "level", "definition"}</code>: its id plus its
+  snapshot (WORD-010). Dates are <code>yyyy-MM-dd</code>, times <code>HH:mm</code>, and every date-time (<code>exportedAt</code>
+  and the others below) is ISO-8601 with the exporting phone's offset, e.g.
+  <code>2026-12-04T09:40:00-05:00</code>. A null value is left out.</p>
+<p>The fields of each part, in the order they are written:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>top level</td>
+<td>also <code>createdAt</code>, the date-time the install was first made</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td><code>reminderEnabled</code>, <code>reminderTime</code> (<code>HH:mm</code>), <code>contexts</code> (tag ids), <code>onboardingDone</code>, <code>tagResetAt</code></td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><code>level</code> (<em>L</em>), <code>score</code> (<em>s</em>), <code>lastChangeDate</code></td>
+</tr>
+<tr>
+<td><code>levelEvents[]</code></td>
+<td><code>at</code>, <code>date</code>, <code>source</code>, <code>word</code>, <code>outcome</code>, <code>expected</code>, <code>scoreBefore</code>, <code>scoreAfter</code>, <code>levelBefore</code>, <code>levelAfter</code>, <code>heldByWeeklyLimit</code></td>
+</tr>
+<tr>
+<td><code>placements[]</code></td>
+<td><code>at</code>, <code>date</code>, <code>source</code>, <code>algorithmVersion</code>, <code>placedLevel</code>, <code>rule</code>, <code>questions[]</code>: <code>number</code>, <code>word</code>, <code>askedLevel</code>, <code>options</code>, <code>correctOption</code>, <code>chosenOption</code>, <code>correct</code></td>
+</tr>
+<tr>
+<td><code>days[]</code></td>
+<td><code>date</code>, <code>word</code>, <code>options</code>, <code>correctOption</code>, <code>chosenAt</code>, <code>answeredAt</code>, <code>chosenOption</code>, <code>correct</code></td>
+</tr>
+<tr>
+<td><code>practice[]</code></td>
+<td><code>date</code>, <code>purpose</code> (<code>practice-&lt;n&gt;</code>), then as <code>days[]</code></td>
+</tr>
+<tr>
+<td><code>votes[]</code></td>
+<td><code>word</code>, <code>up</code>, <code>notRelevantTags</code>, <code>firstCastAt</code>, <code>lastChangedAt</code>, <code>source</code></td>
+</tr>
+<tr>
+<td><code>review[]</code></td>
+<td><code>word</code>, <code>box</code>, <code>dueDate</code>, <code>enteredDate</code>, <code>answers[]</code>: <code>date</code>, <code>answeredAt</code>, <code>options</code>, <code>correctOption</code>, <code>chosenOption</code>, <code>correct</code>, <code>boxBefore</code>, <code>boxAfter</code>, <code>dueAfter</code></td>
+</tr>
+<tr>
+<td><code>traces[]</code></td>
+<td><code>date</code>, <code>purpose</code>, <code>at</code>, <code>algorithmVersion</code>, <code>level</code>, <code>levelScore</code>, <code>targetLevel</code>, <code>rangeMin</code>, <code>rangeMax</code>, <code>poolSize</code>, <code>poolExhausted</code>, <code>seed</code>, <code>r</code>, <code>scoreSum</code>, <code>tagWeights</code> (tag id to weight), <code>chosen</code>, <code>candidates[]</code>: <code>poolRank</code>, <code>word</code>, <code>levelFit</code>, <code>tags</code> (<code>tag</code>, <code>weight</code>), <code>tagFactor</code>, <code>noveltyFactor</code>, <code>score</code>, <code>probability</code>, <code>chosen</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>word</code>, <code>chosen</code> (in a trace) and each entry of <code>options</code> are word references. <code>chosenOption</code>
+  is the index into <code>options</code>, left out for "I don't know"; an answer is <code>answeredAt</code> present. A
+  word of the day is linked to its trace by <code>date</code> and <code>purpose</code> (<code>daily</code> for <code>days[]</code>).
+  Database row ids are never written.
+- <strong>BACKUP-002</strong> The app reads any <code>formatVersion</code> from 1 up to its own, and ignores unknown
+  fields at every level, so a backup from a newer app of the same format version restores in
+  an older one. <code>formatVersion</code> is raised only for a change an older reader would misread, and
+  a file with a higher <code>formatVersion</code> is refused with "This backup was made by a newer version
+  of Simple Vocabulary. Update the app, then try again."</p>
+<ul>
+<li><strong>BACKUP-012</strong> <code>formatVersion</code> 2 is the 15-level scale (WORD-002); version 1 files were written
+  on the 12-level scale. An older app would read a version 2 level as an old level, so it is
+  refused there (BACKUP-002). Restoring a version 1 file remaps it as the re-seed does (WORD-014):
+  <code>level.level</code> and <code>level.score</code>, and each level event's <code>levelBefore</code>, <code>levelAfter</code>,
+  <code>scoreBefore</code> and <code>scoreAfter</code>. Word references, placements and traces are restored as
+  written. Its preview (BACKUP-006) shows the remapped level.</li>
+</ul>
+<p><strong>Invariant — A file is remapped only when its <code>formatVersion</code> says it is on the old scale.</strong>
+  The decision never looks at the values, so a version 2 file with a level of 3 is never
+  mistaken for an old one, and remapping is never applied twice.</p>
+<h2 id="export">Export</h2>
+<ul>
+<li><strong>BACKUP-003</strong> "Back up to a file" (SETTINGS-006) opens the system save dialog
+  (<code>ACTION_CREATE_DOCUMENT</code>, type <code>application/json</code>) with the name
+  <code>simple-vocabulary-backup-&lt;yyyy-MM-dd&gt;.json</code>, and writes the file there. Success shows "Backup
+  saved"; failure shows the error and leaves no partial file reported as saved. The whole file
+  is built before the document is opened, and a document whose write failed is deleted where
+  its provider allows.</li>
+<li><strong>BACKUP-004</strong> Before the dialog, a full-window "Back up to a file" screen (HOME-004) shows a
+  checkbox "Include the reasoning behind each word (larger file)" that decides whether <code>traces</code>
+  is included; it is checked by default. Its "Save backup" button opens the dialog.</li>
+</ul>
+<h2 id="import">Import</h2>
+<ul>
+<li><strong>BACKUP-005</strong> "Restore from a file" opens a full-window "Restore from a file" screen
+  (HOME-004) that opens the system file picker at once (<code>ACTION_OPEN_DOCUMENT</code>, types
+  <code>application/json</code> and <code>*/*</code>, since some providers mislabel JSON); cancelling the picker goes
+  back. The file is read and fully validated before anything changes: <code>format</code>,
+  <code>formatVersion</code>, required fields and types, dates, and that word references have an <code>id</code> or
+  <code>word</code>. Files over 20 MB are refused.
+  An invalid file shows "This file isn't a Simple Vocabulary backup" (or the BACKUP-002 message)
+  and changes nothing.</li>
+</ul>
+<p>The full check also refuses: a date, time or date-time that does not parse; text that is not
+  UTF-8; a word reference with neither <code>id</code> nor <code>word</code>, or without <code>pos</code>, <code>level</code> or
+  <code>definition</code>; an option index outside its <code>options</code>; <em>L</em> outside 1 to 15 (1 to 12 in a
+  <code>formatVersion</code> 1 file) or a review box
+  outside 1 to 5; and two entries the database keeps one of (two <code>days</code> on one date, two
+  <code>practice</code> or two <code>traces</code> with one <code>date</code> and <code>purpose</code>, two <code>votes</code> or two <code>review</code> entries
+  for one word). An oversize file shows the invalid-file message.
+- <strong>BACKUP-006</strong> A valid file shows a preview: export date, app version, level, and the number
+  of days, practice words, votes and review words, and how many word references do not match
+  this app's word list (WORD-011), counted once per word over every reference in the file.
+  "Replace everything on this phone" asks "Replace all your data with this backup? This can't
+  be undone." before restoring; Cancel changes nothing.
+- <strong>BACKUP-007</strong> Restoring replaces all user data (everything in BACKUP-001, including
+  <code>installId</code>, so the restored phone draws the same words) with the file's. Word references
+  are matched to the current word list by WORD-011; unmatched ones are kept from their
+  snapshot. A reference without an <code>id</code> takes the id of its WORD-011 match (or its <code>word</code> when
+  none matches); one without a <code>word</code> takes the text of the word with its <code>id</code> (or empty text).
+  <code>onboardingDone</code> false restores onboarding at its first step. A restore records a level event
+  with source "restore", after the file's events: the date-time of the restore, <em>s</em> and <em>L</em>
+  before from this phone just before it, and after from the file.</p>
+<p><strong>Invariant — A restore never leaves a half-applied state.</strong> All user data, settings
+  included, lives in Room, and the restore is one transaction that deletes and inserts every
+  user table; any failure rolls back to exactly the data before. Nothing user-visible is kept
+  outside Room (only the reminder's last-notified date, NOTIF-010, which is not restored).
+- <strong>BACKUP-008</strong> After a restore the reminder alarm is recomputed (NOTIF-008) and the app shows
+  Today, read again from the restored data (TODAY-013). When the file's onboarding is not done,
+  onboarding opens at its first step at once instead (HOME-006), with no restart of the app.</p>
+<p><strong>Invariant — Today never holds a word record id across a restore.</strong> A restore gives every
+  word record a new row id, so no screen may answer or show a record by an id it read before
+  the restore; Today observes its word by date, and answering a record that no longer exists
+  changes nothing and never crashes.
+- <strong>BACKUP-009</strong> <strong>Invariant — Export then import is lossless.</strong> Restoring a file into an empty
+  app and exporting again gives the same JSON apart from <code>exportedAt</code> and the one level event
+  the restore itself records (BACKUP-007).</p>
+<h2 id="android-backup">Android backup</h2>
+<ul>
+<li><strong>BACKUP-010</strong> Android Auto Backup and device-to-device transfer are enabled with no
+  exclusions (<code>android:allowBackup="true"</code>, no backup rules; PRIV-004). They are handled by
+  Android and Google, not the app.</li>
+</ul>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Serializer and validator are pure Kotlin, unit tested with fixtures: unknown fields, a
+      higher <code>formatVersion</code>, missing fields, an unmatched word (BACKUP-002, BACKUP-005).</li>
+<li>[x] Round-trip test (BACKUP-009 invariant).</li>
+<li>[ ] A <code>formatVersion</code> 1 fixture restores with its level, score and level events remapped and
+      everything else as written; a version 2 file is not remapped (BACKUP-012 invariant).</li>
+<li>[x] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
+      finds every table unchanged (BACKUP-007 invariant).</li>
+<li>[x] No storage permission in the manifest; SAF only (PRIV-003).</li>
+<li>[x] Robolectric test: a restore with no word for today, while Today's quiz is shown, chooses
+      today's word again and answering it is stored (BACKUP-008 invariant, TODAY-013).</li>
+<li>[x] Start routing reopens onboarding when a restore stores a step below done (BACKUP-008,
+      HOME-006).</li>
+<li>[x] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

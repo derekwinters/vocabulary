@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Placement - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../words/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../selection/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/placement.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#placement" class="nav-link">Placement</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#onboarding" class="nav-link">Onboarding</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-question" class="nav-link">The question</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-test" class="nav-link">The test</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-result" class="nav-link">The result</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#retake" class="nav-link">Retake</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: headline -->
+
+<h1 id="placement">Placement</h1>
+<p>First run walks the user through a short onboarding that ends with a placement test: twenty
+"which definition fits this word?" questions that move up a level after each right answer and
+down after each wrong one. The result is the user's starting level. The test can be skipped,
+and retaken from Settings.</p>
+<h2 id="onboarding">Onboarding</h2>
+<ul>
+<li><strong>PLACE-001</strong> Until onboarding is complete (PLACE-011), the app opens on onboarding instead of
+  the tabs (HOME-006). Onboarding's steps, each a full-window screen with a Next button:</li>
+<li><strong>Welcome</strong>: the app's name, one sentence on what it does ("One new word a day, just above
+     your level, with ways to use it in everyday conversation."), and "No account, no internet:
+     everything stays on this phone."</li>
+<li><strong>Daily contexts</strong> (PLACE-002).</li>
+<li><strong>Placement intro</strong>: "20 quick questions, about 3 minutes", a "Start test" button and a
+     "Skip — start at level 4" text button (PLACE-010).</li>
+<li>The <strong>test</strong> (PLACE-003 to PLACE-008), then its <strong>result</strong> (PLACE-009).</li>
+<li><strong>Daily reminder</strong> (NOTIF-002).</li>
+</ul>
+<p>Back moves to the previous step; Back on Welcome leaves the app. The previous step of the
+  result is the placement intro, and of the reminder the result (after a test) or the
+  placement intro (after a skip); Back during the test asks first (PLACE-008). The step shown
+  is stored as it changes, Back included, so leaving mid-onboarding and reopening the app
+  resumes at the step reached, except that an unfinished test restarts at the placement intro.
+- <strong>PLACE-002</strong> Daily contexts: every <code>topic</code> tag (WORD-003) as a multi-select chip, in label
+  order, under "Where do you talk most? Pick any." Zero or more may be chosen. The choice is
+  saved as the user's contexts on each tap and only decides which example sentences are shown
+  (TODAY-005); it never changes which word is chosen. It can be changed later (SETTINGS-003).</p>
+<h2 id="the-question">The question</h2>
+<ul>
+<li><strong>PLACE-003</strong> A question shows the word (with its part of speech) and four definitions, in
+  random order: the word's <code>definition</code> and three distractors' definitions, plus an "I don't
+  know" button below them. Placement, the word of the day (TODAY-002), practice and review
+  (REVIEW-004) all use this one question form.</li>
+<li><strong>PLACE-004</strong> Distractors are three other words chosen at random from those with:
+  the same <code>pos</code>; level within ±1 of the word's level; a different <code>id</code>; different <code>word</code> text
+  (case-insensitive); a different <code>definition</code> text; and neither word listed in the other's
+  <code>synonyms</code>. If fewer than three qualify, the level window widens to ±2, then ±3, up to all
+  levels; if still fewer, the <code>pos</code> rule is dropped. The four options' definitions are always
+  four distinct texts.</li>
+</ul>
+<h2 id="the-test">The test</h2>
+<ul>
+<li><strong>PLACE-005</strong> The test has exactly 20 questions. The first is at level 4. After a correct
+  answer the next question is one level up, after a wrong answer or "I don't know" one level
+  down, bounded to 1..15 (a correct answer at 15 stays at 15, a wrong one at 1 stays at 1).</li>
+<li><strong>PLACE-006</strong> The word for a question at level <em>L</em> is drawn uniformly from placement-eligible
+  words at <em>L</em> not yet asked in this test, preferring words never asked in an earlier
+  placement test (falling back to any unasked word at <em>L</em>). The random source is injected, so
+  tests and screenshots are repeatable. (A list meeting WORD-005 never runs out of words at a
+  level; for a smaller one the pick falls back to any unasked word at <em>L</em>, then to the nearest
+  level with one, and the question counts as asked at that level.)</li>
+</ul>
+<p><strong>Invariant — No word appears twice in one test</strong>, either as the asked word or as a correct
+  answer; distractors may repeat.
+- <strong>PLACE-007</strong> "I don't know" is scored exactly as a wrong answer and nothing more: no extra
+  penalty, and a wrong option is not treated worse than "I don't know".
+- <strong>PLACE-008</strong> No right/wrong feedback is shown during the test; the next question follows
+  at once. The header shows "Question <em>n</em> of 20" and a progress bar. Back during the test asks
+  "Stop the test? Your answers will be discarded." and, if confirmed, discards it and shows the
+  placement intro again.</p>
+<h2 id="the-result">The result</h2>
+<ul>
+<li><strong>PLACE-009</strong> The placed level is computed from the 20 answers, each with the level it was
+  asked at:</li>
+<li>For each level <em>L</em>, <em>n(L)</em> = questions asked at <em>L</em>, <em>c(L)</em> = correct ones.</li>
+<li><strong>Placed level</strong> = the highest <em>L</em> with <em>n(L)</em> ≥ 2 and <em>c(L)</em> / <em>n(L)</em> ≥ 2/3.</li>
+<li>If no level qualifies, the placed level is the mean of the levels the <strong>last 12</strong>
+     questions were asked at, rounded half up, clamped to 1..15.</li>
+</ul>
+<p>Example: asked at 4✓ 5✓ 6✓ 7✗ 6✓ 7✓ 8✗ 7✗ 6✓ 7✓ 8✗ 7✓ 8✓ 9✗ 8✗ 7✓ 8✗ 7✓ 8✗ 7✓ gives
+  level 7 (6/8 at 7; 1/6 at 8; 0/1 at 9). The result screen shows: "Level <em>n</em>" with its CEFR label and
+  name (WORD-012), one sentence ("Your daily words will be one level above this."), a table of
+  every level asked with asked, correct and accuracy %, a "See every question" link to the
+  placement record (WHY-005), and Continue.</p>
+<p><strong>Invariant — The placed level is a pure function of the (level, correct) pairs.</strong> The same
+  answers always give the same level; the estimator is shown in words on the transparency
+  screen (WHY-006) and changing it bumps the placement algorithm version stored with each
+  record. Version 2 widened the bounds from 1..10 to 1..12 when the word list gained levels 11
+  and 12; version 3 runs on the 15-level scale (WORD-002) with the same start (level 4) and
+  rules. Records keep the version and levels they were made with, each read on its own scale
+  (version 2: the 12-level scale of WORD-014), and are never remapped.
+- <strong>PLACE-010</strong> Skipping the test places the user at level 4. It is recorded as a placement
+  record with no questions and source "skipped".
+- <strong>PLACE-011</strong> Completing or skipping the test sets the user's level <em>L</em> and level score
+  <em>s</em> = <em>L</em> (TODAY-008), records a level event with source "placement" or "skipped"
+  (PROG-002), and marks onboarding's test step done.</p>
+<p><strong>Invariant — Placement never touches learning history.</strong> Placement words are not word-of-the-
+  day history, are not "learned", do not enter review, and do not change tag weights; a
+  correct placement answer only lowers the word's novelty (SELECT-005).</p>
+<h2 id="retake">Retake</h2>
+<ul>
+<li><strong>PLACE-012</strong> "Retake placement test" in Settings asks "Retake the placement test? Your level
+  will be replaced by the new result. Your history, votes and review are kept." On confirm it
+  runs the placement intro (without the Skip button), test and result (not Welcome, contexts or
+  reminder) as one full-window screen, then returns to Settings; Back on the intro or the result
+  returns to Settings too. The new result replaces <em>L</em> and <em>s</em> and resets the weekly
+  guard (TODAY-009). Stopping a retake changes nothing. A retake never changes a word of the
+  day already chosen (SELECT-008).</li>
+<li><strong>PLACE-013</strong> Every placement record is kept: date-time, source (placement, skipped,
+  retake), algorithm version, the placed level and each question (word id + snapshot, level
+  asked at, the four option word ids in shown order, the option chosen or "I don't know",
+  correct or not).</li>
+</ul>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] Distractor choice is a pure function of the word list, the word and an injected random
+      source, unit tested for every rule and each fallback step (PLACE-004).</li>
+<li>[x] The staircase and the estimator are pure and unit tested, including the PLACE-009 example,
+      the bounds at 1 and 15, and the fallback (PLACE-005, PLACE-009 invariant).</li>
+<li>[x] A test of a 20-question run asserts no repeated word (PLACE-006 invariant).</li>
+<li>[x] A test asserts a finished placement writes no history, review or vote rows (PLACE-011
+      invariant).</li>
+<li>[x] Robolectric test: onboarding resumes at the step reached; Skip gives level 4 (PLACE-001,
+      PLACE-010).</li>
+<li>[x] Robolectric test: stopping a retake changes nothing (PLACE-012).</li>
+<li>[ ] Store listing reviewed: every claim in <code>docs/store/listing.md</code> that cites this page is
+      still true, and at least one does (<code>store: headline</code>; STORE-LIST-003, STORE-LIST-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

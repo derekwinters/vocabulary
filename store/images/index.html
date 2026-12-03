@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Store images - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../spec/" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="../../spec/screenshots/" class="dropdown-item">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../captions/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../adr/0001-no-debug-signed-releases/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/store/images.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#store-images" class="nav-link">Store images</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#phone-screenshots" class="nav-link">Phone screenshots</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#store-icon-store-icon-001" class="nav-link">Store icon (STORE-ICON-001)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#feature-graphic-store-graphic-001" class="nav-link">Feature graphic (STORE-GRAPHIC-001)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="store-images">Store images</h1>
+<p>The images of the Google Play listing, as committed: the six phone screenshots in listing order,
+the store icon and the feature graphic. They are the files under
+<code>fastlane/metadata/android/en-US/images/</code> themselves, linked by their real paths (on the docs
+site, through a symlink to the same folder), so a re-recording updates this page with no extra
+step (STORE-DOCS-001). How each image is made is in the
+<a href="../../spec/store-listing/">store listing specification</a>; the screenshot captions and the feature
+graphic's text are in <a href="../captions/">Store screenshot captions</a>. Every screen of the app, beyond
+these six, is on <a href="../../screens/">Screens</a>.</p>
+<p>The images are rendered by the store screenshot tests and committed when a person asks for a
+recording (the <code>record-store-screenshots</code> label on a pull request, or
+<code>./gradlew recordRoborazziDebug</code>; STORE-SHOT-009). Until the first recording the site shows a
+note in place of each image (STORE-SHOT-016).</p>
+<h2 id="phone-screenshots">Phone screenshots</h2>
+<h3 id="1-today-store-shot-001">1. Today (STORE-SHOT-001)</h3>
+<p><img alt="Today screenshot" src="phoneScreenshots/1_today.png" /></p>
+<h3 id="2-word-of-the-day-quiz-store-shot-002">2. Word of the day quiz (STORE-SHOT-002)</h3>
+<p><img alt="Quiz screenshot" src="phoneScreenshots/2_quiz.png" /></p>
+<h3 id="3-placement-test-store-shot-003">3. Placement test (STORE-SHOT-003)</h3>
+<p><img alt="Placement test screenshot" src="phoneScreenshots/3_placement.png" /></p>
+<h3 id="4-review-store-shot-004">4. Review (STORE-SHOT-004)</h3>
+<p><img alt="Review screenshot" src="phoneScreenshots/4_review.png" /></p>
+<h3 id="5-progress-store-shot-005">5. Progress (STORE-SHOT-005)</h3>
+<p><img alt="Progress screenshot" src="phoneScreenshots/5_progress.png" /></p>
+<h3 id="6-how-it-works-store-shot-017">6. How it works (STORE-SHOT-017)</h3>
+<p><img alt="How it works screenshot" src="phoneScreenshots/6_how_it_works.png" /></p>
+<h2 id="store-icon-store-icon-001">Store icon (STORE-ICON-001)</h2>
+<p><img alt="Store icon" src="icon.png" /></p>
+<h2 id="feature-graphic-store-graphic-001">Feature graphic (STORE-GRAPHIC-001)</h2>
+<p><img alt="Feature graphic" src="featureGraphic.png" /></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

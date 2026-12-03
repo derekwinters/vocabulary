@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Screen gallery - Simple Vocabulary</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">Simple Vocabulary</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../screens/" class="nav-link">Screens</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Specification</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../words/" class="dropdown-item">Words</a>
+</li>
+                                    
+<li>
+    <a href="../placement/" class="dropdown-item">Placement</a>
+</li>
+                                    
+<li>
+    <a href="../selection/" class="dropdown-item">Word selection</a>
+</li>
+                                    
+<li>
+    <a href="../steering/" class="dropdown-item">Steering</a>
+</li>
+                                    
+<li>
+    <a href="../today/" class="dropdown-item">Today</a>
+</li>
+                                    
+<li>
+    <a href="../review/" class="dropdown-item">Review</a>
+</li>
+                                    
+<li>
+    <a href="../progress/" class="dropdown-item">Progress</a>
+</li>
+                                    
+<li>
+    <a href="../notifications/" class="dropdown-item">Notifications</a>
+</li>
+                                    
+<li>
+    <a href="../backup/" class="dropdown-item">Backup</a>
+</li>
+                                    
+<li>
+    <a href="../settings/" class="dropdown-item">Settings</a>
+</li>
+                                    
+<li>
+    <a href="../transparency/" class="dropdown-item">How it works</a>
+</li>
+                                    
+<li>
+    <a href="../screens/" class="dropdown-item">Screens</a>
+</li>
+                                    
+<li>
+    <a href="../core/" class="dropdown-item">Core</a>
+</li>
+                                    
+<li>
+    <a href="../privacy/" class="dropdown-item">Privacy</a>
+</li>
+                                    
+<li>
+    <a href="../store-listing/" class="dropdown-item">Store listing</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Screen gallery</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Word data</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../data/sources-and-licenses/" class="dropdown-item">Sources and licences</a>
+</li>
+                                    
+<li>
+    <a href="../../data/levels/" class="dropdown-item">Levels</a>
+</li>
+                                    
+<li>
+    <a href="../../data/pipeline/" class="dropdown-item">Pipeline</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../privacy/" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../licenses/" class="nav-link">Licences and attributions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/listing/" class="nav-link">Store listing text</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/play-console/" class="nav-link">Play Console listing details</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/captions/" class="nav-link">Store screenshot captions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../store/images/" class="nav-link">Store images</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Decisions</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../adr/0001-no-debug-signed-releases/" class="dropdown-item">0001 Never debug-sign a release</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0002-release-signing-with-a-stable-keystore/" class="dropdown-item">0002 Release signing with a stable keystore</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0003-version-code-derived-from-version-name/" class="dropdown-item">0003 Version code derived from the version name</a>
+</li>
+                                    
+<li>
+    <a href="../../adr/0004-play-app-signing-and-publishing/" class="dropdown-item">0004 Play App Signing and publishing</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../store-listing/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../../data/sources-and-licenses/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/derekwinters/vocabulary/edit/main/docs/spec/screenshots.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#screen-gallery" class="nav-link">Screen gallery</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#the-images" class="nav-link">The images</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#verifying-and-recording" class="nav-link">Verifying and recording</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#shown-in-the-docs" class="nav-link">Shown in the docs</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-checklist" class="nav-link">Build checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<!-- store: omit -->
+
+<h1 id="screen-gallery">Screen gallery</h1>
+<p>Every screen of the app, in every state worth seeing, drawn in the light and the dark theme and
+committed as images, so a pull request that changes how any screen looks shows that change as an
+image diff, and the documentation shows every screen as it is now (<a href="../../screens/">Screens</a>).
+The gallery is drawn the way the store screenshots are (<a href="../store-listing/">store listing</a>): on the
+JVM (Robolectric, through Roborazzi), from the app's own stateless content composables, with the
+showcase data, and it is verified, recorded and gated by the same runs. It is not part of the
+Google Play listing.</p>
+<h2 id="the-images">The images</h2>
+<ul>
+<li><strong>SCREENS-001</strong> The gallery is one image per screen state and theme, as the list below says,
+  each a PNG in <code>docs/screens/</code> named <code>&lt;screen&gt;-light.png</code> or <code>&lt;screen&gt;-dark.png</code>. The list is
+  the <code>GalleryScreen</code> enum of the test (<code>ScreenGalleryTest</code>), grouped by area:</li>
+<li><strong>Onboarding and placement:</strong> <code>onboarding-welcome</code>, <code>onboarding-contexts</code> (PLACE-001,
+    PLACE-002), <code>placement-intro</code>, <code>placement-question</code>, <code>placement-stop-dialog</code> (the stop
+    dialog over a question, PLACE-008), <code>placement-result</code> (PLACE-009), <code>onboarding-reminder</code>
+    (NOTIF-002).</li>
+<li><strong>Today and practice:</strong> <code>today-quiz</code> (TODAY-002), <code>today-revealed</code> and <code>today-revealed-end</code>
+    (TODAY-003, TODAY-004, with the thumbs, TAG-001), <code>today-unavailable</code> (TODAY-007),
+    <code>practice-quiz</code>, <code>practice-revealed</code> and <code>practice-revealed-end</code> (TODAY-012, a wrong answer
+    with a thumbs down and "Not for me"), <code>practice-tag-picker</code> (the TAG-002 sheet over the
+    card).</li>
+<li><strong>Review:</strong> <code>review-tab</code> (REVIEW-001, with the due badge, REVIEW-005), <code>review-empty</code>,
+    <code>review-session-question</code>, <code>review-session-answered</code> and <code>review-session-done</code> (REVIEW-004),
+    <code>word-detail</code> and <code>word-detail-end</code> (REVIEW-002).</li>
+<li><strong>Progress:</strong> <code>progress-tab</code> and <code>progress-tab-end</code> (PROG-001 to PROG-006).</li>
+<li><strong>Settings:</strong> <code>settings-tab</code> and <code>settings-tab-end</code> (SETTINGS-001),
+    <code>settings-retake-dialog</code> (PLACE-012, SETTINGS-004), <code>settings-reset-tags-dialog</code> (TAG-005,
+    SETTINGS-004), <code>about</code> (SETTINGS-009).</li>
+<li><strong>Backup and restore:</strong> <code>backup-export</code> (BACKUP-003, BACKUP-004), <code>restore-preview</code>
+    (BACKUP-006), <code>restore-confirm-dialog</code> (BACKUP-007), <code>restore-refused</code> (BACKUP-005).</li>
+<li><strong>How it works:</strong> <code>how-it-works</code> (WHY-001), <code>why-trace</code> (WHY-003), <code>why-tag-weights</code>
+    (WHY-004), <code>why-rules</code> (WHY-006).</li>
+</ul>
+<p>A screen whose content runs below the fold has a second image, <code>&lt;screen&gt;-end</code>, with its
+  vertical scroll at its end. A screen built later adds its states here, to the enum and to the
+  docs page (SCREENS-007) in the pull request that builds it.
+- <strong>SCREENS-002</strong> Every image is drawn with the store shots' frozen inputs (STORE-SHOT-006): the
+  fixed clock and zone, en-US with the 12-hour clock, the pinned SDK, native graphics, the app's
+  fixed light or dark colour scheme with dynamic colour off, and no animations. The device is
+  411 x 891 dp, as the store shots', at density 2 (xhdpi), so each image is 822 x 1782 px. Each
+  image is the whole window as the app draws it, with no frame, caption, status bar or
+  navigation bar: a tab with its bottom bar (HOME-001), a full-window screen without one
+  (HOME-004), and a dialog or bottom sheet over its screen.</p>
+<p><strong>Invariant — The gallery is deterministic.</strong> No image reads the system clock, a random
+  source, the network or a font from outside the app and the test runtime, so the same commit
+  always draws the same pixels.
+- <strong>SCREENS-003</strong> Every screen is its stateless content composable fed by the showcase fixture
+  (<code>ShowcaseFixture</code>, STORE-SHOT-006), the same data as the store shots.</p>
+<p><strong>Invariant — The gallery never touches a database, the app object or the scheduler.</strong> As for
+  the store shots: no Room, no <code>VocabularyApp</code>, no alarm; a screen that only takes a ViewModel
+  is drawn through its stateless content.</p>
+<h2 id="verifying-and-recording">Verifying and recording</h2>
+<ul>
+<li><strong>SCREENS-004</strong> Every pull request's build (<code>pr.yml</code>) verifies the gallery in the same
+  <code>./gradlew verifyRoborazziDebug</code> run as the store images (STORE-SHOT-008): it compares each
+  image pixel for pixel with the committed one and fails on any change or on a missing image.
+  When the run fails, the rendered and diff images are in the same <code>store-screenshot-diffs</code>
+  artifact, and <code>.github/scripts/screenshot_diff_summary.py</code> writes the job summary, listing
+  which store images and which gallery images differ. It never records.</li>
+<li><strong>SCREENS-005</strong> The gallery is recorded only when a person asks, exactly as the store images
+  are (STORE-SHOT-009): the <code>record-store-screenshots</code> label, whose run also commits the PNGs in
+  <code>docs/screens/</code> (never its page) to the side branch <code>store-screenshots/pr-&lt;number&gt;</code>, or
+  <code>./gradlew recordRoborazziDebug</code> locally. The images reach the default branch only through
+  the pull request's diff.</li>
+<li><strong>SCREENS-006</strong> Before the gallery's first recording no image is committed, so a verify has
+  nothing to compare with. While no PNG at all is in <code>docs/screens/</code>, the gallery still renders
+  every image and then skips only the comparison (a skipped test, never a pass). A recording is
+  never skipped. Once any gallery image is committed, every image must exist and match. A PNG
+  in <code>docs/screens/</code> that no gallery screen draws fails a test, so a renamed or removed screen's
+  images are deleted in the same pull request.</li>
+</ul>
+<p><strong>Invariant — The gate opens only on an empty gallery.</strong> It is never a per-image exemption:
+  deleting one committed image fails the verify.</p>
+<h2 id="shown-in-the-docs">Shown in the docs</h2>
+<ul>
+<li><strong>SCREENS-007</strong> The documentation has a "Screens" page in the site's nav,
+  <code>docs/screens/index.md</code>, that shows every gallery image, light beside dark, by its file name
+  beside the page, under its area's heading, in the order of SCREENS-001. A test fails unless
+  the page shows exactly the gallery's images, each once, in that order and under that area.
+  An image the page names that does not exist fails <code>mkdocs build --strict</code>, except before the
+  first recording: while <code>docs/screens/</code> holds no PNG, the MkDocs hook <code>hooks/screen_gallery.py</code>
+  replaces each image on that page with a short "not recorded yet" note naming the file.</li>
+</ul>
+<h2 id="build-checklist">Build checklist</h2>
+<ul>
+<li>[x] <code>ScreenGalleryTest</code> draws every <code>GalleryScreen</code> in both themes, through the stateless
+      content composables and <code>ShowcaseFixture</code>, on the pinned device (SCREENS-001 to
+      SCREENS-003 and the invariants).</li>
+<li>[x] The capture is the whole window (<code>captureScreenRoboImage</code>), so dialogs and sheets show
+      (SCREENS-002).</li>
+<li>[x] <code>verifyRoborazziDebug</code> in <code>pr.yml</code> compares the gallery; a failed run uploads its diffs
+      and writes the job summary with <code>screenshot_diff_summary.py</code>, which has unit tests
+      (SCREENS-004).</li>
+<li>[x] <code>record-store-screenshots.yml</code> commits <code>docs/screens/*.png</code> with the store images
+      (SCREENS-005).</li>
+<li>[x] The comparison is skipped only while no PNG is in <code>docs/screens/</code>, never in a recording
+      run; a stray PNG fails <code>ScreenGalleryPageTest</code> (SCREENS-006).</li>
+<li>[x] <code>docs/screens/index.md</code> is in the nav, checked against the gallery by
+      <code>ScreenGalleryPageTest</code>; <code>hooks/screen_gallery.py</code> has unit tests (SCREENS-007).</li>
+<li>[ ] The gallery is recorded and committed, and <code>verifyRoborazziDebug</code> passes against it
+      (SCREENS-004).</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
