@@ -53,7 +53,7 @@ class BackupServiceTest {
     fun close() = opened.forEach { it.close() }
 
     private val fixture: BackupFile by lazy {
-        val text = checkNotNull(javaClass.getResource("/backup/backup-v1.json")).readText(Charsets.UTF_8)
+        val text = checkNotNull(javaClass.getResource("/backup/backup-v2.json")).readText(Charsets.UTF_8)
         (BackupCodec.decode(text) as BackupDecode.Valid).file
     }
 
@@ -127,7 +127,7 @@ class BackupServiceTest {
         val p = phone("install-1")
         val file = json(p.backup.exportText(includeTraces = true))
         assertEquals("simple-vocabulary-backup", file.getValue("format").jsonPrimitive.content)
-        assertEquals(1, file.getValue("formatVersion").jsonPrimitive.content.toInt())
+        assertEquals(2, file.getValue("formatVersion").jsonPrimitive.content.toInt())
         assertEquals("2026-12-04T09:40:00-05:00", file.getValue("exportedAt").jsonPrimitive.content)
         assertEquals("0.1.0", file.getValue("appVersion").jsonPrimitive.content)
         assertEquals("install-1", file.getValue("installId").jsonPrimitive.content)
@@ -160,7 +160,7 @@ class BackupServiceTest {
         val day = records.single { it.kind == WordRecordKind.DAILY }
         assertEquals(Rules.PURPOSE_DAILY, day.purpose)
         val trace = p.db.traceDao().trace(day.traceId!!)!!
-        assertEquals("amazing", trace.chosenWordId)
+        assertEquals("accurate", trace.chosenWordId)
         assertEquals(1, p.db.traceDao().candidates(trace.id).size)
         assertNull(records.single { it.kind == WordRecordKind.PRACTICE }.traceId)
 
@@ -192,7 +192,7 @@ class BackupServiceTest {
         )
         p.backup.restore(noId)
         val ids = p.db.voteDao().all().map { it.wordId }.toSet()
-        assertEquals(setOf("amazing", "flibbertigibbet"), ids)
+        assertEquals(setOf("accurate", "flibbertigibbet"), ids)
     }
 
     // BACKUP-006: the preview's counts, level and unmatched words; it changes nothing.

@@ -31,7 +31,7 @@ class LevelModelTest {
         assertEquals(5.78, s(6, false), 0.005)
     }
 
-    // TODAY-008: o is 1 for right, 0 for wrong or "I don't know"; s is clamped to L ± 1 and 1..12.
+    // TODAY-008: o is 1 for right, 0 for wrong or "I don't know"; s is clamped to L ± 1 and 1..15.
     @Test
     fun clamping() {
         val up = LevelModel.update(6, 6.99, today.minusDays(1), 10, true, today)
@@ -40,12 +40,12 @@ class LevelModelTest {
         val low = LevelModel.update(1, 1.0, null, 1, false, today)
         assertEquals(0, low.outcome)
         assertEquals(1.0, low.scoreAfter, 0.0)
-        val high = LevelModel.update(12, 12.0, null, 12, true, today)
-        assertEquals(12.0, high.scoreAfter, 1e-9)
-        assertEquals(12, high.levelAfter)
-        // Level 10 is no longer the top: a right answer there can raise s above 10.
-        val ten = LevelModel.update(10, 10.0, null, 11, true, today)
-        assertTrue(ten.scoreAfter > 10.0)
+        val high = LevelModel.update(15, 15.0, null, 15, true, today)
+        assertEquals(15.0, high.scoreAfter, 1e-9)
+        assertEquals(15, high.levelAfter)
+        // Level 12 is no longer the top: a right answer there can raise s above 12.
+        val twelve = LevelModel.update(12, 12.0, null, 13, true, today)
+        assertTrue(twelve.scoreAfter > 12.0)
         val capped = LevelModel.update(6, 7.0, today.minusDays(1), 10, true, today)
         assertEquals(7.0, capped.scoreAfter, 0.0)
     }

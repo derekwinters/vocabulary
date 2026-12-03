@@ -7,7 +7,7 @@ images are re-recorded with it. How the gallery is made, verified and recorded i
 [screen gallery specification](../spec/screenshots.md) (SCREENS-001 to SCREENS-007); the Google
 Play images are on [Store images](../store/images.md).
 
-The showcase user is at level 6 and talks about family, social life and entertainment day to
+The showcase user is at level 5 and talks about family, social life and entertainment day to
 day; it is Friday 4 December 2026, 9:40 AM. Words, definitions and examples come from the
 bundled word list ([licences](../licenses.md)).
 

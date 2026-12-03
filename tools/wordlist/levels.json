@@ -1,17 +1,20 @@
 {
-  "description": "Vocabulary levels banded on wordfreq Zipf frequency (English). Levels 2-10 are 0.4 Zipf wide and levels 11-12 0.2 wide, down to Zipf 1.0, the floor of wordfreq's English list; zipfMin is inclusive and zipfMax exclusive; level 1 is capped at 8.0, above any English word. CEFR values are rough approximations for orientation only.",
+  "description": "Vocabulary levels banded on wordfreq Zipf frequency (English), for adult native speakers. Level 1 is everything from Zipf 4.2 up (capped at 8.0, above any English word), levels 2 and 3 are 0.4 Zipf wide and levels 4-15 0.2 wide, down to Zipf 1.0, the floor of wordfreq's English list; zipfMin is inclusive and zipfMax exclusive. CEFR values are rough approximations for orientation only.",
   "levels": [
-    {"level": 1, "name": "Everyday", "cefr": "A1", "zipfMin": 5.0, "zipfMax": 8.0},
-    {"level": 2, "name": "Familiar", "cefr": "A2", "zipfMin": 4.6, "zipfMax": 5.0},
-    {"level": 3, "name": "Common", "cefr": "B1", "zipfMin": 4.2, "zipfMax": 4.6},
-    {"level": 4, "name": "Solid", "cefr": "B1", "zipfMin": 3.8, "zipfMax": 4.2},
-    {"level": 5, "name": "Confident", "cefr": "B2", "zipfMin": 3.4, "zipfMax": 3.8},
-    {"level": 6, "name": "Articulate", "cefr": "B2", "zipfMin": 3.0, "zipfMax": 3.4},
-    {"level": 7, "name": "Eloquent", "cefr": "C1", "zipfMin": 2.6, "zipfMax": 3.0},
-    {"level": 8, "name": "Refined", "cefr": "C1", "zipfMin": 2.2, "zipfMax": 2.6},
-    {"level": 9, "name": "Erudite", "cefr": "C2", "zipfMin": 1.8, "zipfMax": 2.2},
-    {"level": 10, "name": "Rare gems", "cefr": "C2", "zipfMin": 1.4, "zipfMax": 1.8},
-    {"level": 11, "name": "Scholarly", "cefr": "C2+", "zipfMin": 1.2, "zipfMax": 1.4},
-    {"level": 12, "name": "Lexicographer", "cefr": "C2+", "zipfMin": 1.0, "zipfMax": 1.2}
+    {"level": 1, "name": "Everyday", "cefr": "A1–B1", "zipfMin": 4.2, "zipfMax": 8.0},
+    {"level": 2, "name": "Solid", "cefr": "B1", "zipfMin": 3.8, "zipfMax": 4.2},
+    {"level": 3, "name": "Confident", "cefr": "B2", "zipfMin": 3.4, "zipfMax": 3.8},
+    {"level": 4, "name": "Articulate", "cefr": "B2", "zipfMin": 3.2, "zipfMax": 3.4},
+    {"level": 5, "name": "Expressive", "cefr": "B2", "zipfMin": 3.0, "zipfMax": 3.2},
+    {"level": 6, "name": "Eloquent", "cefr": "C1", "zipfMin": 2.8, "zipfMax": 3.0},
+    {"level": 7, "name": "Polished", "cefr": "C1", "zipfMin": 2.6, "zipfMax": 2.8},
+    {"level": 8, "name": "Refined", "cefr": "C1", "zipfMin": 2.4, "zipfMax": 2.6},
+    {"level": 9, "name": "Cultivated", "cefr": "C1", "zipfMin": 2.2, "zipfMax": 2.4},
+    {"level": 10, "name": "Erudite", "cefr": "C2", "zipfMin": 2.0, "zipfMax": 2.2},
+    {"level": 11, "name": "Literary", "cefr": "C2", "zipfMin": 1.8, "zipfMax": 2.0},
+    {"level": 12, "name": "Rare gems", "cefr": "C2", "zipfMin": 1.6, "zipfMax": 1.8},
+    {"level": 13, "name": "Arcane", "cefr": "C2", "zipfMin": 1.4, "zipfMax": 1.6},
+    {"level": 14, "name": "Scholarly", "cefr": "C2+", "zipfMin": 1.2, "zipfMax": 1.4},
+    {"level": 15, "name": "Lexicographer", "cefr": "C2+", "zipfMin": 1.0, "zipfMax": 1.2}
   ]
 }

@@ -113,24 +113,24 @@ def test_prefixes_and_compounds():
 
 
 def test_owner_examples_are_demoted():
-    # dishearten -> hearten -> heart: a very common base, two levels down from 10.
+    # dishearten (Zipf 1.63, level 12) -> hearten -> heart: a very common base, four levels down.
     assert base_of("dishearten")["base"] == "heart"
-    assert demoted_level("dishearten", 10) == 8
-    # cheerless: "cheer" is common but under 4.5, so one level.
+    assert demoted_level("dishearten", 12) == 8
+    # cheerless: "cheer" is common but under 4.5, so two levels.
     assert base_of("cheerless")["base"] == "cheer"
-    assert demoted_level("cheerless", 10) == 9
+    assert demoted_level("cheerless", 12) == 10
     # fearfulness -> fearful -> fear.
     assert base_of("fearfulness")["base"] == "fear"
-    assert demoted_level("fearfulness", 10) == 8
+    assert demoted_level("fearfulness", 12) == 8
     assert base_of("babyish")["base"] == "baby"
     assert base_of("filthiness")["base"] == "filthy"
-    assert demoted_level("filthiness", 10) == 9
+    assert demoted_level("filthiness", 12) == 10
 
 
 def test_compounds_of_two_common_words_are_demoted():
     assert base_of("barehanded") == {"base": "bare+hand", "affix": "compound", "baseZipf": 4.18}
     assert base_of("backdate")["affix"] == "compound"
-    assert demoted_level("backdate", 10) == 8
+    assert demoted_level("backdate", 13) == 9
 
 
 @pytest.mark.parametrize("word", ["finagle", "obsequious", "pusillanimous"])
@@ -152,8 +152,9 @@ def test_base_must_be_much_more_common():
 
 
 def test_demotion_steps():
-    assert sc.demotion_steps(4.49) == 1
-    assert sc.demotion_steps(4.5) == 2
+    # WORD-013: two levels of the 15-level scale (0.4 Zipf in levels 4-15), four for a very common base.
+    assert sc.demotion_steps(4.49) == 2
+    assert sc.demotion_steps(4.5) == 4
 
 
 def test_opaque_list_is_sorted_lowercase_words():
@@ -186,11 +187,12 @@ def test_build_candidates_sets_level_and_frequency_level(tmp_path):
     by_level, stats = sc.build_candidates(entries, synsets, lambda w: ZIPF.get(w, 0.0), wl.load_levels(), set())
     words = {c["word"]: c for cands in by_level.values() for c in cands}
     f = words["fearfulness"]
-    assert (f["level"], f["frequencyLevel"]) == (8, 10)
+    assert (f["level"], f["frequencyLevel"]) == (8, 12)
     assert f["derivedFrom"] == {"base": "fear", "affix": "-ness+-ful", "baseZipf": 4.95}
     g = words["finagle"]
-    assert (g["level"], g["frequencyLevel"], g["derivedFrom"]) == (10, 10, None)
-    assert (words["fearful"]["level"], words["fearful"]["frequencyLevel"]) == (4, 6)
+    assert (g["level"], g["frequencyLevel"], g["derivedFrom"]) == (12, 12, None)
+    # Never below level 1: four levels down from 4 stops at 1.
+    assert (words["fearful"]["level"], words["fearful"]["frequencyLevel"]) == (1, 4)
     assert stats["demoted_derivative"] == 2
 
 

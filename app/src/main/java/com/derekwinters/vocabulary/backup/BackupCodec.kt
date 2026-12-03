@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.backup
 
+import com.derekwinters.vocabulary.words.LevelScale
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -29,7 +30,11 @@ sealed interface BackupDecode {
  */
 object BackupCodec {
     const val FORMAT = "simple-vocabulary-backup"
-    const val FORMAT_VERSION = 1
+    /** BACKUP-001, BACKUP-012: 2 is the 15-level scale. */
+    const val FORMAT_VERSION = 2
+
+    /** BACKUP-012: the first format version on the 15-level scale; older files are remapped. */
+    const val LEVEL_SCALE_FORMAT_VERSION = 2
 
     /** BACKUP-005: files over 20 MB are refused. */
     const val MAX_BYTES: Long = 20L * 1024 * 1024
@@ -112,7 +117,30 @@ object BackupCodec {
             return BackupDecode.Invalid("fields: ${e.message}")
         }
         val problem = BackupValidator.firstProblem(file)
-        return if (problem == null) BackupDecode.Valid(file) else BackupDecode.Invalid(problem)
+        if (problem != null) return BackupDecode.Invalid(problem)
+        return BackupDecode.Valid(if (version < LEVEL_SCALE_FORMAT_VERSION) remapLevelScale(file) else file)
+    }
+
+    /**
+     * BACKUP-012, WORD-014: a file from the 12-level scale with its level, score and level events
+     * remapped; word references, placements and traces stay as written. Decided by
+     * `formatVersion` alone, never by the values (BACKUP-012 invariant).
+     */
+    private fun remapLevelScale(file: BackupFile): BackupFile {
+        val level = LevelScale.level(file.level.level)
+        return file.copy(
+            level = file.level.copy(level = level, score = LevelScale.score(file.level.score, level)),
+            levelEvents = file.levelEvents.map { e ->
+                val before = LevelScale.level(e.levelBefore)
+                val after = LevelScale.level(e.levelAfter)
+                e.copy(
+                    levelBefore = before,
+                    levelAfter = after,
+                    scoreBefore = LevelScale.score(e.scoreBefore, before),
+                    scoreAfter = LevelScale.score(e.scoreAfter, after),
+                )
+            },
+        )
     }
 
     private fun readAtMost(input: InputStream, limit: Long): ByteArray {

@@ -39,16 +39,18 @@ class SelectionEngineTest {
         if (it in familiar) RegisterUse(it, 10, 8, Rules.REGISTER_OFFSET) else RegisterUse(it, 10, 1, 0)
     }
 
-    // SELECT-001: T = clamp(L + 1, 1, 12); the range is T ± 1 within 1..12.
+    // SELECT-001: T = clamp(L + 1, 1, 15); the range is T ± 1 within 1..15.
     @Test
     fun targetAndRange() {
         assertEquals(5, SelectionEngine.targetLevel(4))
         assertEquals(11, SelectionEngine.targetLevel(10))
-        assertEquals(12, SelectionEngine.targetLevel(12))
+        assertEquals(13, SelectionEngine.targetLevel(12))
+        assertEquals(15, SelectionEngine.targetLevel(15))
         assertEquals(2, SelectionEngine.targetLevel(1))
         assertEquals(4..6, SelectionEngine.levelRange(5))
         assertEquals(9..11, SelectionEngine.levelRange(10))
-        assertEquals(11..12, SelectionEngine.levelRange(12))
+        assertEquals(11..13, SelectionEngine.levelRange(12))
+        assertEquals(14..15, SelectionEngine.levelRange(15))
         assertEquals(1..3, SelectionEngine.levelRange(2))
     }
 
@@ -80,20 +82,22 @@ class SelectionEngineTest {
     @Test
     fun familiarRegisterShiftsItsWords() {
         val t = SelectionEngine.select(input(level = 4, registers = registers("formal")))!!.trace
-        assertEquals(34, t.poolSize)
-        assertEquals(20.25, t.scoreSum, 1e-9)
+        // 30 words at 4..6 plus the 7 formal words at 7. Sum: at 4, 3 formal × 0.25 + 7 × 0.5;
+        // at 5, 5 formal × 0.5 + 5 × 1.0; at 6, 5 formal × 1.0 + 5 × 0.5; at 7, 7 formal × 0.5.
+        assertEquals(37, t.poolSize)
+        assertEquals(22.75, t.scoreSum, 1e-9)
         assertEquals(registers("formal"), t.registers)
-        val all = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id in setOf("abdicate", "adequate", "abstain", "abnormal", "ache") }))!!.trace
+        val all = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id in setOf("abdicate", "acclaim", "abhorrent", "abstain", "alibi") }))!!.trace
         val byId = all.candidates.associateBy { it.word.id }
         assertEquals(0.5, byId.getValue("abdicate").levelFit, 0.0) // formal 7, new to the pool
-        assertEquals(0.25, byId.getValue("adequate").levelFit, 0.0) // formal 4
-        assertEquals(1.0, byId.getValue("abstain").levelFit, 0.0) // formal 6, its own target
-        assertEquals(0.5, byId.getValue("abnormal").levelFit, 0.0) // formal 5
-        assertEquals(1.0, byId.getValue("ache").levelFit, 0.0) // casual 5, T
+        assertEquals(0.25, byId.getValue("acclaim").levelFit, 0.0) // formal 4
+        assertEquals(1.0, byId.getValue("abhorrent").levelFit, 0.0) // formal 6, its own target
+        assertEquals(0.5, byId.getValue("abstain").levelFit, 0.0) // formal 5
+        assertEquals(1.0, byId.getValue("alibi").levelFit, 0.0) // casual 5, T
         assertEquals(1, byId.getValue("abdicate").registerOffset)
-        assertEquals(0, byId.getValue("ache").registerOffset)
+        assertEquals(0, byId.getValue("alibi").registerOffset)
         // A casual word at 7 does not join.
-        val casualSeven = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id == "aback" }))
+        val casualSeven = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id == "aggravation" }))
         assertNull(casualSeven)
     }
 
@@ -125,7 +129,7 @@ class SelectionEngineTest {
         }
     }
 
-    // SELECT-010: with no familiar register (none listed, or all at offset 0) the draw is version 2's.
+    // SELECT-010: with no familiar register (none listed, or all at offset 0) the draw is version 4's.
     @Test
     fun noFamiliarRegisterDrawsAsBefore() {
         repeat(20) { d ->
@@ -150,7 +154,7 @@ class SelectionEngineTest {
     // SELECT-002, SELECT-009: the pool is the unshown words in range; the trace says so.
     @Test
     fun poolAndTrace() {
-        val shown = mapOf("abroad" to date.minusDays(1), "able" to date.minusDays(2))
+        val shown = mapOf("abnormal" to date.minusDays(1), "able" to date.minusDays(2))
         val s = SelectionEngine.select(input(level = 2, lastShown = shown))!!
         val t = s.trace
         assertEquals(3, t.targetLevel)
@@ -163,7 +167,7 @@ class SelectionEngineTest {
         assertEquals(2.2, t.levelScore, 0.0)
         assertTrue(s.quiz.word.id !in shown)
         assertTrue(s.quiz.word.level in 2..4)
-        // Sum: 9 at the target (1.0 each, abroad shown) and 20 off by one (0.5 each).
+        // Sum: 9 at the target (1.0 each, abnormal shown; able is level 1, outside the range) and 20 off by one (0.5 each).
         assertEquals(19.0, t.scoreSum, 1e-9)
     }
 
@@ -200,9 +204,10 @@ class SelectionEngineTest {
         assertEquals(a, b)
         // Regression vector (unchanged since algorithm version 1) on the fixture: r = 0.02928… and the sum is
         // 20, so the draw takes the first word by id whose running total passes 0.586: the
-        // first id, abnormal, is at the target level and scores 1.0.
+        // first id, aback (level 6), scores 0.5; the second, abbreviated, is at the target level
+        // and takes the total to 1.5.
         assertEquals(0.029280485929241595, a.trace.r, 0.0)
-        assertEquals("abnormal", a.quiz.word.id)
+        assertEquals("abbreviated", a.quiz.word.id)
         val practice = SelectionEngine.select(input(purpose = "practice-1"))!!
         assertTrue(practice.trace.seed != a.trace.seed)
     }
@@ -227,11 +232,11 @@ class SelectionEngineTest {
     // SELECT-005: a word answered right in placement has novelty 0.5.
     @Test
     fun placementCorrectHalvesNovelty() {
-        val t = SelectionEngine.select(input(placementCorrect = setOf("abnormal")))!!.trace
-        val vague = t.candidates.firstOrNull { it.word.id == "abnormal" }
+        val t = SelectionEngine.select(input(placementCorrect = setOf("abbreviated")))!!.trace
+        val vague = t.candidates.firstOrNull { it.word.id == "abbreviated" }
         val all = t.candidates.associateBy { it.word.id }
         if (vague != null) assertEquals(0.5, vague.noveltyFactor, 0.0)
-        assertTrue(all.values.filter { it.word.id != "abnormal" }.all { it.noveltyFactor == 1.0 })
+        assertTrue(all.values.filter { it.word.id != "abbreviated" }.all { it.noveltyFactor == 1.0 })
         assertEquals(19.5, t.scoreSum, 1e-9)
     }
 
@@ -254,9 +259,9 @@ class SelectionEngineTest {
     // SELECT-009: probabilities over the whole pool sum to 1 (a pool of ten is listed whole).
     @Test
     fun probabilitiesSumToOne() {
-        val small = words.filter { it.level == 12 }
-        val t = SelectionEngine.select(input(level = 11, list = small))!!.trace
-        assertEquals(11..12, t.rangeMin..t.rangeMax)
+        val small = words.filter { it.level == 15 }
+        val t = SelectionEngine.select(input(level = 14, list = small))!!.trace
+        assertEquals(14..15, t.rangeMin..t.rangeMax)
         assertEquals(10, t.poolSize)
         assertEquals(10, t.candidates.size)
         assertEquals(1.0, t.candidates.sumOf { it.probability }, 1e-12)
@@ -279,13 +284,13 @@ class SelectionEngineTest {
     // SELECT-004: tag weights steer: a heavier tag raises its words' scores.
     @Test
     fun tagWeightsAreUsed() {
-        val t = SelectionEngine.select(input(tagWeights = mapOf("nature" to 1.5)))!!.trace
-        // abundant (level 5, the target) carries nature and formal.
-        val abundant = t.candidates.first { it.word.id == "abundant" }
-        assertEquals(1.5, abundant.tags.first { it.tag == "nature" }.weight, 0.0)
-        assertEquals(Math.sqrt(1.5), abundant.tagFactor, 1e-12)
-        assertEquals(1, abundant.poolRank)
-        assertEquals(1.5, t.tagWeights["nature"]!!, 0.0)
+        val t = SelectionEngine.select(input(tagWeights = mapOf("law" to 1.5)))!!.trace
+        // alibi (level 5, the target) carries law and casual.
+        val alibi = t.candidates.first { it.word.id == "alibi" }
+        assertEquals(1.5, alibi.tags.first { it.tag == "law" }.weight, 0.0)
+        assertEquals(Math.sqrt(1.5), alibi.tagFactor, 1e-12)
+        assertEquals(1, alibi.poolRank)
+        assertEquals(1.5, t.tagWeights["law"]!!, 0.0)
         assertEquals(1.0, t.tagWeights["casual"]!!, 0.0)
     }
 

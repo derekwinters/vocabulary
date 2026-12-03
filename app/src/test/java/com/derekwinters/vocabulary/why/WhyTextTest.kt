@@ -109,7 +109,7 @@ class WhyTextTest {
         assertEquals("knew 2 of 9 · no change", facts["Register casual"])
         assertEquals("Level 8 · adjective · register target +1", TraceText.candidateLine(c))
         assertEquals("Level 8 · adjective", TraceText.candidateLine(candidate()))
-        // A trace before version 3 has no register rows.
+        // A trace without register data (before version 3, or version 4) has no register rows.
         assertFalse(TraceText.facts(trace()).any { it.label.startsWith("Register") })
     }
 

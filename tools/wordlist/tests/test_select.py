@@ -81,7 +81,8 @@ def test_select_top_is_sorted_and_capped():
     top = sc.select_top({1: rows})
     assert [r["word"] for r in top[1]] == ["c", "a", "b"]
     many = [{"word": f"w{i:04d}", "score": float(i), "pos": "noun"} for i in range(1000)]
-    assert len(sc.select_top({5: many})[5]) == sc.PER_LEVEL_DEFAULT
+    assert 3 not in sc.PER_LEVEL_OVERRIDES
+    assert len(sc.select_top({3: many})[3]) == sc.PER_LEVEL_DEFAULT
 
 
 def test_select_top_reserves_pos_quota():

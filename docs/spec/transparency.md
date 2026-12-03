@@ -62,8 +62,8 @@ can see exactly what happened.
   *k* of the *n* *register* words you answered, so *register* words are aimed one level higher
   for you (target *T_w*)." naming the register that gave the offset (the first by tag id when
   several tie), and the level clause reads "at your target level for *register* words" (or
-  "one level above/below …"). Traces made before version 3 have no register data and read as
-  before.
+  "one level above/below …"). Traces of a version without register familiarity (before 3, and
+  4) have no register data and read as before.
 
   **Invariant — The register explanation is built only from what the trace stored.** It never
   recomputes counts from today's history, so an old trace explains the draw it recorded.

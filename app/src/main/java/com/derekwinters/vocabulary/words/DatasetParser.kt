@@ -40,7 +40,7 @@ sealed interface DatasetLoad {
  * with smaller limits.
  */
 data class DatasetLimits(
-    val minWordsPerLevel: Int = 100,
+    val minWordsPerLevel: Int = 150,
     val minPlacementEligiblePerLevel: Int = 30,
 ) {
     companion object {
@@ -62,13 +62,17 @@ object DatasetParser {
     const val ZIPF_MIN = 1.0
     const val ZIPF_CAP = 8.0
 
-    /** WORD-002: levels 2 to [LAST_WIDE_BAND_LEVEL] are [WIDE_BAND] wide, the levels below [NARROW_BAND]. */
-    const val LAST_WIDE_BAND_LEVEL = 10
+    /**
+     * WORD-002: level 1 runs from [LEVEL_ONE_MIN] up to the cap, levels 2 to [LAST_WIDE_BAND_LEVEL]
+     * are [WIDE_BAND] wide, the levels below [NARROW_BAND].
+     */
+    const val LEVEL_ONE_MIN = 4.2
+    const val LAST_WIDE_BAND_LEVEL = 3
     const val WIDE_BAND = 0.4
     const val NARROW_BAND = 0.2
 
-    /** WORD-004: a demoted transparent derivative's `frequencyLevel` is 1 to this many levels above its `level`. */
-    const val MAX_DEMOTION = 2
+    /** WORD-004, WORD-013: a demoted transparent derivative's `frequencyLevel` is 1 to this many levels above its `level`. */
+    const val MAX_DEMOTION = 4
     const val MAX_OTHER_DEFINITIONS = 5
     const val MIN_EXAMPLES = 1
     const val MAX_EXAMPLES = 5
@@ -80,9 +84,9 @@ object DatasetParser {
     /** WORD-002: level [level]'s Zipf band, [min, max). */
     fun expectedBand(level: Int): Pair<Double, Double> =
         when {
-            level == 1 -> 5.0 to ZIPF_CAP
+            level == 1 -> LEVEL_ONE_MIN to ZIPF_CAP
             level <= LAST_WIDE_BAND_LEVEL -> {
-                val max = 5.0 - WIDE_BAND * (level - 2)
+                val max = LEVEL_ONE_MIN - WIDE_BAND * (level - 2)
                 (max - WIDE_BAND) to max
             }
             else -> {
@@ -192,7 +196,7 @@ object DatasetParser {
         return issues
     }
 
-    /** WORD-002: exactly [LEVEL_COUNT] levels, 1 to 12 once each, on the fixed Zipf bands. */
+    /** WORD-002: exactly [LEVEL_COUNT] levels, 1 to 15 once each, on the fixed Zipf bands. */
     private fun parseLevels(element: JsonElement?, issues: MutableList<DatasetIssue>): List<LevelInfo>? {
         val array = element as? JsonArray
         if (array == null) {

@@ -9,7 +9,7 @@ import kotlin.math.abs
 
 /** PLACE-005: the staircase. */
 object PlacementStaircase {
-    /** One level up after a right answer, one down after a wrong one or "I don't know", within 1..12. */
+    /** One level up after a right answer, one down after a wrong one or "I don't know", within 1..15. */
     fun next(level: Int, correct: Boolean): Int = Rules.clampLevel(if (correct) level + 1 else level - 1)
 }
 

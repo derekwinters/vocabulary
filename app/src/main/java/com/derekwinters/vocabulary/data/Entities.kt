@@ -332,7 +332,7 @@ data class PlacementQuestionEntity(
 /**
  * A selection trace (SELECT-009): why a word was chosen. Kept forever (SELECT-010). [tagWeights]
  * are the weights in force for the draw, by tag id; [registers] each register tag's familiarity
- * (SELECT-011), empty before algorithm version 3 (added in database version 2).
+ * (SELECT-011), empty for algorithm versions without it (before 3, and 4; added in database version 2).
  */
 @Entity(
     tableName = "selection_traces",

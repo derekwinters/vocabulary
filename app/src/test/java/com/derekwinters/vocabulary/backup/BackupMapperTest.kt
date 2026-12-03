@@ -13,7 +13,7 @@ import java.time.ZoneId
 class BackupMapperTest {
 
     private val fixture: BackupFile by lazy {
-        val text = checkNotNull(javaClass.getResource("/backup/backup-v1.json")).readText(Charsets.UTF_8)
+        val text = checkNotNull(javaClass.getResource("/backup/backup-v2.json")).readText(Charsets.UTF_8)
         (BackupCodec.decode(text) as BackupDecode.Valid).file
     }
 
@@ -82,7 +82,7 @@ class BackupMapperTest {
             review = fixture.review.map { it.copy(word = it.word.copy(word = null)) },
         )
         val tables = BackupMapper.toTables(file, WordFixtures.index)
-        assertEquals(listOf("amazing", "flibbertigibbet"), tables.votes.map { it.wordId })
-        assertEquals("amazing", tables.reviewStates.single().word)
+        assertEquals(listOf("accurate", "flibbertigibbet"), tables.votes.map { it.wordId })
+        assertEquals("accurate", tables.reviewStates.single().word)
     }
 }

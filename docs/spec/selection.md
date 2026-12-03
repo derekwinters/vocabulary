@@ -7,9 +7,9 @@ the user's, where each word's weight is the product of three explainable factors
 seeded, so it can be repeated exactly, and every draw writes down why it chose what it chose
 (WHY-001).
 
-- **SELECT-001** The **target level** is *T* = clamp(*L* + 1, 1, 12), where *L* is the user's
+- **SELECT-001** The **target level** is *T* = clamp(*L* + 1, 1, 15), where *L* is the user's
   level (TODAY-008) at the moment of selection. The **level range** is *T* − 1 to *T* + 1,
-  limited to 1..12.
+  limited to 1..15.
 - **SELECT-002** The **pool** is every word in the level range, or in its own range when its
   register is familiar (SELECT-012), that has never been shown as a word of the day or a
   practice word (TODAY-012), matched by WORD-011. Placement and review never remove a word
@@ -70,7 +70,11 @@ seeded, so it can be repeated exactly, and every draw writes down why it chose w
   version. Traces are kept forever and shown on the transparency screen (WHY-001). Version 2
   widened the levels from 1..10 to 1..12 (WORD-002); nothing else changed, so the same seed
   still gives the same *r*. Version 3 added register familiarity (SELECT-011, SELECT-012) and
-  levelFit 0.25; with no familiar register it draws exactly as version 2.
+  levelFit 0.25, on the 12-level scale; with no familiar register it draws exactly as version 2.
+  Version 4, built alongside it, ran version 2's rules on the 15-level scale (WORD-002,
+  WORD-014) without register familiarity. Version 5 is both: version 3's rules on the 15-level
+  scale; with no familiar register it draws exactly as version 4. A trace keeps the version and
+  levels it was written with, read on that version's scale, and is never remapped.
 
 ## Register familiarity
 
@@ -116,6 +120,6 @@ seeded, so it can be repeated exactly, and every draw writes down why it chose w
 - [x] A test with every register familiar finds every word of the level range still in the pool
       with a probability above zero, and words one level above the range added only for familiar
       registers (SELECT-012 invariant).
-- [x] With no familiar register the draw, *r* and every score equal version 2's (SELECT-010).
+- [x] With no familiar register the draw, *r* and every score equal version 4's (SELECT-010).
 - [ ] Store listing reviewed: this page is `store: omit`, and any claim in
       `docs/store/listing.md` that cites it is still true (STORE-LIST-002, STORE-LIST-003).

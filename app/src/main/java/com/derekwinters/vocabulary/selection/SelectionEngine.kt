@@ -26,7 +26,7 @@ data class SelectionInput(
     val placementCorrect: Set<String>,
     /** TAG-003: tag weights by tag id; a tag not listed weighs [Rules.TAG_WEIGHT_NEUTRAL]. */
     val tagWeights: Map<String, Double>,
-    /** SELECT-011: every register tag's familiarity; empty or all offsets 0 draws as version 2. */
+    /** SELECT-011: every register tag's familiarity; empty or all offsets 0 draws as version 4. */
     val registers: List<RegisterUse> = emptyList(),
 )
 
