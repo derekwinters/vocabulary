@@ -7,3 +7,8 @@ labels:
   - name: record-store-screenshots
     color: "1361A7"
     description: Re-record the store screenshots, icon and feature graphic in CI; reviewed in this PR
+  # WORD-015 (docs/spec/words.md): applied by a person to start extract-wiktionary-labels.yml;
+  # the workflow removes it when it finishes.
+  - name: extract-wiktionary-labels
+    color: "1361A7"
+    description: Download Kaikki.org's Wiktionary extract in CI and commit the register labels to a side branch

@@ -5,7 +5,7 @@ tests reference these IDs. Change the spec before the code.
 
 | Page | IDs | Covers |
 | --- | --- | --- |
-| [words.md](words.md) | WORD-001 … WORD-012 | The bundled word list's contract, levels on the Zipf scale, validation, seeding and re-seeding without touching history |
+| [words.md](words.md) | WORD-001 … WORD-015 | The bundled word list's contract, levels on the Zipf scale, validation, seeding and re-seeding without touching history |
 | [placement.md](placement.md) | PLACE-001 … PLACE-013 | Onboarding, daily contexts, the question form and distractors, the adaptive placement test, its estimator, skip and retake |
 | [selection.md](selection.md) | SELECT-001 … SELECT-010 | Target level, pool, the score factors, the seeded weighted draw, one word per day, selection traces |
 | [steering.md](steering.md) | TAG-001 … TAG-006 | Thumbs up/down, "not relevant" tags, tag weights recomputed from the vote log, reset |
