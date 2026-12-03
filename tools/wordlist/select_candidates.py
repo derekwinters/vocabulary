@@ -43,18 +43,20 @@ Selection rules (all deterministic; ties break on the word itself)
        POS). Circular definitions are never emitted; if all are circular the
        candidate gets ``definition: null`` + ``needsDefinitionOverride`` and
        ``build_dataset.py`` drops it unless an authored definition exists.
-    7. Score = conversational usefulness (see ``score_candidate``); top 300 per
-       level (150 for L1 and L2, which mainly feed the placement test; 650 for
-       L11 and L12, where writers drop more), with a part-of-speech mix
-       (``POS_MIX``: 40% adjectives, 30% verbs, 25% nouns, 5% adverbs;
-       shortfalls filled by score). Words already in ``data/authored/`` are
-       always selected and count towards those slots (``select_top``).
-    8. Level = frequency level, moved one level easier for a transparent
-       derivative of a much more common base, two when the base is very common
-       (``transparent_base``, ``demotion_steps``): "dishearten" (Zipf 1.63) is
-       built on "heart" (5.31) and lands on level 8, not 10. Candidates carry
-       ``frequencyLevel`` and ``derivedFrom`` ({base, affix, baseZipf} or null).
-       Look-alikes listed in ``opaque_derivatives.txt`` are never demoted.
+    7. Score = conversational usefulness (see ``score_candidate``); top
+       ``PER_LEVEL_DEFAULT`` per level, more where ``PER_LEVEL_OVERRIDES`` says
+       so (enough for 150 published words per level once writers drop the
+       unsuitable ones), with a part-of-speech mix (``POS_MIX``: 40% adjectives,
+       30% verbs, 25% nouns, 5% adverbs; shortfalls filled by score). Words
+       already in ``data/authored/`` are always selected and count towards
+       those slots (``select_top``).
+    8. Level = frequency level, moved two levels easier for a transparent
+       derivative of a much more common base, four when the base is very common
+       (``transparent_base``, ``demotion_steps``), never below level 1:
+       "dishearten" (Zipf 1.63, level 12) is built on "heart" (5.31) and lands
+       on level 8. Candidates carry ``frequencyLevel`` and ``derivedFrom``
+       ({base, affix, baseZipf} or null). Look-alikes listed in
+       ``opaque_derivatives.txt`` are never demoted.
 """
 
 from __future__ import annotations
@@ -78,10 +80,14 @@ DEFAULT_OUT = wl.REPO_ROOT / "data" / "candidates"
 DEFAULT_AUTHORED = wl.REPO_ROOT / "data" / "authored"
 
 POS_ORDER = ("n", "v", "a", "r")
-PER_LEVEL_DEFAULT = 300
-# L1 and L2 mainly feed the placement test. L11 and L12 offer more because
-# writers drop more of the rarest words (archaic, technical, spelling variants).
-PER_LEVEL_OVERRIDES = {1: 150, 2: 150, 11: 650, 12: 650}
+PER_LEVEL_DEFAULT = 150
+# Slots per level, authored words included. Splitting the old 0.4-wide bands
+# left the harder half of each (levels 5, 7, 9, 11, 13) with few authored
+# words, and writers drop more of the rarest words (archaic, technical,
+# spelling variants), so those levels offer more candidates until each
+# publishes at least 150 words (WORD-005). Levels whose authored words already
+# exceed their slots keep all of them (pinned) and gain no new candidates.
+PER_LEVEL_OVERRIDES = {5: 185, 7: 185, 9: 190, 11: 222, 12: 300, 13: 430, 14: 620, 15: 670}
 # Share of each level's slots reserved per part of speech (rest filled by score).
 POS_MIX = {"adjective": 0.40, "verb": 0.30, "noun": 0.25, "adverb": 0.05}
 SYNONYM_MIN_ZIPF = 2.0
@@ -228,11 +234,13 @@ def score_candidate(c: dict, level_min: float) -> float:
 
 # A word is a transparent derivative when it is its base plus a productive
 # affix (or two common words joined) and the base is much more common. Its
-# Zipf frequency then over-rates its difficulty, so it is placed one level
-# easier, or two when the base is very common.
+# Zipf frequency then over-rates its difficulty, so it is placed two levels
+# easier, or four when the base is very common.
 DERIVATIVE_MIN_GAP = 1.0        # base Zipf at least this much above the word's
 DERIVATIVE_BASE_MIN_ZIPF = 2.5  # and at least this (level 8 or easier: a word adults know)
-DERIVATIVE_VERY_COMMON_ZIPF = 4.5  # base this common: two levels easier
+DERIVATIVE_VERY_COMMON_ZIPF = 4.5  # base this common: DEMOTION_VERY_COMMON levels easier
+DEMOTION_DEFAULT = 2            # levels a transparent derivative moves down (0.4 Zipf in levels 4-15)
+DEMOTION_VERY_COMMON = 4        # ... when its base is very common
 COMPOUND_PART_MIN_ZIPF = 3.5    # both halves of a compound at least this common
 MAX_DERIVATION_STEPS = 2        # fearfulness -> fearful -> fear
 
@@ -362,8 +370,10 @@ def transparent_base(word, word_pos, zipf_fn, lemma_pos, definitions_of, opaque=
 
 
 def demotion_steps(base_zipf: float) -> int:
-    """Levels a transparent derivative is moved down: 2 for a very common base, else 1."""
-    return 2 if base_zipf >= DERIVATIVE_VERY_COMMON_ZIPF else 1
+    """Levels a transparent derivative is moved down: 4 for a very common base, else 2.
+
+    Two levels of the 15-level scale are 0.4 Zipf, one level of the old 12-level scale."""
+    return DEMOTION_VERY_COMMON if base_zipf >= DERIVATIVE_VERY_COMMON_ZIPF else DEMOTION_DEFAULT
 
 
 def build_candidates(

@@ -136,6 +136,9 @@ def test_example_rules(valid):
     hi = next(w for w in d["words"] if w["level"] == 6)
     hi["examples"] = hi["examples"][:2]
     assert any("needs 3-5 examples" in p for p in problems(d))
+    # Only level 1 may have fewer than 3 examples (old levels 4 and 5 are now 2 and 3).
+    assert validate_dataset.min_examples(1) == 1
+    assert validate_dataset.min_examples(2) == 3
     d = copy.deepcopy(valid)
     d["words"][0]["examples"][0]["text"] = "Nothing relevant here."
     assert any("does not use the word" in p for p in problems(d))
@@ -157,9 +160,11 @@ def test_duplicate_ids_levels_and_counts(valid):
     assert any("duplicate id" in p for p in problems(d))
     d = copy.deepcopy(valid)
     d["levels"] = d["levels"][:-1]
-    assert any("levels must be exactly 1-12" in p for p in problems(d))
-    errs = validate_dataset.validate(valid, min_per_level=100, min_placement=30)
-    assert any("need >= 100" in p for p in errs)
+    assert any("levels must be exactly 1-15" in p for p in problems(d))
+    # WORD-005: at least 150 words per level by default.
+    assert validate_dataset.DEFAULT_MIN_PER_LEVEL == 150
+    errs = validate_dataset.validate(valid)
+    assert any("need >= 150" in p for p in errs)
     assert any("placement-eligible words, need >= 30" in p for p in errs)
 
 
@@ -205,8 +210,12 @@ def test_frequency_level_of_a_demoted_word(repo):
     assert "frequencyLevel" not in plain
     assert problems(data) == []
     d = copy.deepcopy(data)
-    next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"] = 12  # three levels
-    assert any("frequencyLevel 12 must be 1 to 2 levels above" in p for p in problems(d))
+    # WORD-004: up to four levels above (a very common base, WORD-013), never five.
+    next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"] = 13
+    d["words"].sort(key=lambda w: (w["level"], w["word"]))
+    assert not any("frequencyLevel" in p for p in problems(d))
+    next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"] = 14  # five levels
+    assert any("frequencyLevel 14 must be 1 to 4 levels above" in p for p in problems(d))
     d = copy.deepcopy(data)
     del next(w for w in d["words"] if w["word"] == "zzzdemoted")["frequencyLevel"]
     assert any("outside level 9 band" in p for p in problems(d))

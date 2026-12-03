@@ -18,12 +18,13 @@ import java.io.InputStream
 
 /**
  * The backup file's serializer and validator, pure Kotlin, against the fixture
- * `src/test/resources/backup/backup-v1.json`. Requirement IDs refer to docs/spec/backup.md.
+ * `src/test/resources/backup/backup-v2.json` (and, for BACKUP-012, the same file marked
+ * `formatVersion` 1). Requirement IDs refer to docs/spec/backup.md.
  */
 class BackupCodecTest {
 
     private val fixture: String by lazy {
-        checkNotNull(javaClass.getResource("/backup/backup-v1.json")) { "backup-v1.json not on the test classpath" }
+        checkNotNull(javaClass.getResource("/backup/backup-v2.json")) { "backup-v2.json not on the test classpath" }
             .readText(Charsets.UTF_8)
     }
 
@@ -63,7 +64,7 @@ class BackupCodecTest {
     fun fixtureIsValid() {
         val file = valid(fixture)
         assertEquals(BackupCodec.FORMAT, file.format)
-        assertEquals(1, file.formatVersion)
+        assertEquals(2, file.formatVersion)
         assertEquals("08:30", file.settings.reminderTime)
         assertEquals(3, file.level.level)
         assertEquals(2, file.levelEvents.size)
@@ -134,13 +135,54 @@ class BackupCodecTest {
     // BACKUP-002: a higher formatVersion is refused with the spec's message, whatever else it holds.
     @Test
     fun higherFormatVersionIsRefused() {
-        val newer = root().withField("formatVersion", num(2)).withoutField("settings").toString()
+        val newer = root().withField("formatVersion", num(3)).withoutField("settings").toString()
         val decode = BackupCodec.decode(newer)
         assertEquals(BackupDecode.TooNew, decode)
         assertEquals(
             "This backup was made by a newer version of Simple Vocabulary. Update the app, then try again.",
             BackupCodec.message(decode),
         )
+    }
+
+    // BACKUP-012: a formatVersion 1 file is remapped from the 12-level scale: the level, the score
+    // and each level event's levels and scores (WORD-014); everything else is read as written.
+    @Test
+    fun versionOneFileIsRemapped() {
+        val v2 = valid(fixture)
+        val old = root().withField("formatVersion", num(1))
+            .edit("level") { it.withField("level", num(8)).withField("score", num(8.4)) }
+            .editItem("levelEvents", 0) {
+                it.withField("levelBefore", num(7)).withField("levelAfter", num(8))
+                    .withField("scoreBefore", num(7.4)).withField("scoreAfter", num(7.6))
+            }
+            .toString()
+        val file = valid(old)
+        assertEquals(8, file.level.level)
+        assertEquals(8.8, file.level.score, 1e-9)
+        val event = file.levelEvents[0]
+        assertEquals(6, event.levelBefore)
+        assertEquals(8, event.levelAfter)
+        assertEquals(6.8, event.scoreBefore, 1e-9)
+        assertEquals(7.2, event.scoreAfter, 1e-9)
+        // The fixture's second event, old 3 -> 3 at s 3.0 -> 3.3, lands on 1 at 1.0 -> 1.3.
+        val second = file.levelEvents[1]
+        assertEquals(listOf(1, 1), listOf(second.levelBefore, second.levelAfter))
+        assertEquals(1.0, second.scoreBefore, 1e-9)
+        assertEquals(1.3, second.scoreAfter, 1e-9)
+        // Word references, placements, days and traces are as written.
+        assertEquals(v2.days, file.days)
+        assertEquals(v2.placements, file.placements)
+        assertEquals(v2.traces, file.traces)
+        assertEquals(v2.levelEvents[1].word, second.word)
+    }
+
+    // BACKUP-012 invariant: a formatVersion 2 file is never remapped, whatever its values.
+    @Test
+    fun versionTwoFileIsNotRemapped() {
+        val file = valid(root().edit("level") { it.withField("level", num(3)).withField("score", num(3.3)) }.toString())
+        assertEquals(3, file.level.level)
+        assertEquals(3.3, file.level.score, 1e-9)
+        assertEquals(4, file.levelEvents[0].levelBefore)
     }
 
     // BACKUP-002, BACKUP-005: format and formatVersion must be exactly right.
@@ -170,10 +212,12 @@ class BackupCodecTest {
         assertInvalid(root().editItem("days", 0) { d -> d.edit("word") { it.withoutField("definition") } }.toString())
         assertInvalid(root().editItem("review", 0) { it.withField("box", str("two")) }.toString())
         assertInvalid(root().withField("days", str("none")).toString())
-        assertInvalid(root().edit("level") { it.withField("level", num(13)) }.toString())
+        assertInvalid(root().edit("level") { it.withField("level", num(16)) }.toString())
         assertInvalid(root().edit("level") { it.withField("level", num(0)) }.toString())
-        // Levels 11 and 12 exist since the word list grew to twelve levels (WORD-002).
-        assertEquals(12, valid(root().edit("level") { it.withField("level", num(12)) }.toString()).level.level)
+        // Levels 1 to 15 since the word list has fifteen levels (WORD-002).
+        assertEquals(15, valid(root().edit("level") { it.withField("level", num(15)) }.toString()).level.level)
+        // A formatVersion 1 file is on the 12-level scale (BACKUP-012).
+        assertInvalid(root().withField("formatVersion", num(1)).edit("level") { it.withField("level", num(13)) }.toString())
         assertInvalid(root().editItem("review", 0) { it.withField("box", num(6)) }.toString())
     }
 
@@ -259,7 +303,7 @@ class BackupCodecTest {
         assertEquals(1, BackupMapper.unmatchedWordCount(file, WordFixtures.index))
         // Matched by word + pos when the id is gone (WORD-011).
         val renamed = valid(
-            root().editItem("votes", 0) { v -> v.edit("word") { it.withField("id", str("amazing-old-id")) } }.toString(),
+            root().editItem("votes", 0) { v -> v.edit("word") { it.withField("id", str("accurate-old-id")) } }.toString(),
         )
         assertEquals(1, BackupMapper.unmatchedWordCount(renamed, WordFixtures.index))
         val twoUnknown = valid(

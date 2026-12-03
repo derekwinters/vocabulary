@@ -58,10 +58,10 @@ import java.time.ZoneId
  * randomness: the time is a fixed clock (CORE-CLOCK-001) and every value is written out here, so
  * the same commit always draws the same pixels.
  *
- * The user is at level 6 ("Articulate"), placed at level 5 two months ago, and has chosen the
+ * The user is at level 5 ("Expressive"), placed at level 4 two months ago, and has chosen the
  * daily contexts Family, Social and Entertainment. Every word, definition, example and tag is
  * copied from the bundled word list (app/src/main/assets/vocabulary/words.json, CC BY-SA 4.0,
- * docs/licenses.md); the word of the day is at the user's target level, 7 (SELECT-001).
+ * docs/licenses.md); the word of the day is at the user's target level, 6 (SELECT-001).
  */
 object ShowcaseFixture {
     /** STORE-SHOT-006: a weekday (Friday 4 December 2026) at 9:40 AM in New York. */
@@ -70,20 +70,23 @@ object ShowcaseFixture {
     val clock: Clock = Clock.fixed(now.atZone(zone).toInstant(), zone)
     val today: LocalDate = now.toLocalDate()
 
-    /** WORD-002: the word list's twelve levels, names and CEFR labels. */
+    /** WORD-002: the word list's fifteen levels, names and CEFR labels. */
     val levels: List<LevelInfo> = listOf(
-        LevelInfo(1, "Everyday", "A1", 5.0, 8.0),
-        LevelInfo(2, "Familiar", "A2", 4.6, 5.0),
-        LevelInfo(3, "Common", "B1", 4.2, 4.6),
-        LevelInfo(4, "Solid", "B1", 3.8, 4.2),
-        LevelInfo(5, "Confident", "B2", 3.4, 3.8),
-        LevelInfo(6, "Articulate", "B2", 3.0, 3.4),
-        LevelInfo(7, "Eloquent", "C1", 2.6, 3.0),
-        LevelInfo(8, "Refined", "C1", 2.2, 2.6),
-        LevelInfo(9, "Erudite", "C2", 1.8, 2.2),
-        LevelInfo(10, "Rare gems", "C2", 1.4, 1.8),
-        LevelInfo(11, "Scholarly", "C2+", 1.2, 1.4),
-        LevelInfo(12, "Lexicographer", "C2+", 1.0, 1.2),
+        LevelInfo(1, "Everyday", "A1–B1", 4.2, 8.0),
+        LevelInfo(2, "Solid", "B1", 3.8, 4.2),
+        LevelInfo(3, "Confident", "B2", 3.4, 3.8),
+        LevelInfo(4, "Articulate", "B2", 3.2, 3.4),
+        LevelInfo(5, "Expressive", "B2", 3.0, 3.2),
+        LevelInfo(6, "Eloquent", "C1", 2.8, 3.0),
+        LevelInfo(7, "Polished", "C1", 2.6, 2.8),
+        LevelInfo(8, "Refined", "C1", 2.4, 2.6),
+        LevelInfo(9, "Cultivated", "C1", 2.2, 2.4),
+        LevelInfo(10, "Erudite", "C2", 2.0, 2.2),
+        LevelInfo(11, "Literary", "C2", 1.8, 2.0),
+        LevelInfo(12, "Rare gems", "C2", 1.6, 1.8),
+        LevelInfo(13, "Arcane", "C2", 1.4, 1.6),
+        LevelInfo(14, "Scholarly", "C2+", 1.2, 1.4),
+        LevelInfo(15, "Lexicographer", "C2+", 1.0, 1.2),
     )
 
     /** WORD-003: the word list's tags, in its order. */
@@ -132,11 +135,11 @@ object ShowcaseFixture {
 
     // ---- Words, as in the bundled word list -------------------------------------------------
 
-    /** The word of the day (level 7, the user's target level, SELECT-001). */
+    /** The word of the day (level 6, the user's target level, SELECT-001). */
     val exuberant = Word(
         id = "exuberant",
         word = "exuberant",
-        level = 7,
+        level = 6,
         zipf = 2.97,
         pos = "adjective",
         ipa = "ɪɡˈzuːbəɹənt",
@@ -161,7 +164,7 @@ object ShowcaseFixture {
     val lackluster = Word(
         id = "lackluster",
         word = "lackluster",
-        level = 7,
+        level = 6,
         zipf = 2.99,
         pos = "adjective",
         ipa = null,
@@ -183,7 +186,7 @@ object ShowcaseFixture {
     val hospitable = Word(
         id = "hospitable",
         word = "hospitable",
-        level = 7,
+        level = 6,
         zipf = 2.96,
         pos = "adjective",
         ipa = "hɑsˈpɪtəbl̩",
@@ -204,7 +207,7 @@ object ShowcaseFixture {
         placementEligible = true,
     )
 
-    /** A level-7 adjective known only by its stored snapshot fields, as quiz options use it. */
+    /** A level-6 adjective known only by its stored snapshot fields, as quiz options use it. */
     private fun adjective(id: String, level: Int, definition: String) = Word(
         id = id,
         word = id,
@@ -222,14 +225,14 @@ object ShowcaseFixture {
         placementEligible = true,
     )
 
-    private val monotonous = adjective("monotonous", 7, "tediously repetitious or lacking in variety")
-    private val painstaking = adjective("painstaking", 7, "characterized by extreme care and great effort")
-    private val resentful = adjective("resentful", 7, "full of or marked by resentment or indignant ill will")
-    private val inquisitive = adjective("inquisitive", 7, "showing curiosity")
-    private val mortified = adjective("mortified", 7, "extremely embarrassed or ashamed")
-    private val brash = adjective("brash", 7, "offensively bold")
-    private val elated = adjective("elated", 7, "exultantly proud and joyful; in high spirits")
-    private val livid = adjective("livid", 7, "extremely angry; furious")
+    private val monotonous = adjective("monotonous", 6, "tediously repetitious or lacking in variety")
+    private val painstaking = adjective("painstaking", 6, "characterized by extreme care and great effort")
+    private val resentful = adjective("resentful", 6, "full of or marked by resentment or indignant ill will")
+    private val inquisitive = adjective("inquisitive", 6, "showing curiosity")
+    private val mortified = adjective("mortified", 6, "extremely embarrassed or ashamed")
+    private val brash = adjective("brash", 6, "offensively bold")
+    private val elated = adjective("elated", 6, "exultantly proud and joyful; in high spirits")
+    private val livid = adjective("livid", 6, "extremely angry; furious")
 
     // ---- Records and votes ------------------------------------------------------------------
 
@@ -329,7 +332,7 @@ object ShowcaseFixture {
 
     // ---- Onboarding and placement (PLACE-001 to PLACE-012) ----------------------------------
 
-    /** PLACE-003, PLACE-008: question 8 of 20, at level 6. */
+    /** PLACE-003, PLACE-008: question 8 of 20, at level 4. */
     val placementQuestion = PlacementQuestionUi(
         number = 8,
         total = Rules.PLACEMENT_QUESTIONS,
@@ -343,17 +346,17 @@ object ShowcaseFixture {
         ),
     )
 
-    /** PLACE-009: placed at level 6 from 20 answers. */
+    /** PLACE-009: placed at level 5 from 20 answers. */
     val placementResult = PlacementResultUi(
         placementId = 1,
-        level = 6,
-        levelDescription = "B2 · Articulate",
+        level = 5,
+        levelDescription = "B2 · Expressive",
         tallies = listOf(
-            LevelTally(4, 3, 3),
-            LevelTally(5, 4, 4),
-            LevelTally(6, 6, 5),
-            LevelTally(7, 5, 2),
-            LevelTally(8, 2, 0),
+            LevelTally(3, 3, 3),
+            LevelTally(4, 4, 4),
+            LevelTally(5, 6, 5),
+            LevelTally(6, 5, 2),
+            LevelTally(7, 2, 0),
         ),
     )
 
@@ -475,10 +478,10 @@ object ShowcaseFixture {
         resetAt = null,
     )
 
-    /** SELECT-004: the level-7 pool words the trace lists, with their tags, as in the word list. */
+    /** SELECT-004: the level-6 pool words the trace lists, with their tags, as in the word list. */
     private val traceWords: List<Pair<String, List<String>>> = listOf(
         "exuberant" to listOf("emotions", "social", "casual"),
-        "likable" to listOf("social", "casual"),
+        "brash" to listOf("social", "casual"),
         "bossy" to listOf("family", "social", "casual"),
         "elated" to listOf("emotions", "casual"),
         "perky" to listOf("emotions", "casual"),
@@ -490,7 +493,7 @@ object ShowcaseFixture {
     )
 
     /** SELECT-009: the pool's score sum and size, for the probabilities and the facts. */
-    private const val POOL_SIZE = 731
+    private const val POOL_SIZE = 536
     private const val SCORE_SUM = 512.3718
 
     /**
@@ -513,7 +516,7 @@ object ShowcaseFixture {
                 wordId = word,
                 word = word,
                 pos = "adjective",
-                wordLevel = 7,
+                wordLevel = 6,
                 definition = "",
                 levelFit = 1.0,
                 tags = uses,
@@ -533,11 +536,11 @@ object ShowcaseFixture {
             purpose = Rules.PURPOSE_DAILY,
             at = at(today, 0, 1),
             algorithmVersion = Rules.SELECTION_ALGORITHM_VERSION,
-            level = 6,
-            levelScore = 6.3,
-            targetLevel = 7,
-            rangeMin = 6,
-            rangeMax = 8,
+            level = 5,
+            levelScore = 5.3,
+            targetLevel = 6,
+            rangeMin = 5,
+            rangeMax = 7,
             poolSize = POOL_SIZE,
             poolExhausted = false,
             seed = 7_340_215_118_902_331_457L,
@@ -562,7 +565,7 @@ object ShowcaseFixture {
         reminderTime = "9:00 AM",
         notificationsBlocked = false,
         contexts = "Entertainment, Family, Social",
-        level = "Level 6 · B2",
+        level = "Level 5 · B2",
         tagReset = "Every tag at equal weight until you vote",
         versionName = VERSION_NAME,
     )
@@ -572,7 +575,7 @@ object ShowcaseFixture {
 
     /** SETTINGS-009: the bundled word list's version, licence and attribution, as seeded. */
     val datasetInfo = DatasetInfoEntity(
-        datasetVersion = "2026.12.02",
+        datasetVersion = "2026.12.03",
         schemaVersion = 1,
         license = "CC BY-SA 4.0",
         attribution = listOf(
@@ -591,8 +594,8 @@ object ShowcaseFixture {
     val backupPreview = BackupPreview(
         exportedAt = at(today.minusDays(1), 21, 15),
         appVersion = VERSION_NAME,
-        level = 6,
-        levelLabel = "Level 6 · B2 · Articulate",
+        level = 5,
+        levelLabel = "Level 5 · B2 · Expressive",
         days = 64,
         practiceWords = 11,
         votes = 23,
@@ -603,28 +606,28 @@ object ShowcaseFixture {
     // ---- Progress (PROG-001 to PROG-006) ----------------------------------------------------
 
     /**
-     * STORE-SHOT-005: level 6 (score 6.3) after a placement at level 5 two months ago and one
-     * step up since, a 12-day streak (longest 21), 48 words learned, accuracy for levels 5 to 7.
+     * STORE-SHOT-005: level 5 (score 5.3) after a placement at level 4 two months ago and one
+     * step up since, a 12-day streak (longest 21), 48 words learned, accuracy for levels 4 to 6.
      * The chart points come from level events through ProgressMath, as in the app (PROG-003).
      */
     val progress: ProgressTabState by lazy {
         val events = listOf(
-            LevelEventPoint(today.minusDays(60), LevelEventSource.PLACEMENT, levelBefore = 4, levelAfter = 5),
-            LevelEventPoint(today.minusDays(40), LevelEventSource.DAILY, levelBefore = 5, levelAfter = 5),
-            LevelEventPoint(today.minusDays(23), LevelEventSource.DAILY, levelBefore = 5, levelAfter = 6),
+            LevelEventPoint(today.minusDays(60), LevelEventSource.PLACEMENT, levelBefore = 3, levelAfter = 4),
+            LevelEventPoint(today.minusDays(40), LevelEventSource.DAILY, levelBefore = 4, levelAfter = 4),
+            LevelEventPoint(today.minusDays(23), LevelEventSource.DAILY, levelBefore = 4, levelAfter = 5),
         )
         ProgressTabState(
             stats = ProgressStats(
-                level = 6,
-                levelScore = 6.3,
+                level = 5,
+                levelScore = 5.3,
                 nextChangeDate = null,
                 currentStreak = 12,
                 longestStreak = 21,
                 wordsLearned = 48,
                 mastered = 9,
                 dueForReview = REVIEW_DUE,
-                accuracy = listOf(AccuracyRow(5, 14, 13), AccuracyRow(6, 25, 19), AccuracyRow(7, 9, 5)),
-                levelPoints = ProgressMath.levelPoints(events, currentLevel = 6, today = today),
+                accuracy = listOf(AccuracyRow(4, 14, 13), AccuracyRow(5, 25, 19), AccuracyRow(6, 9, 5)),
+                levelPoints = ProgressMath.levelPoints(events, currentLevel = 5, today = today),
             ),
             levels = levels.associateBy { it.level },
         )

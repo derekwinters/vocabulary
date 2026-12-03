@@ -13,7 +13,7 @@ device backup and phone-to-phone transfer also carry the app's data.
   | Field | Content |
   | --- | --- |
   | `format` | Always `"simple-vocabulary-backup"`. |
-  | `formatVersion` | Integer, `1` for this page. |
+  | `formatVersion` | Integer, `2` for this page (BACKUP-012). |
   | `exportedAt` | ISO-8601 instant with offset. |
   | `appVersion`, `datasetVersion` | Of the exporting app. |
   | `installId` | SELECT-006. |
@@ -57,6 +57,17 @@ device backup and phone-to-phone transfer also carry the app's data.
   a file with a higher `formatVersion` is refused with "This backup was made by a newer version
   of Simple Vocabulary. Update the app, then try again."
 
+- **BACKUP-012** `formatVersion` 2 is the 15-level scale (WORD-002); version 1 files were written
+  on the 12-level scale. An older app would read a version 2 level as an old level, so it is
+  refused there (BACKUP-002). Restoring a version 1 file remaps it as the re-seed does (WORD-014):
+  `level.level` and `level.score`, and each level event's `levelBefore`, `levelAfter`,
+  `scoreBefore` and `scoreAfter`. Word references, placements and traces are restored as
+  written. Its preview (BACKUP-006) shows the remapped level.
+
+  **Invariant — A file is remapped only when its `formatVersion` says it is on the old scale.**
+  The decision never looks at the values, so a version 2 file with a level of 3 is never
+  mistaken for an old one, and remapping is never applied twice.
+
 ## Export
 
 - **BACKUP-003** "Back up to a file" (SETTINGS-006) opens the system save dialog
@@ -82,7 +93,8 @@ device backup and phone-to-phone transfer also carry the app's data.
 
   The full check also refuses: a date, time or date-time that does not parse; text that is not
   UTF-8; a word reference with neither `id` nor `word`, or without `pos`, `level` or
-  `definition`; an option index outside its `options`; *L* outside 1 to 12 or a review box
+  `definition`; an option index outside its `options`; *L* outside 1 to 15 (1 to 12 in a
+  `formatVersion` 1 file) or a review box
   outside 1 to 5; and two entries the database keeps one of (two `days` on one date, two
   `practice` or two `traces` with one `date` and `purpose`, two `votes` or two `review` entries
   for one word). An oversize file shows the invalid-file message.
@@ -127,6 +139,8 @@ device backup and phone-to-phone transfer also carry the app's data.
 - [x] Serializer and validator are pure Kotlin, unit tested with fixtures: unknown fields, a
       higher `formatVersion`, missing fields, an unmatched word (BACKUP-002, BACKUP-005).
 - [x] Round-trip test (BACKUP-009 invariant).
+- [ ] A `formatVersion` 1 fixture restores with its level, score and level events remapped and
+      everything else as written; a version 2 file is not remapped (BACKUP-012 invariant).
 - [x] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
       finds every table unchanged (BACKUP-007 invariant).
 - [x] No storage permission in the manifest; SAF only (PRIV-003).

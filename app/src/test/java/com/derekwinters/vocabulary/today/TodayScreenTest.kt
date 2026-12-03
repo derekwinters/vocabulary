@@ -248,7 +248,7 @@ class TodayScreenTest : ShowcaseComposeTest() {
 
     /** backup.md BACKUP-001: a backup made on 3 December, with no word for today. */
     private fun restoreYesterdaysBackup() = runBlocking {
-        val text = checkNotNull(javaClass.getResource("/backup/backup-v1.json")).readText(Charsets.UTF_8)
+        val text = checkNotNull(javaClass.getResource("/backup/backup-v2.json")).readText(Charsets.UTF_8)
         val file = (BackupCodec.decode(text) as BackupDecode.Valid).file
         assertTrue(file.days.none { it.date == today.toString() })
         val repo = RepositoryTestSupport.repository(db, clock)

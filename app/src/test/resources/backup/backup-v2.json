@@ -1,6 +1,6 @@
 {
   "format": "simple-vocabulary-backup",
-  "formatVersion": 1,
+  "formatVersion": 2,
   "exportedAt": "2026-12-04T09:40:00-05:00",
   "appVersion": "0.1.0",
   "datasetVersion": "2026.12.01",
@@ -33,7 +33,7 @@
       "at": "2026-12-03T09:00:00-05:00",
       "date": "2026-12-03",
       "source": "daily",
-      "word": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+      "word": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
       "outcome": 1,
       "expected": 0.9,
       "scoreBefore": 3.0,
@@ -58,9 +58,9 @@
           "askedLevel": 4,
           "options": [
             { "id": "able", "word": "able", "pos": "adjective", "level": 1, "definition": "having the means" },
-            { "id": "ago", "word": "ago", "pos": "adjective", "level": 1, "definition": "gone by" },
-            { "id": "almost", "word": "almost", "pos": "adverb", "level": 1, "definition": "not quite" },
-            { "id": "already", "word": "already", "pos": "adverb", "level": 1, "definition": "before now" }
+            { "id": "acceptable", "word": "acceptable", "pos": "adjective", "level": 1, "definition": "gone by" },
+            { "id": "absolutely", "word": "absolutely", "pos": "adverb", "level": 1, "definition": "not quite" },
+            { "id": "abroad", "word": "abroad", "pos": "adverb", "level": 1, "definition": "before now" }
           ],
           "correctOption": 0,
           "correct": false
@@ -71,12 +71,12 @@
   "days": [
     {
       "date": "2026-12-03",
-      "word": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+      "word": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
       "options": [
-        { "id": "ago", "word": "ago", "pos": "adjective", "level": 1, "definition": "gone by" },
-        { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
-        { "id": "almost", "word": "almost", "pos": "adverb", "level": 1, "definition": "not quite" },
-        { "id": "already", "word": "already", "pos": "adverb", "level": 1, "definition": "before now" }
+        { "id": "acceptable", "word": "acceptable", "pos": "adjective", "level": 1, "definition": "gone by" },
+        { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+        { "id": "absolutely", "word": "absolutely", "pos": "adverb", "level": 1, "definition": "not quite" },
+        { "id": "abroad", "word": "abroad", "pos": "adverb", "level": 1, "definition": "before now" }
       ],
       "correctOption": 1,
       "chosenAt": "2026-12-03T08:59:00-05:00",
@@ -89,12 +89,12 @@
     {
       "date": "2026-12-03",
       "purpose": "practice-1",
-      "word": { "id": "art", "word": "art", "pos": "noun", "level": 1, "definition": "the creation of beautiful things" },
+      "word": { "id": "ability", "word": "ability", "pos": "noun", "level": 1, "definition": "the creation of beautiful things" },
       "options": [
-        { "id": "art", "word": "art", "pos": "noun", "level": 1, "definition": "the creation of beautiful things" },
-        { "id": "ago", "word": "ago", "pos": "adjective", "level": 1, "definition": "gone by" },
-        { "id": "almost", "word": "almost", "pos": "adverb", "level": 1, "definition": "not quite" },
-        { "id": "already", "word": "already", "pos": "adverb", "level": 1, "definition": "before now" }
+        { "id": "ability", "word": "ability", "pos": "noun", "level": 1, "definition": "the creation of beautiful things" },
+        { "id": "acceptable", "word": "acceptable", "pos": "adjective", "level": 1, "definition": "gone by" },
+        { "id": "absolutely", "word": "absolutely", "pos": "adverb", "level": 1, "definition": "not quite" },
+        { "id": "abroad", "word": "abroad", "pos": "adverb", "level": 1, "definition": "before now" }
       ],
       "correctOption": 0,
       "chosenAt": "2026-12-03T09:05:00-05:00"
@@ -102,7 +102,7 @@
   ],
   "votes": [
     {
-      "word": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+      "word": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
       "up": false,
       "notRelevantTags": ["emotions"],
       "firstCastAt": "2026-12-03T09:01:00-05:00",
@@ -120,7 +120,7 @@
   ],
   "review": [
     {
-      "word": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+      "word": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
       "box": 2,
       "dueDate": "2026-12-07",
       "enteredDate": "2026-12-03",
@@ -129,10 +129,10 @@
           "date": "2026-12-04",
           "answeredAt": "2026-12-04T07:30:00-05:00",
           "options": [
-            { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
-            { "id": "ago", "word": "ago", "pos": "adjective", "level": 1, "definition": "gone by" },
-            { "id": "almost", "word": "almost", "pos": "adverb", "level": 1, "definition": "not quite" },
-            { "id": "already", "word": "already", "pos": "adverb", "level": 1, "definition": "before now" }
+            { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+            { "id": "acceptable", "word": "acceptable", "pos": "adjective", "level": 1, "definition": "gone by" },
+            { "id": "absolutely", "word": "absolutely", "pos": "adverb", "level": 1, "definition": "not quite" },
+            { "id": "abroad", "word": "abroad", "pos": "adverb", "level": 1, "definition": "before now" }
           ],
           "correctOption": 0,
           "chosenOption": 0,
@@ -161,11 +161,11 @@
       "r": 0.42,
       "scoreSum": 87.5,
       "tagWeights": { "emotions": 1.0, "work": 1.05 },
-      "chosen": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+      "chosen": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
       "candidates": [
         {
           "poolRank": 1,
-          "word": { "id": "amazing", "word": "amazing", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
+          "word": { "id": "accurate", "word": "accurate", "pos": "adjective", "level": 1, "definition": "surprising greatly" },
           "levelFit": 1.0,
           "tags": [{ "tag": "emotions", "weight": 1.0 }],
           "tagFactor": 1.0,

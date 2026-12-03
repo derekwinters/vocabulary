@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.backup
 
 import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.words.LevelScale
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -90,7 +91,9 @@ object BackupValidator {
         dateTime("settings.tagResetAt", s.tagResetAt)
 
         val level = file.level
-        if (level.level !in Rules.MIN_LEVEL..Rules.MAX_LEVEL) report("level.level ${level.level} outside ${Rules.MIN_LEVEL}..${Rules.MAX_LEVEL}")
+        // BACKUP-012: a formatVersion 1 file is on the old 12-level scale.
+        val maxLevel = if (file.formatVersion < BackupCodec.LEVEL_SCALE_FORMAT_VERSION) LevelScale.OLD_LEVEL_COUNT else Rules.MAX_LEVEL
+        if (level.level !in Rules.MIN_LEVEL..maxLevel) report("level.level ${level.level} outside ${Rules.MIN_LEVEL}..$maxLevel")
         if (!level.score.isFinite()) report("level.score is not finite")
         date("level.lastChangeDate", level.lastChangeDate)
 

@@ -13,14 +13,17 @@ object Rules {
     const val MIN_LEVEL = 1
 
     /** WORD-002: the word list's level count; `DatasetParser` rejects a list with any other. */
-    const val MAX_LEVEL = 12
+    const val MAX_LEVEL = 15
 
     fun clampLevel(level: Int): Int = level.coerceIn(MIN_LEVEL, MAX_LEVEL)
 
     // --- Selection (SELECT-001 to SELECT-010) ----------------------------------------------------
 
-    /** SELECT-009, SELECT-010: stored with every trace. 2: levels run 1 to 12 (was 1 to 10). */
-    const val SELECTION_ALGORITHM_VERSION = 2
+    /**
+     * SELECT-009, SELECT-010: stored with every trace. 2: levels run 1 to 12 (was 1 to 10).
+     * 3: register familiarity. 4: the 15-level scale (WORD-002, WORD-014).
+     */
+    const val SELECTION_ALGORITHM_VERSION = 4
 
     /** SELECT-001: the target level is the user's level plus this. */
     const val TARGET_LEVEL_OFFSET = 1
@@ -96,8 +99,11 @@ object Rules {
 
     // --- Placement (PLACE-004 to PLACE-010) -------------------------------------------------------
 
-    /** PLACE-009 invariant: stored with every placement record. 2: levels run 1 to 12 (was 1 to 10). */
-    const val PLACEMENT_ALGORITHM_VERSION = 2
+    /**
+     * PLACE-009 invariant: stored with every placement record. 2: levels run 1 to 12 (was 1 to 10).
+     * 3: the 15-level scale (WORD-002, WORD-014), same start and rules.
+     */
+    const val PLACEMENT_ALGORITHM_VERSION = 3
 
     /** PLACE-005. */
     const val PLACEMENT_QUESTIONS = 20
