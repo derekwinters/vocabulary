@@ -8,19 +8,19 @@ Usage::
 Checks
     * top-level schema: keys, schemaVersion, datasetVersion (YYYY.MM.DD),
       license, attribution entries;
-    * levels 1-N present (N = the levels in ``levels.json``, 12) with their
+    * levels 1-N present (N = the levels in ``levels.json``, 15) with their
       bands; tag vocabulary well formed
       (groups ``topic`` and ``register`` only, unique ids);
     * every word: required keys only, unique id, valid level / POS, Zipf inside
       its level band, or, for a demoted transparent derivative, inside the band
-      of its ``frequencyLevel`` (one or two levels above ``level``),
+      of its ``frequencyLevel`` (one to four levels above ``level``),
       >= 1 topic tag and >= 1 register tag (all known ids),
       usage tip present, examples are ``{text, contexts}`` objects whose text
       uses the word (or an inflection / listed form) and whose contexts are
-      topic tag ids; levels 1-3 need >= 1 example, levels 4 and up need >= 3;
+      topic tag ids; level 1 needs >= 1 example, levels 2 and up need >= 3;
     * definitions and otherDefinitions never contain the headword or an
       obvious inflection; all four register tags exist;
-    * per level: at least ``--min-per-level`` (100) words and
+    * per level: at least ``--min-per-level`` (150) words and
       ``--min-placement`` (30) placement-eligible words, warning below 40;
     * ``--check-reproducible``: rebuilds the dataset and fixture with
       ``build_dataset.build`` and byte-compares them with the files on disk.
@@ -47,19 +47,21 @@ WORD_REQUIRED = {
     "usageTip", "synonyms", "forms", "tags", "placementEligible",
 }
 WORD_OPTIONAL = {"ipa", "frequencyLevel"}
-MAX_DEMOTION = 2
+# WORD-013: two levels, or four for a very common base (fewer only where level 1 stops it).
+MAX_DEMOTION = 4
 POS_VALUES = {"noun", "verb", "adjective", "adverb"}
 TAG_GROUPS = {wl.TOPIC_GROUP, wl.REGISTER_GROUP}
 VERSION_RE = re.compile(r"^\d{4}\.\d{2}\.\d{2}$")
 MAX_EXAMPLES = 5
 REQUIRED_REGISTER_TAGS = ("casual", "formal", "written", "slang")
-DEFAULT_MIN_PER_LEVEL = 100
+DEFAULT_MIN_PER_LEVEL = 150  # WORD-005
 DEFAULT_MIN_PLACEMENT = 30
 WARN_MIN_PLACEMENT = 40
 
 
 def min_examples(level: int) -> int:
-    return 1 if level <= 3 else 3
+    """Level 1 (the old levels 1-3) needs one example, every other level three."""
+    return 1 if level <= 1 else 3
 
 
 def validate(

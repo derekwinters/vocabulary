@@ -7,30 +7,42 @@ once per million.
 
 | Level | Name | Approx. CEFR | Zipf range | Example words |
 |---|---|---|---|---|
-| 1 | Everyday | A1 | 5.0 and up | remember, enjoy, whole |
-| 2 | Familiar | A2 | 4.6 to 5.0 | prevent, recommend, blame |
-| 3 | Common | B1 | 4.2 to 4.6 | consistent, pretend, lazy |
-| 4 | Solid | B1 | 3.8 to 4.2 | ambitious, compassion, examine |
-| 5 | Confident | B2 | 3.4 to 3.8 | despise, embarrass, attain |
-| 6 | Articulate | B2 | 3.0 to 3.4 | affectionate, vouch, zest |
-| 7 | Eloquent | C1 | 2.6 to 3.0 | apologetic, quash, ambivalence |
-| 8 | Refined | C1 | 2.2 to 2.6 | sardonic, fallible, extol |
-| 9 | Erudite | C2 | 1.8 to 2.2 | nitpick, castigate, scraggly |
-| 10 | Rare gems | C2 | 1.4 to 1.8 | abashed, punctilious, cockamamie |
-| 11 | Scholarly | C2+ | 1.2 to 1.4 | sesquipedalian, otiose, kibitz |
-| 12 | Lexicographer | C2+ | 1.0 to 1.2 | captious, opprobrious, bloviate |
+| 1 | Everyday | A1–B1 | 4.2 and up | remember, prevent, consistent |
+| 2 | Solid | B1 | 3.8 to 4.2 | ambitious, examine |
+| 3 | Confident | B2 | 3.4 to 3.8 | despise, embarrass |
+| 4 | Articulate | B2 | 3.2 to 3.4 | affectionate |
+| 5 | Expressive | B2 | 3.0 to 3.2 | vouch, zest |
+| 6 | Eloquent | C1 | 2.8 to 3.0 | apologetic, ambivalence |
+| 7 | Polished | C1 | 2.6 to 2.8 | quash |
+| 8 | Refined | C1 | 2.4 to 2.6 | sardonic, fallible |
+| 9 | Cultivated | C1 | 2.2 to 2.4 | extol |
+| 10 | Erudite | C2 | 2.0 to 2.2 | nitpick, scraggly, obsequious |
+| 11 | Literary | C2 | 1.8 to 2.0 | castigate |
+| 12 | Rare gems | C2 | 1.6 to 1.8 | abashed, punctilious, cockamamie |
+| 13 | Arcane | C2 | 1.4 to 1.6 | jeremiad, peroration |
+| 14 | Scholarly | C2+ | 1.2 to 1.4 | sesquipedalian, otiose, kibitz |
+| 15 | Lexicographer | C2+ | 1.0 to 1.2 | captious, opprobrious, bloviate |
 
-Bands 2 to 10 are 0.4 Zipf wide. Levels 11 and 12 are 0.2 wide: wordfreq's
-large English list stops at Zipf 1.0, so there is no rarer band to take, and
-a narrower band keeps each level a real step up. The lower bound is inclusive. CEFR labels are rough
-orientation only; CEFR itself is defined by skills, not word lists.
+The scale is built for adult native speakers. Level 1 takes in everything from
+Zipf 4.2 up (the old levels 1 to 3, which a native adult knows), levels 2 and
+3 are 0.4 Zipf wide, and levels 4 to 15 are 0.2 wide, so the hard end, where
+adults actually differ, has fine steps. wordfreq's large English list stops at
+Zipf 1.0, so there is no rarer band to take. The lower bound is inclusive.
+CEFR labels are rough orientation only; CEFR itself is defined by skills, not
+word lists.
 
-Levels 1 and 2 mostly exist so the placement test can confirm a floor. The
-word of the day is drawn from the levels around the learner's placement.
+Until December 2026 the scale had 12 levels (1 to 3 as 0.4-wide bands from
+Zipf 5.0 down, 4 to 10 also 0.4 wide, 11 and 12 0.2 wide). Each old level maps
+to a new one (WORD-014): 1 to 3 → 1, 4 → 2, 5 → 3, 6 to 10 → the easier half of
+their split (6 → 4, 7 → 6, 8 → 8, 9 → 10, 10 → 12), 11 → 14 and 12 → 15.
+
+Level 1 mostly exists so the placement test can confirm a floor. The word of
+the day is drawn from the levels around the learner's placement.
 
 ## Choosing words within a level
 
-Each level has thousands of possible words. The generator ranks them by
+Each level has thousands of possible words, and every level publishes at least
+150 (WORD-005). The generator ranks them by
 conversational usefulness (adjectives, verbs, adverbs and abstract nouns score
 higher than plant, animal or chemical names) and reserves a mix of parts of
 speech: 40% adjectives, 30% verbs, 25% nouns, 5% adverbs. Writers then drop
@@ -58,19 +70,20 @@ is rare in print, yet anyone who knows *heart* and *dis-* can work it out. So
   *liver* stay where they are.
 - **Chains.** Up to two steps are followed (*dishearten* → *hearten* →
   *heart*, *fearfulness* → *fearful* → *fear*), and the most common base wins.
-- **How far.** One level down, or two when the base is very common (Zipf 4.5
-  or more), never below level 1.
+- **How far.** Two levels down (0.4 Zipf in levels 4 to 15), or four when the
+  base is very common (Zipf 4.5 or more), never below level 1.
 - **Exceptions.** `tools/wordlist/opaque_derivatives.txt` lists words that
   pass every check but whose meaning does not follow from the parts
   (*bashful*, *hoodwink*, *underwrite*). Add to it when a false positive turns
   up; never edit `words.json`.
 
 A demoted word keeps its Zipf value and carries `frequencyLevel`, the level
-that value alone gives, so the band check (WORD-004) still holds. About 390
-published words are demoted, for example *dishearten* and *fearfulness* (10 →
-8), *cheerless* and *filthiness* (10 → 9) and *unexciting* (9 → 7). Rare words
-with no common base, such as *finagle*, *obsequious* and *pusillanimous*, keep
-their level.
+that value alone gives, so the band check (WORD-004) still holds: it is one to
+four levels above `level` (fewer than two only where level 1 stops it). About
+400 published words are demoted, for example *dishearten* and *fearfulness*
+(12 → 8), *cheerless* and *filthiness* (12 → 10) and *unexciting* (10 → 6).
+Rare words with no common base, such as *finagle* and *obsequious*, keep their
+level.
 
 ## Known limitations
 

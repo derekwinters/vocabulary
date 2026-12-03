@@ -46,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wordlist_lib as wl  # noqa: E402
 
 SCHEMA_VERSION = 1
-DATASET_VERSION = "2026.12.02"
+DATASET_VERSION = "2026.12.03"
 LICENSE = "CC BY-SA 4.0"
 FIXTURE_WORDS_PER_LEVEL = 10
 
