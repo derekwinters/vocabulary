@@ -101,9 +101,11 @@ PER_LEVEL_DEFAULT = 150
 # spelling variants), so those levels offer more candidates until each
 # publishes at least 150 words (WORD-005). Levels whose authored words already
 # exceed their slots keep all of them (pinned) and gain no new candidates.
-# Levels 4 to 11 offer enough slots that, after writers' drops, each publishes
-# about 300 words (issues #57 and #58); levels 12 to 15 follow in a later batch.
-PER_LEVEL_OVERRIDES = {4: 360, 5: 350, 6: 350, 7: 355, 8: 400, 9: 425, 10: 450, 11: 530, 12: 300, 13: 430, 14: 620, 15: 670}
+# Levels 4 to 13 offer enough slots that, after writers' drops, each publishes
+# about 300 words (issues #57, #58 and #59). Levels 14 and 15 offer their whole
+# pool: most of their rarest words are technical, archaic or spelling variants,
+# so even every suitable one falls short of 300.
+PER_LEVEL_OVERRIDES = {4: 360, 5: 350, 6: 350, 7: 355, 8: 400, 9: 425, 10: 450, 11: 530, 12: 750, 13: 900, 14: 1850, 15: 1650}
 # Share of each level's slots reserved per part of speech (rest filled by score).
 POS_MIX = {"adjective": 0.40, "verb": 0.30, "noun": 0.25, "adverb": 0.05}
 SYNONYM_MIN_ZIPF = 2.0

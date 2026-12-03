@@ -298,3 +298,453 @@
 {"word": "canoodle", "keep": true, "examples": [{"text": "They were canoodling in the back of the cinema.", "contexts": ["entertainment", "relationships"]}, {"text": "Stop canoodling and help with the dishes.", "contexts": ["home"]}, {"text": "We caught the newlyweds canoodling at the buffet.", "contexts": ["food"]}], "usageTip": "A playful word for cuddling and kissing, often in public.", "tags": ["relationships", "casual"]}
 {"word": "airheaded", "keep": true, "examples": [{"text": "I felt airheaded all day after the night flight.", "contexts": ["travel", "health"]}, {"text": "The airheaded character is actually the smartest one.", "contexts": ["entertainment"]}, {"text": "Sorry, that was an airheaded mistake.", "contexts": ["work"]}], "usageTip": "Use it, teasingly, for someone scatterbrained and not serious.", "tags": ["social", "casual"]}
 {"word": "benefic", "keep": false}
+{"word": "etiolated", "keep": false}
+{"word": "immunocompetent", "keep": false}
+{"word": "lowborn", "keep": false}
+{"word": "prepossessing", "keep": true, "examples": [{"text": "The new manager isn't the most prepossessing guy, but he's great at his job.", "contexts": ["work"]}, {"text": "Her prepossessing smile got us the last table on the patio.", "contexts": ["food", "social"]}, {"text": "The house looked prepossessing from the street, then we saw the basement.", "contexts": ["home", "money"]}], "usageTip": "Use it for someone who makes a good first impression; it's most often heard in the negative, 'not very prepossessing'.", "tags": ["social", "relationships", "formal"]}
+{"word": "tumescent", "keep": false}
+{"word": "woebegone", "keep": true, "examples": [{"text": "The puppy gave me a woebegone look when I grabbed my car keys.", "contexts": ["home", "emotions"]}, {"text": "He came back from the job interview looking totally woebegone.", "contexts": ["work", "emotions"]}, {"text": "Why the woebegone face? We still have pizza left.", "contexts": ["food", "family"]}], "usageTip": "Use it for a face or look that is comically or truly miserable, like a dog left out of a trip.", "tags": ["emotions", "casual"], "definition": "looking very sad and miserable"}
+{"word": "abscessed", "keep": false}
+{"word": "ambrosial", "keep": true, "examples": [{"text": "Whatever you're baking smells ambrosial from down the hall.", "contexts": ["food", "home"]}, {"text": "Grandma's peach cobbler is honestly ambrosial.", "contexts": ["food", "family"]}, {"text": "The bakery has an ambrosial smell at seven in the morning.", "contexts": ["food", "time"]}], "usageTip": "Use it for food or a smell so delicious it seems heavenly; a playful, over-the-top compliment.", "tags": ["food", "written"]}
+{"word": "blubbery", "keep": false}
+{"word": "facilitative", "keep": false}
+{"word": "gamy", "keep": false}
+{"word": "lambent", "keep": true, "examples": [{"text": "The lambent candlelight made the old dining room look lovely.", "contexts": ["home", "food"]}, {"text": "We sat by the lake watching the lambent glow of the sunset.", "contexts": ["nature", "travel"]}, {"text": "The photographer loves that lambent light right after sunrise.", "contexts": ["arts", "nature"]}], "usageTip": "Use it for light that flickers softly, like candlelight or a glow on water; a literary word.", "tags": ["nature", "arts", "written"]}
+{"word": "antipathetic", "keep": true, "examples": [{"text": "My dad is antipathetic to anything with a touchscreen.", "contexts": ["tech", "family"]}, {"text": "The board seems antipathetic to remote work.", "contexts": ["work"]}, {"text": "She's not antipathetic to camping, she just likes a real bed.", "contexts": ["travel", "nature"]}], "usageTip": "Use it for being strongly against something, usually with 'to': 'antipathetic to change'.", "tags": ["emotions", "social", "formal"]}
+{"word": "autoloading", "keep": false}
+{"word": "comfortless", "keep": true, "examples": [{"text": "The hotel room was clean but completely comfortless.", "contexts": ["travel"]}, {"text": "It was a comfortless waiting room with plastic chairs and no magazines.", "contexts": ["health"]}, {"text": "Moving into an empty apartment felt comfortless until the couch arrived.", "contexts": ["home"]}], "usageTip": "Use it for a place or situation with nothing cozy or reassuring about it.", "tags": ["home", "emotions", "written"]}
+{"word": "conscienceless", "keep": true, "examples": [{"text": "Only a conscienceless person would steal from a tip jar.", "contexts": ["food", "money"]}, {"text": "The scammers were totally conscienceless about targeting old people.", "contexts": ["tech", "money"]}, {"text": "He's conscienceless about cheating at board games, even against kids.", "contexts": ["family", "entertainment"]}], "usageTip": "Use it for someone who does wrong without any guilt; harsher than 'shameless'.", "tags": ["emotions", "social", "formal"]}
+{"word": "countrified", "keep": true, "examples": [{"text": "The café has a countrified look with milk churns and checked tablecloths.", "contexts": ["food", "home"]}, {"text": "He came back from Texas with a countrified accent.", "contexts": ["travel", "communication"]}, {"text": "I like the band's new countrified sound.", "contexts": ["entertainment", "arts"]}], "usageTip": "Use it for something with a rustic, rural feel, sometimes said a little mockingly.", "tags": ["home", "travel", "casual"]}
+{"word": "disarranged", "keep": false}
+{"word": "disobliging", "keep": true, "examples": [{"text": "The clerk was disobliging and refused to check the back room.", "contexts": ["shopping"]}, {"text": "Our landlord is disobliging about repairs.", "contexts": ["home", "money"]}, {"text": "I don't want to seem disobliging, but I can't cover your shift.", "contexts": ["work"]}], "usageTip": "Use it for someone who deliberately won't help or cooperate; a politer word than 'unhelpful'.", "tags": ["social", "work", "formal"]}
+{"word": "dissociable", "keep": false}
+{"word": "downscale", "keep": true, "examples": [{"text": "They opened a downscale version of the restaurant at the mall.", "contexts": ["food", "shopping"]}, {"text": "The neighborhood went a bit downscale after the factory closed.", "contexts": ["home", "money"]}, {"text": "The brand's downscale line sells at discount stores.", "contexts": ["shopping"]}], "usageTip": "Use it for things aimed at buyers with less money; the opposite of 'upscale'.", "tags": ["shopping", "money", "casual"]}
+{"word": "fluky", "keep": true, "examples": [{"text": "That was a fluky goal, it bounced off two players.", "contexts": ["sports"]}, {"text": "Our fluky win came from a coin toss in overtime.", "contexts": ["entertainment", "shopping"]}, {"text": "His fluky win at poker went straight to his head.", "contexts": ["entertainment", "money"]}], "usageTip": "Use it for something that happened by luck rather than skill.", "tags": ["everyday", "sports", "casual"]}
+{"word": "footling", "keep": true, "examples": [{"text": "I'm not going to argue about such a footling detail.", "contexts": ["work", "communication"]}, {"text": "She keeps sending me footling emails about the parking spaces.", "contexts": ["work"]}, {"text": "Stop worrying about footling things and pack your bag.", "contexts": ["travel", "family"]}], "usageTip": "Use it for something trivial and not worth the fuss; a mostly British, slightly old-fashioned word.", "tags": ["everyday", "work", "casual"]}
+{"word": "foreordained", "keep": true, "examples": [{"text": "Their breakup felt foreordained from the first argument.", "contexts": ["relationships"]}, {"text": "The result of the match was practically foreordained.", "contexts": ["sports"]}, {"text": "Nothing is foreordained, so go apply for the job.", "contexts": ["work"]}], "usageTip": "Use it for an outcome that seemed fixed from the start, as if decided in advance.", "tags": ["time", "written"]}
+{"word": "gangling", "keep": true, "examples": [{"text": "My gangling nephew knocked his head on the doorframe again.", "contexts": ["family", "body"]}, {"text": "The gangling puppy kept tripping over its own feet.", "contexts": ["nature", "home"]}, {"text": "He was a gangling kid who turned into a great basketball player.", "contexts": ["sports"]}], "usageTip": "Use it for someone tall, thin and a bit awkward, like a teenager after a growth spurt.", "tags": ["body", "casual"]}
+{"word": "importunate", "keep": true, "examples": [{"text": "The importunate salesman followed us across the showroom.", "contexts": ["shopping"]}, {"text": "I finally answered my importunate cousin's text about the loan.", "contexts": ["family", "money"]}, {"text": "Importunate fans waited outside the hotel all night.", "contexts": ["entertainment"]}], "usageTip": "Use it for someone pushy and annoyingly persistent in asking for something.", "tags": ["social", "communication", "formal"]}
+{"word": "interchurch", "keep": false}
+{"word": "maidenly", "keep": false}
+{"word": "palmy", "keep": false}
+{"word": "pellucid", "keep": true, "examples": [{"text": "Her explanations are so pellucid that even I get statistics now.", "contexts": ["school"]}, {"text": "We swam in a pellucid little cove in Greece.", "contexts": ["travel", "nature"]}, {"text": "The manual is surprisingly pellucid for a tax form.", "contexts": ["money", "communication"]}], "usageTip": "Use it for water that is crystal clear, or writing that is very easy to understand.", "tags": ["communication", "nature", "written"], "definition": "perfectly clear, of water or of writing"}
+{"word": "plumaged", "keep": false}
+{"word": "radiosensitive", "keep": false}
+{"word": "rectifiable", "keep": false}
+{"word": "remediable", "keep": true, "examples": [{"text": "The leak is annoying but remediable.", "contexts": ["home"]}, {"text": "The coach said our weak defense is remediable with practice.", "contexts": ["sports"]}, {"text": "Most of the mistakes in your report are easily remediable.", "contexts": ["work", "school"]}], "usageTip": "Use it for a problem that can still be fixed; the opposite of 'irremediable'.", "tags": ["work", "health", "formal"]}
+{"word": "semidetached", "keep": true, "examples": [{"text": "We rent a semidetached place, so we hear the neighbors' dog.", "contexts": ["home"]}, {"text": "A semidetached house is cheaper than a full one around here.", "contexts": ["money", "home"]}, {"text": "They grew up in a semidetached on a quiet street.", "contexts": ["family", "home"]}], "usageTip": "Use it for a house that shares one wall with the house next door.", "tags": ["home", "casual"]}
+{"word": "semiformal", "keep": false}
+{"word": "shrinkable", "keep": false}
+{"word": "snappish", "keep": true, "examples": [{"text": "I get snappish when I skip lunch.", "contexts": ["food", "emotions"]}, {"text": "Sorry I was snappish on the phone, it was a long day.", "contexts": ["communication", "work"]}, {"text": "The kids get snappish on long car rides.", "contexts": ["travel", "family"]}], "usageTip": "Use it for someone who answers irritably and curtly, often from hunger or tiredness.", "tags": ["emotions", "communication", "casual"]}
+{"word": "sufferable", "keep": true, "examples": [{"text": "The commute is sufferable if I have a good podcast.", "contexts": ["travel", "tech"]}, {"text": "The heat was sufferable once the sun went down.", "contexts": ["weather"]}, {"text": "He's sufferable in small doses.", "contexts": ["social", "relationships"]}], "usageTip": "Use it for something you can just about put up with; usually seen as its opposite, 'insufferable'.", "tags": ["everyday", "formal"]}
+{"word": "unaccommodating", "keep": true, "examples": [{"text": "The airline was unaccommodating about changing our seats.", "contexts": ["travel"]}, {"text": "My boss is unaccommodating about flexible hours.", "contexts": ["work"]}, {"text": "The restaurant was unaccommodating to anyone with allergies.", "contexts": ["food", "health"]}], "usageTip": "Use it for someone unwilling to adjust or help out.", "tags": ["social", "work", "formal"]}
+{"word": "unassertive", "keep": true, "examples": [{"text": "She's unassertive in meetings, but her ideas are the best.", "contexts": ["work"]}, {"text": "My unassertive brother always lets others pick the movie.", "contexts": ["family", "entertainment"]}, {"text": "Being unassertive with the landlord got us nowhere.", "contexts": ["home"]}], "usageTip": "Use it for someone too timid to speak up for themselves.", "tags": ["emotions", "work", "formal"]}
+{"word": "unbrushed", "keep": false}
+{"word": "uncollectible", "keep": false}
+{"word": "uncombed", "keep": false}
+{"word": "uncompassionate", "keep": false}
+{"word": "undissolved", "keep": false}
+{"word": "unfeathered", "keep": false}
+{"word": "unfrosted", "keep": false}
+{"word": "ungroomed", "keep": false}
+{"word": "unhesitating", "keep": true, "examples": [{"text": "She said yes to the road trip with unhesitating glee.", "contexts": ["relationships"]}, {"text": "The team gave unhesitating support to the new coach.", "contexts": ["sports"]}, {"text": "His unhesitating help during the flood meant a lot.", "contexts": ["home", "weather"]}], "usageTip": "Use it for an answer or action given straight away and with confidence.", "tags": ["emotions", "social", "formal"]}
+{"word": "unimposing", "keep": false}
+{"word": "unlamented", "keep": true, "examples": [{"text": "The old office printer went to its unlamented end.", "contexts": ["work", "tech"]}, {"text": "My unlamented ex-boss has moved to another city.", "contexts": ["work"]}, {"text": "The show ended its unlamented run after one season.", "contexts": ["entertainment"]}], "usageTip": "Use it for something nobody is sorry to see go.", "tags": ["emotions", "written"]}
+{"word": "unmoderated", "keep": false}
+{"word": "unmodulated", "keep": false}
+{"word": "unostentatious", "keep": true, "examples": [{"text": "They live in an unostentatious house despite all their money.", "contexts": ["home", "money"]}, {"text": "Her wedding ring is simple and unostentatious.", "contexts": ["relationships", "shopping"]}, {"text": "I like the hotel's unostentatious style.", "contexts": ["travel", "arts"]}], "usageTip": "Use it for something tasteful and modest rather than showy.", "tags": ["money", "arts", "formal"]}
+{"word": "unpatented", "keep": false}
+{"word": "unratified", "keep": false}
+{"word": "unrhymed", "keep": false}
+{"word": "unsatisfiable", "keep": false}
+{"word": "unsegmented", "keep": false}
+{"word": "unshaped", "keep": false}
+{"word": "unswept", "keep": false}
+{"word": "untraveled", "keep": false}
+{"word": "unweathered", "keep": false}
+{"word": "voguish", "keep": true, "examples": [{"text": "She's got a voguish haircut from that new salon.", "contexts": ["shopping", "body"]}, {"text": "The restaurant has a voguish menu full of small plates.", "contexts": ["food"]}, {"text": "Voguish words like 'synergy' make my eyes glaze over.", "contexts": ["work", "communication"]}], "usageTip": "Use it for something fashionable right now, sometimes a little too trendy.", "tags": ["shopping", "arts", "casual"]}
+{"word": "waggish", "keep": true, "examples": [{"text": "My waggish uncle hid a rubber spider in the salad.", "contexts": ["family", "food"]}, {"text": "A waggish colleague put googly eyes on the printer.", "contexts": ["work"]}, {"text": "He gave a waggish reply that made everyone laugh.", "contexts": ["social", "communication"]}], "usageTip": "Use it for someone playfully joking or mischievous.", "tags": ["social", "communication", "casual"]}
+{"word": "aperiodic", "keep": false}
+{"word": "cognizable", "keep": false}
+{"word": "extempore", "keep": true, "examples": [{"text": "His extempore speech at the wedding was better than the planned ones.", "contexts": ["family", "social"]}, {"text": "The jazz trio played an extempore piece.", "contexts": ["entertainment", "arts"]}, {"text": "She gave an extempore tour of the office.", "contexts": ["work"]}], "usageTip": "Use it for something spoken or performed on the spot, without preparation.", "tags": ["communication", "arts", "formal"]}
+{"word": "flossy", "keep": false}
+{"word": "henpecked", "keep": true, "examples": [{"text": "He's not henpecked, he just likes doing the dishes.", "contexts": ["home", "relationships"]}, {"text": "The sitcom dad is the classic henpecked husband.", "contexts": ["entertainment"]}, {"text": "My friends tease me about being henpecked.", "contexts": ["social"]}], "usageTip": "Use it, jokingly or critically, for a man constantly nagged and bossed by his partner.", "tags": ["relationships", "family", "casual"]}
+{"word": "immunised", "keep": false}
+{"word": "nonuniform", "keep": false}
+{"word": "sightly", "keep": false}
+{"word": "sundried", "keep": false}
+{"word": "unfenced", "keep": false}
+{"word": "castellated", "keep": false}
+{"word": "chintzy", "keep": true, "examples": [{"text": "The hotel had chintzy furniture that wobbled.", "contexts": ["travel", "home"]}, {"text": "The party favors were chintzy plastic toys that broke right away.", "contexts": ["family", "shopping"]}, {"text": "That chintzy phone case broke on day one.", "contexts": ["tech", "shopping"]}], "usageTip": "Use it for something cheap and flimsy, or for being stingy.", "tags": ["shopping", "money", "casual"]}
+{"word": "enervating", "keep": true, "examples": [{"text": "The humidity here is enervating.", "contexts": ["weather", "health"]}, {"text": "Three hours of video calls are enervating.", "contexts": ["work", "tech"]}, {"text": "Wedding planning was more enervating than the wedding.", "contexts": ["family", "relationships"]}], "usageTip": "Use it for something that drains your energy, like heat or tedious work.", "tags": ["health", "emotions", "formal"]}
+{"word": "hunchbacked", "keep": false}
+{"word": "kookie", "keep": false}
+{"word": "latticed", "keep": false}
+{"word": "oozy", "keep": true, "examples": [{"text": "I love an oozy grilled cheese.", "contexts": ["food"]}, {"text": "The cut on my knee is still a bit oozy.", "contexts": ["health", "body"]}, {"text": "The brownies came out deliciously oozy in the middle.", "contexts": ["food", "home"]}], "usageTip": "Use it for something soft and slowly leaking, like melted cheese.", "tags": ["food", "everyday", "casual"]}
+{"word": "plushy", "keep": false}
+{"word": "polysyllabic", "keep": true, "examples": [{"text": "His polysyllabic emails need a dictionary.", "contexts": ["work", "communication"]}, {"text": "The professor's polysyllabic lectures put me to sleep.", "contexts": ["school"]}, {"text": "Kids love polysyllabic dinosaur names.", "contexts": ["family", "science"]}], "usageTip": "Use it for long words, or for speech full of them; often slightly teasing.", "tags": ["communication", "school", "formal"]}
+{"word": "pusillanimous", "keep": true, "examples": [{"text": "The council's pusillanimous vote let the project die.", "contexts": ["politics"]}, {"text": "It was pusillanimous of him to break up by text.", "contexts": ["relationships", "tech"]}, {"text": "Don't be pusillanimous, ask for the raise.", "contexts": ["work", "money"]}], "usageTip": "Use it for someone shamefully lacking in courage; a stronger, fancier word for 'cowardly'.", "tags": ["emotions", "social", "formal"]}
+{"word": "stative", "keep": false}
+{"word": "unprepossessing", "keep": true, "examples": [{"text": "The restaurant is unprepossessing from outside, but the food is great.", "contexts": ["food"]}, {"text": "He's an unprepossessing guy with a brilliant mind.", "contexts": ["social", "work"]}, {"text": "That unprepossessing little car has never broken down.", "contexts": ["travel"]}], "usageTip": "Use it for something that doesn't look impressive at first, often hiding a nice surprise.", "tags": ["social", "written"]}
+{"word": "clv", "keep": false}
+{"word": "derisory", "keep": true, "examples": [{"text": "They made a derisory offer on our house.", "contexts": ["money", "home"]}, {"text": "The pay rise was derisory.", "contexts": ["work", "money"]}, {"text": "The refund was derisory after all that hassle.", "contexts": ["shopping", "money"]}], "usageTip": "Use it for an offer or amount so small it is laughable.", "tags": ["money", "work", "formal"]}
+{"word": "filiform", "keep": false}
+{"word": "gouty", "keep": false}
+{"word": "logy", "keep": true, "examples": [{"text": "I always feel logy after Thanksgiving dinner.", "contexts": ["food", "family"]}, {"text": "The cold medicine left me logy all morning.", "contexts": ["health"]}, {"text": "Sleeping in makes me logy for the rest of the day.", "contexts": ["time", "health"]}], "usageTip": "Use it for feeling heavy, slow and sluggish, like after a big meal.", "tags": ["health", "body", "casual"]}
+{"word": "oversexed", "keep": false}
+{"word": "unschooled", "keep": true, "examples": [{"text": "He's an unschooled painter with an amazing eye.", "contexts": ["arts"]}, {"text": "My unschooled guess is that the battery is dead.", "contexts": ["tech"]}, {"text": "She's unschooled in wine, so she orders the cheapest one.", "contexts": ["food", "money"]}], "usageTip": "Use it for someone without formal training, sometimes approvingly for raw talent.", "tags": ["school", "arts", "formal"]}
+{"word": "acellular", "keep": false}
+{"word": "burbling", "keep": true, "examples": [{"text": "My burbling toddler narrates every car ride.", "contexts": ["family", "travel"]}, {"text": "Her burbling enthusiasm about the trip was contagious.", "contexts": ["travel", "emotions"]}, {"text": "He left a burbling voicemail about the game.", "contexts": ["sports", "communication"]}], "usageTip": "Use it for someone chattering on happily and excitedly.", "tags": ["communication", "emotions", "casual"]}
+{"word": "electronegative", "keep": false}
+{"word": "insupportable", "keep": true, "examples": [{"text": "The idea that I ate all the cookies is insupportable.", "contexts": ["food", "family"]}, {"text": "The noise from upstairs is becoming insupportable.", "contexts": ["home"]}, {"text": "His claim that he worked overtime is insupportable.", "contexts": ["work"]}], "usageTip": "Use it for a claim that can't be justified, or something too much to bear.", "tags": ["work", "emotions", "formal"]}
+{"word": "cxl", "keep": false}
+{"word": "galvanising", "keep": false}
+{"word": "interactional", "keep": false}
+{"word": "noetic", "keep": false}
+{"word": "nonliving", "keep": false}
+{"word": "unfaltering", "keep": true, "examples": [{"text": "Her unfaltering support got me through the move.", "contexts": ["relationships", "home"]}, {"text": "He spoke with unfaltering confidence.", "contexts": ["communication"]}, {"text": "Their unfaltering pace on the trail impressed me.", "contexts": ["sports", "nature"]}], "usageTip": "Use it for something steady and unwavering, like courage or support.", "tags": ["emotions", "relationships", "formal"]}
+{"word": "unrepaired", "keep": false}
+{"word": "vinegary", "keep": true, "examples": [{"text": "This wine has gone vinegary.", "contexts": ["food"]}, {"text": "The pickles were too vinegary for me.", "contexts": ["food", "shopping"]}, {"text": "The salad dressing smells too vinegary for the kids.", "contexts": ["food", "family"]}], "usageTip": "Use it for a sour taste or smell, or a sour, sharp-tongued manner.", "tags": ["food", "emotions", "casual"]}
+{"word": "vitiated", "keep": false}
+{"word": "aspherical", "keep": false}
+{"word": "cottony", "keep": false}
+{"word": "cretinous", "keep": false}
+{"word": "ecofriendly", "keep": true, "examples": [{"text": "We switched to ecofriendly cleaning products.", "contexts": ["home", "shopping"]}, {"text": "The hotel claims to be ecofriendly, but it washes towels daily.", "contexts": ["travel", "nature"]}, {"text": "Bamboo toothbrushes are an easy ecofriendly swap.", "contexts": ["health", "shopping"]}], "usageTip": "Use it for products or habits that don't harm the environment; often written with a hyphen.", "tags": ["nature", "shopping", "casual"]}
+{"word": "hierarchal", "keep": false}
+{"word": "lviii", "keep": false}
+{"word": "proximo", "keep": false}
+{"word": "snuffling", "keep": false}
+{"word": "tragical", "keep": false}
+{"word": "whorled", "keep": false}
+{"word": "accretive", "keep": false}
+{"word": "bronzy", "keep": false}
+{"word": "hemostatic", "keep": false}
+{"word": "impecunious", "keep": true, "examples": [{"text": "As impecunious students, we lived on noodles.", "contexts": ["school", "food"]}, {"text": "My impecunious friend borrowed twenty dollars again.", "contexts": ["money", "social"]}, {"text": "The band was too impecunious to rent a van.", "contexts": ["entertainment", "travel"]}], "usageTip": "Use it for being short of money, often with humor; a fancy word for 'broke'.", "tags": ["money", "formal"]}
+{"word": "inarguable", "keep": true, "examples": [{"text": "It's inarguable that this pizza is the best in town.", "contexts": ["food"]}, {"text": "The data makes an inarguable case for a raise.", "contexts": ["work", "money"]}, {"text": "Her talent is inarguable.", "contexts": ["arts"]}], "usageTip": "Use it for something nobody can dispute.", "tags": ["communication", "formal"]}
+{"word": "irrecoverable", "keep": true, "examples": [{"text": "The files on the old drive are irrecoverable.", "contexts": ["tech"]}, {"text": "The deposit is irrecoverable if we cancel.", "contexts": ["money", "travel"]}, {"text": "That afternoon is irrecoverable, I spent it in traffic.", "contexts": ["time", "travel"]}], "usageTip": "Use it for something lost for good.", "tags": ["tech", "money", "formal"]}
+{"word": "rugose", "keep": false}
+{"word": "unpredicted", "keep": false}
+{"word": "collectivized", "keep": false}
+{"word": "crystalized", "keep": false}
+{"word": "discoidal", "keep": false}
+{"word": "disfranchised", "keep": false}
+{"word": "enumerable", "keep": false}
+{"word": "gracile", "keep": true, "examples": [{"text": "The dancer's gracile arms floated through the routine.", "contexts": ["arts", "sports"]}, {"text": "A gracile deer crossed the road in front of us.", "contexts": ["nature", "travel"]}, {"text": "The vase has a gracile neck that I'm afraid to touch.", "contexts": ["home", "shopping"]}], "usageTip": "Use it for someone or something slender and graceful.", "tags": ["body", "arts", "written"]}
+{"word": "immiscible", "keep": false}
+{"word": "oblanceolate", "keep": false}
+{"word": "retrogressive", "keep": true, "examples": [{"text": "The new policy feels retrogressive.", "contexts": ["politics"]}, {"text": "Going back to paper forms is a retrogressive step.", "contexts": ["work", "tech"]}, {"text": "Some fans see the sequel as retrogressive.", "contexts": ["entertainment"]}], "usageTip": "Use it for a change that moves backward or makes things worse.", "tags": ["politics", "work", "formal"]}
+{"word": "sextuple", "keep": false}
+{"word": "turbaned", "keep": false}
+{"word": "aesthetical", "keep": false}
+{"word": "aquiline", "keep": true, "examples": [{"text": "He has an aquiline nose like his grandfather.", "contexts": ["body", "family"]}, {"text": "The actor's aquiline profile is famous.", "contexts": ["entertainment"]}, {"text": "She sketched his aquiline features.", "contexts": ["arts"]}], "usageTip": "Use it for a nose that curves like an eagle's beak.", "tags": ["body", "written"]}
+{"word": "insanitary", "keep": true, "examples": [{"text": "The inspector closed the kitchen for insanitary conditions.", "contexts": ["food", "health"]}, {"text": "The dorm bathroom was frankly insanitary.", "contexts": ["school", "home"]}, {"text": "Insanitary water caused the outbreak.", "contexts": ["health"]}], "usageTip": "Use it for dirty conditions that could spread disease; 'unsanitary' is the common US form.", "tags": ["health", "home", "formal"]}
+{"word": "regnant", "keep": false}
+{"word": "screechy", "keep": false}
+{"word": "stentorian", "keep": true, "examples": [{"text": "His stentorian voice carried across the stadium.", "contexts": ["sports"]}, {"text": "The teacher's stentorian 'Quiet!' worked instantly.", "contexts": ["school"]}, {"text": "My uncle's stentorian laugh fills every restaurant.", "contexts": ["family", "food"]}], "usageTip": "Use it for a very loud, booming voice.", "tags": ["communication", "written"]}
+{"word": "unreached", "keep": false}
+{"word": "aboveboard", "keep": true, "examples": [{"text": "I promise the deal is aboveboard.", "contexts": ["money", "work"]}, {"text": "Keep everything aboveboard with the landlord.", "contexts": ["home", "law"]}, {"text": "Their relationship was aboveboard from the start.", "contexts": ["relationships"]}], "usageTip": "Use it for something honest and open, with nothing hidden.", "tags": ["work", "money", "casual"]}
+{"word": "ambulant", "keep": false}
+{"word": "carsick", "keep": true, "examples": [{"text": "I get carsick if I read in the back seat.", "contexts": ["travel", "health"]}, {"text": "The dog gets carsick on long drives.", "contexts": ["travel", "nature"]}, {"text": "Pull over, the baby's carsick!", "contexts": ["family", "travel"]}], "usageTip": "Use it for feeling sick from riding in a car.", "tags": ["travel", "health", "casual"]}
+{"word": "chthonic", "keep": false}
+{"word": "enceinte", "keep": false}
+{"word": "potbellied", "keep": true, "examples": [{"text": "A potbellied man was grilling at the beach.", "contexts": ["food", "travel"]}, {"text": "The potbellied pig follows the kids everywhere.", "contexts": ["nature", "family"]}, {"text": "Our potbellied old stove still heats the cabin.", "contexts": ["home"]}], "usageTip": "Use it for having a round, bulging stomach.", "tags": ["body", "casual"]}
+{"word": "preparative", "keep": false}
+{"word": "reflexed", "keep": false}
+{"word": "sensitised", "keep": false}
+{"word": "terete", "keep": false}
+{"word": "unremarked", "keep": false}
+{"word": "untrammelled", "keep": false}
+{"word": "clathrate", "keep": false}
+{"word": "consanguineous", "keep": false}
+{"word": "declamatory", "keep": true, "examples": [{"text": "His declamatory toast went on for ten minutes.", "contexts": ["social", "family"]}, {"text": "I find her declamatory style tiring.", "contexts": ["communication"]}, {"text": "The actor gave a declamatory reading of the poem.", "contexts": ["arts"]}], "usageTip": "Use it for speech that is grand and theatrical, often too much so.", "tags": ["communication", "arts", "formal"]}
+{"word": "geniculate", "keep": false}
+{"word": "monoecious", "keep": false}
+{"word": "nonviable", "keep": true, "examples": [{"text": "The business plan was nonviable without investors.", "contexts": ["work", "money"]}, {"text": "The seeds were nonviable after the flood.", "contexts": ["nature"]}, {"text": "That route is nonviable during rush hour.", "contexts": ["travel"]}], "usageTip": "Use it for a plan or living thing that can't succeed or survive.", "tags": ["work", "science", "formal"]}
+{"word": "rearmost", "keep": false}
+{"word": "stippled", "keep": true, "examples": [{"text": "The stippled walls of my apartment are hard to paint.", "contexts": ["home"]}, {"text": "She uses a stippled technique in her drawings.", "contexts": ["arts"]}, {"text": "Light fell in a stippled pattern through the leaves.", "contexts": ["nature"]}], "usageTip": "Use it for something covered in small dots or flecks.", "tags": ["arts", "nature", "written"]}
+{"word": "titillated", "keep": true, "examples": [{"text": "Everyone was titillated by the office rumor.", "contexts": ["work", "social"]}, {"text": "The audience was titillated by the scandal.", "contexts": ["entertainment"]}, {"text": "I was titillated by the surprise party plans.", "contexts": ["social"]}], "usageTip": "Use it for feeling a thrill of excitement or gossip-fueled interest.", "tags": ["emotions", "entertainment", "casual"]}
+{"word": "unimodal", "keep": false}
+{"word": "uninfluenced", "keep": false}
+{"word": "acetabular", "keep": false}
+{"word": "discoid", "keep": false}
+{"word": "germicidal", "keep": false}
+{"word": "gluey", "keep": false}
+{"word": "homophonic", "keep": false}
+{"word": "ilx", "keep": false}
+{"word": "lunate", "keep": false}
+{"word": "manipulable", "keep": false}
+{"word": "noisome", "keep": true, "examples": [{"text": "A noisome smell came from the fridge.", "contexts": ["food", "home"]}, {"text": "The noisome dumpster behind the shop attracts rats.", "contexts": ["shopping"]}, {"text": "The pond becomes noisome in August.", "contexts": ["nature", "weather"]}], "usageTip": "Use it for something smelly and disgusting; it has nothing to do with noise.", "tags": ["home", "nature", "written"]}
+{"word": "priggish", "keep": true, "examples": [{"text": "He's a bit priggish about swearing.", "contexts": ["social"]}, {"text": "Don't be priggish, it's one cocktail.", "contexts": ["food"]}, {"text": "Her priggish comments about my diet annoyed me.", "contexts": ["health", "food"]}], "usageTip": "Use it for someone self-righteously proper and quick to disapprove.", "tags": ["social", "written"]}
+{"word": "prohibitory", "keep": false}
+{"word": "unisexual", "keep": false}
+{"word": "recusant", "keep": false}
+{"word": "bicyclic", "keep": false}
+{"word": "bidentate", "keep": false}
+{"word": "lodgment", "keep": false}
+{"word": "lumpiness", "keep": false}
+{"word": "muddiness", "keep": false}
+{"word": "multidimensionality", "keep": false}
+{"word": "pointedness", "keep": false}
+{"word": "presumptuousness", "keep": true, "examples": [{"text": "The presumptuousness of inviting himself to our wedding still amazes me.", "contexts": ["family", "social"]}, {"text": "She apologized for her presumptuousness in rearranging my kitchen.", "contexts": ["home"]}, {"text": "His presumptuousness in booking the meeting room for the whole week annoyed everyone.", "contexts": ["work"]}], "usageTip": "Use it for the cheek of acting as if you have a right to something you don't.", "tags": ["social", "relationships", "formal"]}
+{"word": "resoluteness", "keep": true, "examples": [{"text": "I admire her resoluteness about getting up at five to run.", "contexts": ["sports", "health"]}, {"text": "His resoluteness during the layoffs kept the team calm.", "contexts": ["work"]}, {"text": "It takes real resoluteness to stick to a budget in December.", "contexts": ["money", "time"]}], "usageTip": "Use it for firm, steady determination; a weightier word than 'resolve' in everyday talk.", "tags": ["emotions", "work", "formal"]}
+{"word": "roominess", "keep": false}
+{"word": "shrillness", "keep": true, "examples": [{"text": "The shrillness of the smoke alarm sent the cat under the bed.", "contexts": ["home"]}, {"text": "I can't stand the shrillness of that announcer's voice.", "contexts": ["entertainment", "sports"]}, {"text": "The shrillness of the debate made everyone tune out.", "contexts": ["politics", "communication"]}], "usageTip": "Use it for a voice or sound that is high and piercing, or for an argument that is overly strident.", "tags": ["communication", "everyday", "written"]}
+{"word": "suspiciousness", "keep": false}
+{"word": "tonicity", "keep": false}
+{"word": "trickiness", "keep": true, "examples": [{"text": "The trickiness of the puzzle kept us busy all night.", "contexts": ["entertainment", "family"]}, {"text": "I underestimated the trickiness of parallel parking downtown.", "contexts": ["travel"]}, {"text": "The trickiness of the situation is that both sides are right.", "contexts": ["work", "relationships"]}], "usageTip": "Use it for how hard or awkward something is to do or handle.", "tags": ["everyday", "work", "casual"], "definition": "the quality of being hard or awkward to do"}
+{"word": "weightiness", "keep": true, "examples": [{"text": "The weightiness of the decision kept me up all night.", "contexts": ["emotions"]}, {"text": "His speech had a weightiness that surprised everyone.", "contexts": ["communication", "social"]}, {"text": "I didn't grasp the weightiness of signing a mortgage until the closing.", "contexts": ["money", "home"]}], "usageTip": "Use it for how serious or important something feels.", "tags": ["communication", "work", "formal"]}
+{"word": "ague", "keep": false}
+{"word": "aneuploidy", "keep": false}
+{"word": "cancan", "keep": false}
+{"word": "destabilisation", "keep": false}
+{"word": "distention", "keep": false}
+{"word": "electrocardiography", "keep": false}
+{"word": "electrostatics", "keep": false}
+{"word": "endodontics", "keep": false}
+{"word": "exordium", "keep": false}
+{"word": "filariasis", "keep": false}
+{"word": "finalisation", "keep": false}
+{"word": "heterozygosity", "keep": false}
+{"word": "imminence", "keep": true, "examples": [{"text": "The imminence of the deadline finally got me working.", "contexts": ["work", "time"]}, {"text": "Dark clouds signaled the imminence of a storm.", "contexts": ["weather"]}, {"text": "The imminence of the wedding made everyone a bit tense.", "contexts": ["family", "relationships"]}], "usageTip": "Use it for how close something is to happening.", "tags": ["time", "written"]}
+{"word": "kleptomania", "keep": true, "examples": [{"text": "Her kleptomania with hotel shampoos is getting out of hand.", "contexts": ["travel", "health"]}, {"text": "He has some kind of kleptomania for office pens.", "contexts": ["work"]}, {"text": "The show's character struggles with kleptomania.", "contexts": ["entertainment", "health"]}], "usageTip": "Use it for a compulsion to steal things you don't need; jokingly, for someone who keeps taking pens.", "tags": ["health", "emotions", "formal"]}
+{"word": "nephrectomy", "keep": false}
+{"word": "persistency", "keep": false}
+{"word": "plasmapheresis", "keep": false}
+{"word": "robocall", "keep": true, "examples": [{"text": "I got four robocalls about my car's warranty today.", "contexts": ["tech"]}, {"text": "The campaign sent a robocall to every voter in town.", "contexts": ["politics", "communication"]}, {"text": "I never answer unknown numbers because of robocalls.", "contexts": ["tech", "everyday"]}], "usageTip": "Use it for an automated phone call, usually an unwanted sales or scam call.", "tags": ["tech", "communication", "casual"]}
+{"word": "sloganeering", "keep": true, "examples": [{"text": "I'm tired of the sloganeering, I want an actual plan.", "contexts": ["politics"]}, {"text": "Their ad campaign is pure sloganeering.", "contexts": ["communication", "shopping"]}, {"text": "Less sloganeering and more fixing potholes, please.", "contexts": ["politics", "travel"]}], "usageTip": "Use it for using catchy slogans instead of real arguments.", "tags": ["politics", "communication", "formal"]}
+{"word": "spoliation", "keep": false}
+{"word": "suggestibility", "keep": true, "examples": [{"text": "Advertisers count on our suggestibility.", "contexts": ["shopping", "communication"]}, {"text": "Kids' suggestibility makes leading questions risky.", "contexts": ["family", "law"]}, {"text": "My suggestibility is why I bought that juicer.", "contexts": ["shopping", "food"]}], "usageTip": "Use it for how easily someone is influenced by suggestions.", "tags": ["health", "emotions", "formal"]}
+{"word": "afterimage", "keep": true, "examples": [{"text": "I still see an afterimage of the camera flash.", "contexts": ["arts", "body"]}, {"text": "Staring at the sun leaves a weird green afterimage.", "contexts": ["nature", "health"]}, {"text": "The neon sign left an afterimage when I closed my eyes.", "contexts": ["body", "travel"]}], "usageTip": "Use it for the image you still see after looking at something bright.", "tags": ["body", "science", "casual"]}
+{"word": "amorality", "keep": true, "examples": [{"text": "The amorality of the main character makes the show addictive.", "contexts": ["entertainment"]}, {"text": "His amorality about money scares me a little.", "contexts": ["money", "relationships"]}, {"text": "The book explores the amorality of big business.", "contexts": ["arts", "work"]}], "usageTip": "Use it for not caring about right or wrong at all, different from being immoral.", "tags": ["social", "written"]}
+{"word": "arteritis", "keep": false}
+{"word": "astringency", "keep": false}
+{"word": "bedrest", "keep": false}
+{"word": "beriberi", "keep": false}
+{"word": "biodefense", "keep": false}
+{"word": "contiguity", "keep": true, "examples": [{"text": "The contiguity of our backyards makes sharing the grill easy.", "contexts": ["home", "social"]}, {"text": "The contiguity of the two rooms lets us knock down the wall.", "contexts": ["home"]}, {"text": "The map shows the contiguity of the three parks.", "contexts": ["nature", "travel"]}], "usageTip": "Use it for things being next to or touching each other.", "tags": ["home", "science", "formal"]}
+{"word": "curettage", "keep": false}
+{"word": "devoir", "keep": false}
+{"word": "hemangioma", "keep": false}
+{"word": "hirsutism", "keep": false}
+{"word": "hybridizing", "keep": false}
+{"word": "independency", "keep": false}
+{"word": "keratoconus", "keep": false}
+{"word": "kyphosis", "keep": false}
+{"word": "laminectomy", "keep": false}
+{"word": "monarchism", "keep": false}
+{"word": "ostinato", "keep": false}
+{"word": "percept", "keep": false}
+{"word": "photophobia", "keep": false}
+{"word": "postulation", "keep": false}
+{"word": "psychobabble", "keep": true, "examples": [{"text": "His dating profile is pure psychobabble.", "contexts": ["relationships", "tech"]}, {"text": "The manager's speech was full of psychobabble about synergy.", "contexts": ["work"]}, {"text": "I want real advice, not psychobabble.", "contexts": ["health", "communication"]}], "usageTip": "Use it for talk full of trendy psychology jargon that sounds deep but says little.", "tags": ["communication", "health", "casual"]}
+{"word": "rhabdomyosarcoma", "keep": false}
+{"word": "rugger", "keep": false}
+{"word": "seaworthiness", "keep": false}
+{"word": "usufruct", "keep": false}
+{"word": "bathos", "keep": true, "examples": [{"text": "The speech slipped into bathos when he thanked his car.", "contexts": ["social", "communication"]}, {"text": "The movie's ending is pure bathos.", "contexts": ["entertainment"]}, {"text": "There's real bathos in announcing your engagement during a fire drill.", "contexts": ["relationships", "work"]}], "usageTip": "Use it for a sudden, comic drop from the serious to the silly, or for overdone sentimentality.", "tags": ["arts", "communication", "written"]}
+{"word": "lassitude", "keep": true, "examples": [{"text": "A strange lassitude hit me after the exams.", "contexts": ["school", "health"]}, {"text": "Summer heat brings a lassitude that ruins my plans.", "contexts": ["weather"]}, {"text": "The team's lassitude in the second half cost us the game.", "contexts": ["sports"]}], "usageTip": "Use it for a heavy, tired lack of energy or interest.", "tags": ["health", "emotions", "written"], "definition": "a weary lack of energy or interest"}
+{"word": "abruption", "keep": false}
+{"word": "anencephaly", "keep": false}
+{"word": "apperception", "keep": false}
+{"word": "bioassay", "keep": false}
+{"word": "brilliancy", "keep": false}
+{"word": "brownout", "keep": true, "examples": [{"text": "The heat wave caused a brownout across the city.", "contexts": ["weather", "home"]}, {"text": "My computer restarted during the brownout.", "contexts": ["tech"]}, {"text": "We had a brownout right as the turkey went in.", "contexts": ["food", "family"]}], "usageTip": "Use it for a partial power cut where the lights dim but don't go out.", "tags": ["home", "tech", "casual"], "definition": "a drop in electrical power that dims the lights"}
+{"word": "capriccio", "keep": false}
+{"word": "circumspection", "keep": true, "examples": [{"text": "Handle the client with circumspection, he's touchy.", "contexts": ["work"]}, {"text": "She spends money with great circumspection.", "contexts": ["money"]}, {"text": "A bit more circumspection on the group chat would help.", "contexts": ["tech", "social"]}], "usageTip": "Use it for careful thought before acting, to avoid trouble.", "tags": ["work", "money", "formal"]}
+{"word": "conceptualisation", "keep": false}
+{"word": "concision", "keep": true, "examples": [{"text": "I love the concision of her emails.", "contexts": ["work", "communication"]}, {"text": "The ad's concision makes it memorable.", "contexts": ["shopping", "communication"]}, {"text": "Teachers prize concision in essays.", "contexts": ["school"]}], "usageTip": "Use it for saying a lot in few words; praise for tight writing or speech.", "tags": ["communication", "work", "formal"]}
+{"word": "haughtiness", "keep": true, "examples": [{"text": "The waiter's haughtiness ruined the dinner.", "contexts": ["food", "social"]}, {"text": "Her haughtiness faded once she got to know us.", "contexts": ["relationships"]}, {"text": "There's a haughtiness to that designer store.", "contexts": ["shopping"]}], "usageTip": "Use it for proud, superior behavior that looks down on others.", "tags": ["social", "emotions", "formal"]}
+{"word": "horology", "keep": true, "examples": [{"text": "He got into horology after inheriting his grandpa's watch.", "contexts": ["family", "arts"]}, {"text": "The museum has a whole floor on horology.", "contexts": ["travel", "science"]}, {"text": "Horology nerds can talk about watch springs for hours.", "contexts": ["social"]}], "usageTip": "Use it for the craft or study of clocks and watches.", "tags": ["science", "arts", "formal"]}
+{"word": "inkblot", "keep": true, "examples": [{"text": "There's an inkblot on my favorite shirt now.", "contexts": ["school", "shopping"]}, {"text": "The therapist showed me an inkblot and I said 'a bat'.", "contexts": ["health"]}, {"text": "My kid's homework is half inkblots.", "contexts": ["family", "school"]}], "usageTip": "Use it for a smudge of ink, or the symmetrical blots in a famous psychology test.", "tags": ["school", "health", "casual"]}
+{"word": "oophorectomy", "keep": false}
+{"word": "pharyngitis", "keep": false}
+{"word": "quantic", "keep": false}
+{"word": "servility", "keep": true, "examples": [{"text": "His servility toward the boss is embarrassing.", "contexts": ["work"]}, {"text": "The hotel staff's servility made me uncomfortable.", "contexts": ["travel"]}, {"text": "She hates the servility expected in that job.", "contexts": ["work", "emotions"]}], "usageTip": "Use it for excessive eagerness to please and obey.", "tags": ["work", "social", "formal"]}
+{"word": "stenography", "keep": true, "examples": [{"text": "She learned stenography to work in court.", "contexts": ["law", "work"]}, {"text": "The meeting notes look like stenography to me.", "contexts": ["work"]}, {"text": "Stenography machines look like tiny keyboards.", "contexts": ["tech", "law"]}], "usageTip": "Use it for writing in shorthand, especially in courtrooms.", "tags": ["work", "law", "formal"]}
+{"word": "submenu", "keep": false}
+{"word": "atomism", "keep": false}
+{"word": "baronetcy", "keep": false}
+{"word": "bunko", "keep": false}
+{"word": "concubinage", "keep": false}
+{"word": "diminuendo", "keep": true, "examples": [{"text": "The orchestra's diminuendo gave me chills.", "contexts": ["arts", "entertainment"]}, {"text": "The party ended in a diminuendo as people drifted home.", "contexts": ["social"]}, {"text": "Watch for the diminuendo marking in bar twelve.", "contexts": ["arts", "school"]}], "usageTip": "Use it for a gradual softening of music, or anything that fades away.", "tags": ["arts", "entertainment", "formal"]}
+{"word": "exemplification", "keep": false}
+{"word": "hexameter", "keep": false}
+{"word": "impalement", "keep": false}
+{"word": "lipoma", "keep": false}
+{"word": "neoclassicism", "keep": false}
+{"word": "originalism", "keep": false}
+{"word": "osteology", "keep": false}
+{"word": "paresis", "keep": false}
+{"word": "peradventure", "keep": false}
+{"word": "sanitization", "keep": false}
+{"word": "trichotillomania", "keep": false}
+{"word": "variorum", "keep": false}
+{"word": "vitalism", "keep": false}
+{"word": "adduction", "keep": false}
+{"word": "advertorial", "keep": true, "examples": [{"text": "I thought it was a real review, but it was an advertorial.", "contexts": ["shopping"]}, {"text": "The magazine runs advertorials for skin creams.", "contexts": ["health", "shopping"]}, {"text": "Label your advertorials clearly.", "contexts": ["communication", "law"]}], "usageTip": "Use it for an ad dressed up as a news article.", "tags": ["communication", "shopping", "formal"]}
+{"word": "assonance", "keep": false}
+{"word": "confabulation", "keep": true, "examples": [{"text": "After a quick confabulation, we picked Thai food.", "contexts": ["food", "social"]}, {"text": "The coaches had a confabulation on the sideline.", "contexts": ["sports"]}, {"text": "Their confabulation by the coffee machine lasted an hour.", "contexts": ["work"]}], "usageTip": "Use it, often humorously, for a long chat or huddle.", "tags": ["communication", "social", "formal"]}
+{"word": "dysmenorrhea", "keep": false}
+{"word": "enchiridion", "keep": false}
+{"word": "folliculitis", "keep": false}
+{"word": "inclosure", "keep": false}
+{"word": "monopsony", "keep": false}
+{"word": "munificence", "keep": true, "examples": [{"text": "Thanks to the donor's munificence, the library has new computers.", "contexts": ["school", "money"]}, {"text": "His munificence at the bar made him popular.", "contexts": ["social"]}, {"text": "The park exists through the town's munificence.", "contexts": ["nature", "politics"]}], "usageTip": "Use it for great generosity, especially with money.", "tags": ["money", "social", "formal"]}
+{"word": "paresthesia", "keep": false}
+{"word": "polycythemia", "keep": false}
+{"word": "presbyopia", "keep": false}
+{"word": "adulterate", "keep": true, "examples": [{"text": "That bar adulterates the vodka with water, I swear.", "contexts": ["food", "social"]}, {"text": "Some cheap honey is adulterated with corn syrup.", "contexts": ["food", "shopping"]}, {"text": "Don't adulterate my good coffee with that powdered creamer.", "contexts": ["food", "home"]}], "usageTip": "Use it for secretly making something worse by mixing in cheaper stuff, like watered-down drinks.", "tags": ["food", "health", "formal"]}
+{"word": "acclimatize", "keep": true, "examples": [{"text": "Give yourself a day to acclimatize before hiking at that altitude.", "contexts": ["travel", "health"]}, {"text": "The dog still hasn't acclimatized to the cold since we moved north.", "contexts": ["home", "weather"]}, {"text": "It took me a week to acclimatize to the humidity in Florida.", "contexts": ["weather", "travel"]}], "usageTip": "Use it for getting used to a new climate, altitude or place; 'acclimate' is the more common US form.", "tags": ["travel", "health", "casual"]}
+{"word": "emend", "keep": true, "examples": [{"text": "Could you emend the typo in the second paragraph before we send it?", "contexts": ["work", "communication"]}, {"text": "The editor emended a few lines but kept most of my essay.", "contexts": ["school", "arts"]}, {"text": "I emended the recipe card after the cake came out salty.", "contexts": ["food", "home"]}], "usageTip": "Use it for correcting the wording of a text; more specific than 'amend', which changes rules or laws.", "tags": ["communication", "work", "formal"]}
+{"word": "gentrify", "keep": true, "examples": [{"text": "Rents doubled once they started to gentrify the old warehouse district.", "contexts": ["money", "home"]}, {"text": "My street gentrified so fast that the hardware store became a juice bar.", "contexts": ["shopping", "home"]}, {"text": "People argue about whether gentrifying a neighborhood helps the locals at all.", "contexts": ["politics", "social"]}], "usageTip": "Use it for a poor neighborhood being fixed up for richer people, often pushing out the people who lived there.", "tags": ["money", "home", "politics", "formal"]}
+{"word": "homogenize", "keep": true, "examples": [{"text": "Chain stores have homogenized every main street in the country.", "contexts": ["shopping", "travel"]}, {"text": "Don't homogenize the team's ideas into one bland plan.", "contexts": ["work"]}, {"text": "The algorithm homogenizes everyone's feed into the same ten videos.", "contexts": ["tech", "entertainment"]}], "usageTip": "Use it for making things all the same, often as a complaint that variety is being lost.", "tags": ["everyday", "work", "formal"]}
+{"word": "circularize", "keep": false}
+{"word": "emulsify", "keep": true, "examples": [{"text": "Whisk it fast so the dressing emulsifies.", "contexts": ["food", "home"]}, {"text": "The mustard helps emulsify the oil and vinegar.", "contexts": ["food"]}, {"text": "My sauce never emulsifies, it just turns into greasy soup.", "contexts": ["food", "home"]}], "usageTip": "Use it for blending oil with water or vinegar so it stays mixed, like in mayonnaise or dressing.", "tags": ["food", "science", "casual"]}
+{"word": "immolate", "keep": false}
+{"word": "depopulate", "keep": true, "examples": [{"text": "Many small towns depopulated when the factories closed.", "contexts": ["work", "travel"]}, {"text": "Rising rents are depopulating the city center.", "contexts": ["money", "home"]}, {"text": "The island has been depopulating for decades.", "contexts": ["nature", "travel"]}], "usageTip": "Use it for a place losing its people, often when the young move away.", "tags": ["politics", "travel", "formal"]}
+{"word": "providentially", "keep": false}
+{"word": "terrasse", "keep": false}
+{"word": "macroscopically", "keep": false}
+{"word": "demonstratively", "keep": false}
+{"word": "overleaf", "keep": true, "examples": [{"text": "The cancellation rules are on the back, overleaf.", "contexts": ["school", "communication"]}, {"text": "Sign overleaf and return it by Friday.", "contexts": ["work", "law"]}, {"text": "See the map overleaf for parking.", "contexts": ["travel"]}], "usageTip": "Use it for 'on the other side of this page'; common in forms and printed material.", "tags": ["communication", "school", "formal"]}
+{"word": "dinge", "keep": false}
+{"word": "translocate", "keep": false}
+{"word": "jauntily", "keep": true, "examples": [{"text": "He walked jauntily into the office after his vacation.", "contexts": ["work", "travel"]}, {"text": "She wore her beret jauntily tilted to one side.", "contexts": ["shopping", "arts"]}, {"text": "The dog trotted jauntily along with a stick in its mouth.", "contexts": ["nature", "home"]}], "usageTip": "Use it for doing something in a cheerful, lively, confident way.", "tags": ["everyday", "casual"]}
+{"word": "biodegrade", "keep": true, "examples": [{"text": "These forks are supposed to biodegrade in a few months.", "contexts": ["food", "nature"]}, {"text": "How long does a banana peel take to biodegrade in the compost?", "contexts": ["shopping", "nature"]}, {"text": "Do coffee pods actually biodegrade or is that marketing?", "contexts": ["food", "shopping"]}], "usageTip": "Use it for things that break down naturally; often in talk about packaging and waste.", "tags": ["nature", "science", "casual"]}
+{"word": "petrify", "keep": true, "examples": [{"text": "Spiders petrify my little brother.", "contexts": ["family", "nature"]}, {"text": "Public speaking used to petrify me.", "contexts": ["work", "communication"]}, {"text": "I was petrified when the elevator stopped between floors.", "contexts": ["everyday", "emotions"]}], "usageTip": "Use it for frightening someone so much they freeze; 'petrified' is the usual form.", "tags": ["emotions", "casual"], "definition": "frighten so badly that someone freezes"}
+{"word": "vacillate", "keep": true, "examples": [{"text": "I keep vacillating between the blue sofa and the gray one.", "contexts": ["home", "shopping"]}, {"text": "He vacillated so long that the apartment got rented to someone else.", "contexts": ["home", "money"]}, {"text": "She vacillates about quitting every Monday.", "contexts": ["work", "emotions"]}], "usageTip": "Use it for going back and forth between choices without settling.", "tags": ["emotions", "work", "casual"]}
+{"word": "burgeon", "keep": true, "examples": [{"text": "Her little baking business has burgeoned since the farmers market.", "contexts": ["food", "money"]}, {"text": "The town's music scene is burgeoning.", "contexts": ["entertainment", "arts"]}, {"text": "Weeds burgeon in the garden the moment I go on vacation.", "contexts": ["nature", "home"]}], "usageTip": "Use it for something growing quickly and thriving; 'burgeoning' is the most common form.", "tags": ["money", "nature", "formal"]}
+{"word": "imprudently", "keep": true, "examples": [{"text": "I imprudently bought concert tickets before checking my bank balance.", "contexts": ["money", "entertainment"]}, {"text": "He imprudently told his boss what he thought of the plan.", "contexts": ["work"]}, {"text": "We imprudently hiked without enough water.", "contexts": ["travel", "nature"]}], "usageTip": "Use it for acting unwisely without thinking about consequences.", "tags": ["money", "everyday", "formal"]}
+{"word": "convulsively", "keep": false}
+{"word": "extemporaneously", "keep": true, "examples": [{"text": "His notes blew away, so he had to talk extemporaneously.", "contexts": ["work", "communication"]}, {"text": "She can talk extemporaneously about any band you name.", "contexts": ["entertainment"]}, {"text": "Asking the best man to toast extemporaneously was a risky move.", "contexts": ["family", "social"]}], "usageTip": "Use it for speaking without preparation or notes.", "tags": ["communication", "work", "formal"]}
+{"word": "unswervingly", "keep": true, "examples": [{"text": "She's been unswervingly loyal to that coffee shop for ten years.", "contexts": ["food", "shopping"]}, {"text": "He worked unswervingly toward his pilot's license.", "contexts": ["work", "travel"]}, {"text": "Our dog is unswervingly devoted to whoever holds the treat bag.", "contexts": ["home", "nature"]}], "usageTip": "Use it for loyalty or focus that never wavers.", "tags": ["relationships", "emotions", "formal"]}
+{"word": "sideway", "keep": false}
+{"word": "amateurishly", "keep": true, "examples": [{"text": "The website was amateurishly designed.", "contexts": ["tech", "work"]}, {"text": "I painted the bathroom amateurishly, and it shows.", "contexts": ["home", "arts"]}, {"text": "The play was amateurishly staged but charming.", "contexts": ["entertainment", "arts"]}], "usageTip": "Use it for doing something in a clumsy, unskilled way.", "tags": ["work", "arts", "casual"]}
+{"word": "amorously", "keep": false}
+{"word": "antagonistically", "keep": false}
+{"word": "apathetically", "keep": false}
+{"word": "autocratically", "keep": false}
+{"word": "balefully", "keep": true, "examples": [{"text": "The cat stared balefully at the new puppy.", "contexts": ["home", "nature"]}, {"text": "He looked balefully at the parking ticket.", "contexts": ["travel", "law"]}, {"text": "My teenager glared balefully when I said no phones at dinner.", "contexts": ["family", "tech"]}], "usageTip": "Use it for looking at someone with menace or deep displeasure.", "tags": ["emotions", "written"]}
+{"word": "bewitchingly", "keep": false}
+{"word": "blasphemously", "keep": false}
+{"word": "buoyantly", "keep": false}
+{"word": "conically", "keep": false}
+{"word": "contagiously", "keep": false}
+{"word": "contradictorily", "keep": false}
+{"word": "overexpose", "keep": true, "examples": [{"text": "I overexposed half my vacation photos.", "contexts": ["travel", "arts"]}, {"text": "The singer got overexposed after appearing on every talk show.", "contexts": ["entertainment"]}, {"text": "Kids get overexposed to ads on those apps.", "contexts": ["tech", "family"]}], "usageTip": "Use it for too much light on a photo, or for someone seen in public so much that people tire of them.", "tags": ["tech", "entertainment", "arts", "casual"], "definition": "expose too much, to light in a photo or to public attention"}
+{"word": "overpopulate", "keep": false}
+{"word": "prorogue", "keep": false}
+{"word": "denature", "keep": false}
+{"word": "disembowel", "keep": false}
+{"word": "destress", "keep": false}
+{"word": "liquify", "keep": false}
+{"word": "acclimatise", "keep": false}
+{"word": "digitise", "keep": false}
+{"word": "commercialise", "keep": false}
+{"word": "encamp", "keep": true, "examples": [{"text": "We encamped by the lake for the weekend.", "contexts": ["nature", "travel"]}, {"text": "Fans encamped outside the store before the launch.", "contexts": ["shopping", "tech"]}, {"text": "My in-laws encamped in our living room for two weeks.", "contexts": ["family", "home"]}], "usageTip": "Use it for setting up a camp, or settling in somewhere as if camping.", "tags": ["travel", "nature", "formal"]}
+{"word": "stupefy", "keep": true, "examples": [{"text": "The price of concert tickets stupefied me.", "contexts": ["entertainment", "money"]}, {"text": "Three hours of meetings stupefy me every Monday.", "contexts": ["work"]}, {"text": "We were stupefied by how fast she solved the cube.", "contexts": ["entertainment", "family"]}], "usageTip": "Use it for astonishing someone so much they can't think, or for dulling the mind; 'stupefied' is common.", "tags": ["emotions", "casual"]}
+{"word": "burble", "keep": true, "examples": [{"text": "The little fountain burbles all night on the patio.", "contexts": ["home", "nature"]}, {"text": "He burbled on about his new bike for an hour.", "contexts": ["communication", "sports"]}, {"text": "A stream burbled past our campsite.", "contexts": ["nature", "travel"]}], "usageTip": "Use it for water making a soft bubbling sound, or someone talking on happily.", "tags": ["communication", "nature", "casual"], "definition": "make a soft bubbling sound, or chatter on happily"}
+{"word": "requite", "keep": true, "examples": [{"text": "He never requited her affection, which made the trip awkward.", "contexts": ["relationships", "travel"]}, {"text": "I'll requite your help when you move next year.", "contexts": ["home", "family"]}, {"text": "Her kindness was requited when the neighbors fed her cat.", "contexts": ["home", "social"]}], "usageTip": "Use it for returning a feeling or favor; usually seen as 'unrequited love'.", "tags": ["relationships", "emotions", "formal"]}
+{"word": "vouchsafe", "keep": true, "examples": [{"text": "My teenager vouchsafed one word about her day: 'fine'.", "contexts": ["family", "school"]}, {"text": "The waiter finally vouchsafed us a glance.", "contexts": ["food", "social"]}, {"text": "The landlord vouchsafed no explanation for the rent hike.", "contexts": ["home", "money"]}], "usageTip": "Use it for giving something, often information, grudgingly or as a favor; a lofty, often ironic word.", "tags": ["communication", "formal"]}
+{"word": "embroil", "keep": true, "examples": [{"text": "I don't want to get embroiled in their family feud.", "contexts": ["family", "relationships"]}, {"text": "The company is embroiled in a lawsuit over its logo.", "contexts": ["work", "law"]}, {"text": "Don't embroil me in your fight with the neighbors.", "contexts": ["home", "social"]}], "usageTip": "Use it for dragging someone into an argument or messy situation.", "tags": ["relationships", "social", "formal"]}
+{"word": "anneal", "keep": false}
+{"word": "seclude", "keep": true, "examples": [{"text": "She secludes herself in the attic to write.", "contexts": ["home", "arts"]}, {"text": "He's been secluding himself since the breakup.", "contexts": ["relationships", "emotions"]}, {"text": "I secluded myself in the library to finish my thesis.", "contexts": ["school"]}], "usageTip": "Use it for shutting yourself or someone away from others; 'secluded' is the common form.", "tags": ["home", "emotions", "formal"]}
+{"word": "arrogate", "keep": true, "examples": [{"text": "The committee arrogated the power to approve every purchase.", "contexts": ["work", "money"]}, {"text": "He arrogated the best desk without asking anyone.", "contexts": ["work"]}, {"text": "My brother arrogates the remote the minute he walks in.", "contexts": ["family", "entertainment"]}], "usageTip": "Use it for claiming or seizing something you have no right to.", "tags": ["politics", "work", "formal"]}
+{"word": "furl", "keep": true, "examples": [{"text": "Furl the umbrella before you get in the car.", "contexts": ["weather", "travel"]}, {"text": "We furled the sails when the wind picked up.", "contexts": ["sports", "nature"]}, {"text": "The flags were furled after the ceremony.", "contexts": ["politics"]}], "usageTip": "Use it for rolling up a flag, sail or umbrella neatly.", "tags": ["travel", "everyday", "casual"]}
+{"word": "politicise", "keep": false}
+{"word": "transfuse", "keep": false}
+{"word": "acidify", "keep": false}
+{"word": "redeposit", "keep": false}
+{"word": "epitomise", "keep": false}
+{"word": "bedazzle", "keep": true, "examples": [{"text": "The magician bedazzled the kids at the party.", "contexts": ["entertainment", "family"]}, {"text": "She was bedazzled by the city lights on her first trip to New York.", "contexts": ["travel"]}, {"text": "Don't let the fancy menu bedazzle you, the food is average.", "contexts": ["food"]}], "usageTip": "Use it for dazzling or impressing someone a lot; also, jokingly, for decorating with rhinestones.", "tags": ["emotions", "entertainment", "casual"], "definition": "impress or dazzle someone greatly"}
+{"word": "illumine", "keep": false}
+{"word": "purvey", "keep": true, "examples": [{"text": "That stall purveys the best tacos in town.", "contexts": ["food", "shopping"]}, {"text": "The website purveys gossip about celebrities.", "contexts": ["entertainment", "tech"]}, {"text": "My uncle purveys questionable advice at every barbecue.", "contexts": ["family", "food"]}], "usageTip": "Use it for supplying or selling goods, or spreading ideas; 'purveyor' is common in shop names.", "tags": ["shopping", "work", "formal"], "definition": "supply or sell goods, or spread ideas"}
+{"word": "disestablish", "keep": false}
+{"word": "economise", "keep": false}
+{"word": "gawp", "keep": true, "examples": [{"text": "Stop gawping at the celebrity and get your coffee.", "contexts": ["food", "entertainment"]}, {"text": "Tourists gawped at the giant cake in the window.", "contexts": ["travel", "food"]}, {"text": "Everyone gawped when he showed up in a tuxedo.", "contexts": ["social"]}], "usageTip": "Use it for staring openly in amazement; a British-sounding word close to 'gawk'.", "tags": ["social", "casual"]}
+{"word": "misperceive", "keep": true, "examples": [{"text": "I misperceived her silence as anger.", "contexts": ["relationships", "emotions"]}, {"text": "Many people misperceive how much they spend on coffee.", "contexts": ["money", "food"]}, {"text": "Don't misperceive his shyness as rudeness.", "contexts": ["social"]}], "usageTip": "Use it for seeing or understanding something wrongly.", "tags": ["emotions", "communication", "formal"]}
+{"word": "nucleate", "keep": false}
+{"word": "dramatise", "keep": false}
+{"word": "mottle", "keep": true, "examples": [{"text": "Cold weather mottles my hands purple.", "contexts": ["weather", "body"]}, {"text": "Sunlight through the trees mottled the path.", "contexts": ["nature"]}, {"text": "The painter mottled the wall to look like old stone.", "contexts": ["arts", "home"]}], "usageTip": "Use it for marking something with blotches of different colors; 'mottled' is common.", "tags": ["nature", "arts", "written"]}
+{"word": "fictionalize", "keep": true, "examples": [{"text": "The movie fictionalizes her childhood quite a lot.", "contexts": ["entertainment", "family"]}, {"text": "I fictionalized my roommates for my writing class.", "contexts": ["school", "arts"]}, {"text": "They fictionalized the names so nobody would sue.", "contexts": ["law", "arts"]}], "usageTip": "Use it for turning real events into a story, changing details along the way.", "tags": ["arts", "entertainment", "casual"]}
+{"word": "mythologize", "keep": true, "examples": [{"text": "Fans mythologize that first tour as if it were perfect.", "contexts": ["entertainment"]}, {"text": "My dad mythologizes his high school football days.", "contexts": ["family", "sports"]}, {"text": "We tend to mythologize the good old days.", "contexts": ["time", "social"]}], "usageTip": "Use it for turning a person or event into a legend, making it grander than it was.", "tags": ["arts", "communication", "formal"]}
+{"word": "judder", "keep": true, "examples": [{"text": "The washing machine juddered across the floor.", "contexts": ["home"]}, {"text": "The train juddered to a stop between stations.", "contexts": ["travel"]}, {"text": "The video juddered every time I scrolled.", "contexts": ["tech"]}], "usageTip": "Use it for shaking or vibrating violently and jerkily; common in British English.", "tags": ["travel", "tech", "casual"]}
+{"word": "barnstorm", "keep": true, "examples": [{"text": "The candidate barnstormed through ten states in a week.", "contexts": ["politics", "travel"]}, {"text": "The band barnstormed small towns all summer.", "contexts": ["entertainment", "travel"]}, {"text": "Our coach barnstormed local schools to recruit players.", "contexts": ["sports", "school"]}], "usageTip": "Use it for touring many places quickly to campaign or perform.", "tags": ["politics", "travel", "formal"], "definition": "travel around giving speeches or performances"}
+{"word": "steepen", "keep": true, "examples": [{"text": "The trail steepens after the second bridge, so pace yourself.", "contexts": ["nature", "sports"]}, {"text": "Prices steepened sharply after the holidays.", "contexts": ["money", "shopping"]}, {"text": "My driveway steepens right where it ices over.", "contexts": ["home", "weather"]}], "usageTip": "Use it for a slope or climb getting steeper, or a rise getting sharper.", "tags": ["nature", "travel", "casual"]}
+{"word": "uncurl", "keep": true, "examples": [{"text": "The cat uncurled and stretched when I opened the can.", "contexts": ["home", "nature"]}, {"text": "I uncurled from the couch to answer the door.", "contexts": ["home"]}, {"text": "The leaves uncurl as soon as you water them.", "contexts": ["nature"]}], "usageTip": "Use it for straightening out from a curled position.", "tags": ["body", "everyday", "casual"]}
+{"word": "deglaze", "keep": true, "examples": [{"text": "Deglaze the pan with a splash of wine.", "contexts": ["food"]}, {"text": "I always forget to deglaze, and the best flavor stays stuck.", "contexts": ["food", "home"]}, {"text": "He deglazed the skillet with stock and made gravy.", "contexts": ["food", "family"]}], "usageTip": "Use it for pouring liquid into a hot pan to loosen the browned bits for a sauce.", "tags": ["food", "casual"]}
+{"word": "flitter", "keep": true, "examples": [{"text": "Moths flittered around the porch light.", "contexts": ["nature", "home"]}, {"text": "She flittered from guest to guest at the party.", "contexts": ["social"]}, {"text": "My attention flitters when I'm tired.", "contexts": ["emotions", "work"]}], "usageTip": "Use it for darting lightly back and forth, like a moth or a restless person.", "tags": ["nature", "everyday", "casual"]}
+{"word": "conceptualise", "keep": false}
+{"word": "uprise", "keep": false}
+{"word": "molder", "keep": true, "examples": [{"text": "Old furniture molders in my grandparents' barn.", "contexts": ["home", "family"]}, {"text": "The plans moldered in a drawer for years.", "contexts": ["work"]}, {"text": "Leaves molder under the snow until spring.", "contexts": ["nature", "weather"]}], "usageTip": "Use it for something slowly rotting or crumbling from neglect.", "tags": ["home", "nature", "written"], "definition": "slowly rot or decay through neglect"}
+{"word": "cavort", "keep": true, "examples": [{"text": "The kids cavorted in the sprinkler all afternoon.", "contexts": ["family", "weather"]}, {"text": "Lambs cavorting in the field made our drive.", "contexts": ["nature", "travel"]}, {"text": "Photos of him cavorting on a yacht were all over the news.", "contexts": ["entertainment"]}], "usageTip": "Use it for leaping and playing around noisily, often with a hint of silliness.", "tags": ["entertainment", "social", "casual"]}
+{"word": "jaywalk", "keep": true, "examples": [{"text": "I got a ticket for jaywalking downtown.", "contexts": ["law", "travel"]}, {"text": "Don't jaywalk with the kids, use the crosswalk.", "contexts": ["family", "travel"]}, {"text": "Everyone jaywalks in that city.", "contexts": ["travel", "everyday"]}], "usageTip": "Use it for crossing the street illegally or carelessly, away from a crosswalk or against the light.", "tags": ["travel", "law", "casual"], "definition": "cross a street carelessly or away from a proper crossing"}
+{"word": "halloo", "keep": false}
+{"word": "genuflect", "keep": true, "examples": [{"text": "He genuflected before the altar.", "contexts": ["arts", "social"]}, {"text": "Politicians genuflect to big donors.", "contexts": ["politics", "money"]}, {"text": "I won't genuflect to the boss just to get a promotion.", "contexts": ["work"]}], "usageTip": "Use it for kneeling in respect, or for acting too respectful toward someone powerful.", "tags": ["social", "politics", "formal"], "definition": "bend the knee in respect, or act too humbly toward someone powerful"}
+{"word": "debilitate", "keep": true, "examples": [{"text": "The flu debilitated me for two weeks.", "contexts": ["health"]}, {"text": "The strike debilitated the city's transit system.", "contexts": ["travel", "work"]}, {"text": "Back pain can debilitate you more than people realize.", "contexts": ["body", "health"]}], "usageTip": "Use it for making someone or something very weak; 'debilitating' is the most common form.", "tags": ["health", "body", "formal"]}
+{"word": "sightsee", "keep": true, "examples": [{"text": "We only had one day to sightsee in Rome.", "contexts": ["travel"]}, {"text": "I'd rather sit in a café than sightsee all day.", "contexts": ["food", "travel"]}, {"text": "My parents sightsee from a tour bus with headphones.", "contexts": ["family", "travel"]}], "usageTip": "Use it for touring the famous sights of a place; 'sightseeing' is the usual form.", "tags": ["travel", "casual"]}
+{"word": "demobilize", "keep": false}
+{"word": "thieve", "keep": false}
+{"word": "extirpate", "keep": true, "examples": [{"text": "We tried to extirpate the weeds, but they came back.", "contexts": ["nature", "home"]}, {"text": "The new manager wants to extirpate bad habits from the team.", "contexts": ["work"]}, {"text": "The campaign aims to extirpate corruption in city hall.", "contexts": ["politics", "law"]}], "usageTip": "Use it for wiping something out completely, roots and all.", "tags": ["nature", "politics", "formal"]}
+{"word": "metabolise", "keep": false}
+{"word": "vocalise", "keep": false}
+{"word": "deplane", "keep": true, "examples": [{"text": "We waited forty minutes to deplane.", "contexts": ["travel"]}, {"text": "Please deplane from the front door only.", "contexts": ["travel", "communication"]}, {"text": "The kids deplaned and ran straight to the bathrooms.", "contexts": ["family", "travel"]}], "usageTip": "Use it for getting off a plane; mostly airline-speak, often used jokingly.", "tags": ["travel", "formal"]}
+{"word": "rase", "keep": false}
+{"word": "piddle", "keep": false}
+{"word": "enfeeble", "keep": false}
+{"word": "gestate", "keep": true, "examples": [{"text": "I let the idea gestate for a month before I pitched it.", "contexts": ["work"]}, {"text": "Her novel gestated for ten years.", "contexts": ["arts"]}, {"text": "Let the plan gestate over the weekend.", "contexts": ["time"]}], "usageTip": "Use it for letting an idea develop slowly in your mind before it's ready.", "tags": ["arts", "work", "formal"], "definition": "let an idea or plan develop slowly"}
+{"word": "microcopy", "keep": false}
+{"word": "lambast", "keep": false}
+{"word": "lour", "keep": false}
+{"word": "immobilise", "keep": false}
+{"word": "souse", "keep": false}
+{"word": "concatenate", "keep": false}
+{"word": "circumscribe", "keep": true, "examples": [{"text": "The new rules circumscribe what we can post online.", "contexts": ["tech", "law"]}, {"text": "My budget circumscribes my vacation options.", "contexts": ["money", "travel"]}, {"text": "The old manager kept her job tightly circumscribed.", "contexts": ["work"]}], "usageTip": "Use it for limiting what someone can do; usually in the passive, 'circumscribed by'.", "tags": ["law", "work", "formal"], "definition": "restrict or set limits on"}
+{"word": "intersperse", "keep": true, "examples": [{"text": "She intersperses her lectures with funny videos.", "contexts": ["school", "tech"]}, {"text": "The playlist intersperses old hits with new songs.", "contexts": ["entertainment"]}, {"text": "The garden intersperses herbs between the roses.", "contexts": ["nature", "home"]}], "usageTip": "Use it for scattering things among others, like jokes in a speech.", "tags": ["communication", "arts", "formal"]}
+{"word": "lambaste", "keep": true, "examples": [{"text": "The critics lambasted the new movie.", "contexts": ["entertainment"]}, {"text": "My coach lambasted us at halftime.", "contexts": ["sports"]}, {"text": "Customers lambasted the airline on social media.", "contexts": ["travel", "tech"]}], "usageTip": "Use it for criticizing someone harshly and angrily.", "tags": ["communication", "work", "formal"], "definition": "criticize harshly and angrily"}
+{"word": "carjack", "keep": false}
+{"word": "respire", "keep": false}
+{"word": "geminate", "keep": false}
+{"word": "anesthetize", "keep": false}
+{"word": "infix", "keep": false}
+{"word": "palpate", "keep": false}
+{"word": "glower", "keep": true, "examples": [{"text": "She glowered at me when I took the last slice.", "contexts": ["food", "family"]}, {"text": "The coach glowered from the sideline.", "contexts": ["sports"]}, {"text": "Don't glower, it was just a joke.", "contexts": ["social"]}], "usageTip": "Use it for staring at someone angrily or sullenly.", "tags": ["emotions", "communication", "casual"]}
+{"word": "asphyxiate", "keep": false}
+{"word": "emboss", "keep": true, "examples": [{"text": "We embossed our initials on the wedding invitations.", "contexts": ["relationships", "arts"]}, {"text": "They'll emboss your name on the wallet for free.", "contexts": ["shopping"]}, {"text": "The book cover has an embossed gold title.", "contexts": ["arts"]}], "usageTip": "Use it for pressing a raised design into paper, leather or metal.", "tags": ["arts", "shopping", "casual"]}
+{"word": "rubberstamp", "keep": false}
+{"word": "chequer", "keep": false}
+{"word": "skive", "keep": false}
+{"word": "strew", "keep": false}
+{"word": "tweeze", "keep": false}
+{"word": "swelter", "keep": true, "examples": [{"text": "We sweltered on the bus with no air conditioning.", "contexts": ["travel", "weather"]}, {"text": "The office sweltered all week.", "contexts": ["work", "weather"]}, {"text": "Tourists sweltered in the long line for the museum.", "contexts": ["travel"]}], "usageTip": "Use it for being uncomfortably hot; 'sweltering' is the most common form.", "tags": ["weather", "casual"]}
+{"word": "interpenetrate", "keep": false}
+{"word": "outspan", "keep": false}
+{"word": "rebind", "keep": false}
+{"word": "roughen", "keep": true, "examples": [{"text": "Gardening without gloves has roughened my hands.", "contexts": ["body", "nature"]}, {"text": "Roughen the wood with sandpaper before you paint.", "contexts": ["home", "arts"]}, {"text": "Cold wind roughens my lips every winter.", "contexts": ["weather", "health"]}], "usageTip": "Use it for making something rough, like skin in winter or a surface before gluing.", "tags": ["body", "everyday", "casual"]}
+{"word": "shrinkwrap", "keep": false}
+{"word": "stonewash", "keep": false}
+{"word": "unclasp", "keep": false}
+{"word": "sanitise", "keep": false}
+{"word": "colly", "keep": false}
+{"word": "refashion", "keep": true, "examples": [{"text": "She refashioned her old prom dress into a skirt.", "contexts": ["shopping", "arts"]}, {"text": "We refashioned the garage into a home gym.", "contexts": ["home", "sports"]}, {"text": "The band refashioned their sound for the new album.", "contexts": ["entertainment"]}], "usageTip": "Use it for remaking something into a new form or style.", "tags": ["arts", "shopping", "casual"], "definition": "remake into a new form or style"}
+{"word": "unbend", "keep": true, "examples": [{"text": "The strict teacher unbends a little at the end-of-year party.", "contexts": ["school", "social"]}, {"text": "I unbent the paperclip to reset the router.", "contexts": ["tech"]}, {"text": "Even Grandpa unbent and danced at the wedding.", "contexts": ["family", "relationships"]}], "usageTip": "Use it for relaxing and becoming less stiff or formal, or for straightening something.", "tags": ["emotions", "social", "casual"], "definition": "straighten out; also, relax and become less stiff or formal"}
+{"word": "pule", "keep": false}
+{"word": "chuff", "keep": false}
+{"word": "convalesce", "keep": true, "examples": [{"text": "She's convalescing at her mom's after surgery.", "contexts": ["health", "family"]}, {"text": "He convalesced by binge-watching every season of the show.", "contexts": ["entertainment", "health"]}, {"text": "They sent him to the coast to convalesce.", "contexts": ["travel", "health"]}], "usageTip": "Use it for resting and recovering after an illness or operation.", "tags": ["health", "formal"]}
+{"word": "intubate", "keep": false}
+{"word": "vandalise", "keep": false}
+{"word": "encumber", "keep": true, "examples": [{"text": "We were encumbered with suitcases on the subway.", "contexts": ["travel"]}, {"text": "Don't encumber yourself with a huge loan.", "contexts": ["money"]}, {"text": "The new rules encumber small businesses.", "contexts": ["work", "law"]}], "usageTip": "Use it for weighing someone down with burdens, debt or baggage.", "tags": ["money", "travel", "formal"]}
+{"word": "reabsorb", "keep": false}
+{"word": "remold", "keep": false}
+{"word": "resect", "keep": false}
+{"word": "cranch", "keep": false}
+{"word": "hypnotise", "keep": false}
+{"word": "enmesh", "keep": true, "examples": [{"text": "I got enmeshed in my friends' drama.", "contexts": ["social"]}, {"text": "The company is enmeshed in legal battles.", "contexts": ["work", "law"]}, {"text": "Don't get enmeshed in that group chat argument.", "contexts": ["tech"]}], "usageTip": "Use it for getting tangled up in a situation that's hard to escape.", "tags": ["relationships", "law", "formal"]}
+{"word": "unhitch", "keep": false}
+{"word": "unknot", "keep": false}
+{"word": "unlace", "keep": false}
+{"word": "calk", "keep": false}
+{"word": "whap", "keep": false}
+{"word": "abrade", "keep": true, "examples": [{"text": "The rope abraded my hands.", "contexts": ["body", "sports"]}, {"text": "Sand will abrade the paint on the car.", "contexts": ["travel"]}, {"text": "The new shoes abraded my heel.", "contexts": ["shopping", "body"]}], "usageTip": "Use it for scraping or wearing away a surface by rubbing.", "tags": ["body", "science", "formal"]}
+{"word": "knap", "keep": false}
+{"word": "roughcast", "keep": false}

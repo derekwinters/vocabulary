@@ -42,9 +42,12 @@ the day is drawn from the levels around the learner's placement.
 ## Choosing words within a level
 
 Each level has thousands of possible words, and every level publishes at least
-150 (WORD-005). The hard levels are being grown to about 300 published words
-each, a few levels at a time: levels 4 to 7 now publish 307, 304, 293 and 297,
-and levels 8 to 11 publish 305, 307, 297 and 302.
+150 (WORD-005). The hard levels have been grown to about 300 published words
+each, a few levels at a time: levels 4 to 7 publish 307, 304, 293 and 297,
+levels 8 to 11 publish 305, 307, 297 and 302, and levels 12 to 15 publish 304,
+302, 298 and 274. Levels 14 and 15 offer writers every word in their band, and
+most of the rarest words are technical, archaic or spelling variants, so level
+15 stops short of 300 rather than publish unsuitable words.
 The generator ranks them by
 conversational usefulness (adjectives, verbs, adverbs and abstract nouns score
 higher than plant, animal or chemical names) and reserves a mix of parts of
@@ -83,7 +86,7 @@ is rare in print, yet anyone who knows *heart* and *dis-* can work it out. So
 A demoted word keeps its Zipf value and carries `frequencyLevel`, the level
 that value alone gives, so the band check (WORD-004) still holds: it is one to
 four levels above `level` (fewer than two only where level 1 stops it). About
-560 published words are demoted, for example *dishearten* and *fearfulness*
+610 published words are demoted, for example *dishearten* and *fearfulness*
 (12 → 8), *cheerless* and *filthiness* (12 → 10) and *unexciting* (10 → 6).
 Rare words with no common base, such as *finagle* and *obsequious*, keep their
 level.

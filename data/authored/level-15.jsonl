@@ -668,3 +668,963 @@
 {"word": "pusillanimity", "keep": true, "examples": [{"text": "Skipping the karaoke because I was scared? Pure pusillanimity on my part.", "contexts": ["social", "entertainment"]}, {"text": "My pusillanimity kept me from asking for a raise again this year.", "contexts": ["work", "money"]}, {"text": "He blamed his pusillanimity for never texting her back.", "contexts": ["relationships"]}], "usageTip": "Use it, often self-mockingly, for a lack of nerve; it is a grand way of saying 'being a wimp'.", "tags": ["emotions", "written"]}
 {"word": "sprightliness", "keep": true, "examples": [{"text": "Grandpa's sprightliness at ninety puts the rest of us to shame.", "contexts": ["family", "health"]}, {"text": "The puppy's sprightliness wore out the kids before lunch.", "contexts": ["home"]}, {"text": "I love the sprightliness of that little café band on Sundays.", "contexts": ["entertainment", "food"]}], "usageTip": "Use it for lively, bouncy energy, especially in someone you would not expect it from.", "tags": ["emotions", "health", "written"]}
 {"word": "tawdriness", "keep": true, "examples": [{"text": "The tawdriness of that casino lobby, all fake gold and neon, was kind of fun.", "contexts": ["travel", "entertainment"]}, {"text": "She hated the tawdriness of the party decorations from the dollar store.", "contexts": ["shopping", "social"]}, {"text": "There's a certain tawdriness to reality shows that I secretly enjoy.", "contexts": ["entertainment"]}], "usageTip": "Use it for cheap, flashy showiness; it is harsher than 'tacky' and suggests something a bit sleazy.", "tags": ["arts", "shopping", "written"]}
+{"word": "vacuolation", "keep": false}
+{"word": "allergology", "keep": false}
+{"word": "antiphony", "keep": false}
+{"word": "farandole", "keep": false}
+{"word": "palaeobotany", "keep": false}
+{"word": "raillery", "keep": true, "examples": [{"text": "The raillery at our poker night is half the fun.", "contexts": ["social", "entertainment"]}, {"text": "Their raillery over breakfast made the kids giggle.", "contexts": ["family", "food"]}, {"text": "She took the office raillery about her new haircut in stride.", "contexts": ["work", "body"]}], "usageTip": "Use it for good-natured teasing and banter between friends.", "tags": ["communication", "social", "formal"]}
+{"word": "serigraphy", "keep": false}
+{"word": "syllabification", "keep": false}
+{"word": "abreaction", "keep": false}
+{"word": "amebiasis", "keep": false}
+{"word": "decortication", "keep": false}
+{"word": "dextrocardia", "keep": false}
+{"word": "dyscrasia", "keep": false}
+{"word": "elusion", "keep": false}
+{"word": "etymon", "keep": false}
+{"word": "helminthiasis", "keep": false}
+{"word": "ideograph", "keep": false}
+{"word": "improvidence", "keep": true, "examples": [{"text": "His improvidence left him broke by the end of each month.", "contexts": ["money"]}, {"text": "Our improvidence with firewood meant a cold February.", "contexts": ["home", "weather"]}, {"text": "The team's improvidence with timeouts cost them the game.", "contexts": ["sports"]}], "usageTip": "Use it for careless failure to plan or save for the future.", "tags": ["money", "formal"]}
+{"word": "nonmoving", "keep": false}
+{"word": "penult", "keep": false}
+{"word": "protozoology", "keep": false}
+{"word": "rectorate", "keep": false}
+{"word": "teetotaling", "keep": false}
+{"word": "vacuolization", "keep": false}
+{"word": "volubility", "keep": true, "examples": [{"text": "Her volubility on the phone keeps me on for an hour.", "contexts": ["communication", "family"]}, {"text": "The tour guide's volubility was charming at first.", "contexts": ["travel"]}, {"text": "Coffee brings out his volubility.", "contexts": ["food"]}], "usageTip": "Use it for talking fluently and at great length.", "tags": ["communication", "formal"]}
+{"word": "vulgarization", "keep": true, "examples": [{"text": "Fans complained about the vulgarization of the classic novel in the movie.", "contexts": ["arts", "entertainment"]}, {"text": "The vulgarization of the old neighborhood upset residents.", "contexts": ["home"]}, {"text": "Critics blamed social media for the vulgarization of debate.", "contexts": ["tech", "politics"]}], "usageTip": "Use it for making something cheaper, coarser or less refined.", "tags": ["arts", "formal"]}
+{"word": "atony", "keep": false}
+{"word": "chrestomathy", "keep": false}
+{"word": "externalisation", "keep": false}
+{"word": "forswearing", "keep": false}
+{"word": "jollification", "keep": true, "examples": [{"text": "The office jollification went on past midnight.", "contexts": ["work", "social"]}, {"text": "There was much jollification when the team won.", "contexts": ["sports"]}, {"text": "Grandma's ninetieth was a proper jollification.", "contexts": ["family"]}], "usageTip": "Use it, playfully, for a merry celebration.", "tags": ["social", "entertainment", "casual"]}
+{"word": "katharsis", "keep": false}
+{"word": "kelter", "keep": false}
+{"word": "loquacity", "keep": true, "examples": [{"text": "The barber's loquacity is part of the service.", "contexts": ["shopping", "body"]}, {"text": "My seatmate's loquacity made the flight feel longer.", "contexts": ["travel"]}, {"text": "His loquacity at meetings drives us mad.", "contexts": ["work"]}], "usageTip": "Use it for the habit of talking a lot.", "tags": ["communication", "formal"]}
+{"word": "myelography", "keep": false}
+{"word": "nescience", "keep": true, "examples": [{"text": "My nescience about cars is total.", "contexts": ["travel"]}, {"text": "Forgive my nescience about opera.", "contexts": ["arts"]}, {"text": "His nescience about history surprised the teacher.", "contexts": ["school"]}], "usageTip": "Use it as a rare, formal word for lack of knowledge.", "tags": ["school", "formal"]}
+{"word": "nonfeasance", "keep": false}
+{"word": "nonparticipation", "keep": true, "examples": [{"text": "Her nonparticipation in the group chat was noticed.", "contexts": ["tech", "social"]}, {"text": "Nonparticipation in sports is common in teens.", "contexts": ["sports"]}, {"text": "The boycott was a protest by nonparticipation.", "contexts": ["politics"]}], "usageTip": "Use it for not taking part.", "tags": ["social", "formal"]}
+{"word": "osteoma", "keep": false}
+{"word": "otoplasty", "keep": false}
+{"word": "perspicuity", "keep": true, "examples": [{"text": "The manual's perspicuity saved me an hour.", "contexts": ["tech"]}, {"text": "I admire the perspicuity of her lectures.", "contexts": ["school"]}, {"text": "The contract lacks perspicuity.", "contexts": ["law", "money"]}], "usageTip": "Use it for clearness of expression that makes something easy to understand.", "tags": ["communication", "formal"]}
+{"word": "puerility", "keep": true, "examples": [{"text": "The puerility of the group chat is exhausting.", "contexts": ["tech", "social"]}, {"text": "I was embarrassed by the puerility of the comedy.", "contexts": ["entertainment"]}, {"text": "Their puerility at the meeting annoyed the boss.", "contexts": ["work"]}], "usageTip": "Use it for silly, childish behavior in someone who should know better.", "tags": ["social", "formal"], "definition": "childish silliness"}
+{"word": "smirch", "keep": true, "examples": [{"text": "There's a smirch of soot on your cheek.", "contexts": ["home", "body"]}, {"text": "The scandal left a smirch on his record.", "contexts": ["politics", "work"]}, {"text": "I scrubbed the smirch off the white sofa.", "contexts": ["home"]}], "usageTip": "Use it for a stain, literal or on someone's good name; 'besmirch' is commoner.", "tags": ["social", "written"], "definition": "a dirty mark or stain, or a stain on someone's reputation"}
+{"word": "stigmatism", "keep": false}
+{"word": "adenopathy", "keep": false}
+{"word": "akinesia", "keep": false}
+{"word": "byplay", "keep": true, "examples": [{"text": "The byplay between the hosts is the best part of the show.", "contexts": ["entertainment"]}, {"text": "Their silent byplay across the dinner table made me laugh.", "contexts": ["food", "family"]}, {"text": "I missed the byplay on the bench during the game.", "contexts": ["sports"]}], "usageTip": "Use it for side action or banter going on alongside the main event.", "tags": ["entertainment", "social", "formal"], "definition": "side action or banter going on alongside the main event"}
+{"word": "carditis", "keep": false}
+{"word": "curvey", "keep": false}
+{"word": "downtick", "keep": true, "examples": [{"text": "There's been a downtick in sales.", "contexts": ["work", "money"]}, {"text": "The stock saw a downtick this morning.", "contexts": ["money"]}, {"text": "A downtick in temperature is coming.", "contexts": ["weather"]}], "usageTip": "Use it for a slight drop, originally in stock prices.", "tags": ["money", "work", "formal"]}
+{"word": "gustation", "keep": false}
+{"word": "highjacking", "keep": false}
+{"word": "hyperacidity", "keep": false}
+{"word": "inebriety", "keep": true, "examples": [{"text": "The best man's inebriety was obvious.", "contexts": ["relationships", "food"]}, {"text": "A state of mild inebriety set in by dessert.", "contexts": ["food"]}, {"text": "His inebriety got him kicked out of the bar.", "contexts": ["social"]}], "usageTip": "Use it as a formal, often humorous word for drunkenness.", "tags": ["food", "health", "formal"]}
+{"word": "inelasticity", "keep": false}
+{"word": "instauration", "keep": false}
+{"word": "putrescence", "keep": false}
+{"word": "romanticisation", "keep": false}
+{"word": "schematization", "keep": false}
+{"word": "sexcapade", "keep": false}
+{"word": "spiccato", "keep": false}
+{"word": "vulgarism", "keep": false}
+{"word": "abstemiousness", "keep": true, "examples": [{"text": "His abstemiousness at the buffet impressed me.", "contexts": ["food"]}, {"text": "She credits her health to abstemiousness.", "contexts": ["health"]}, {"text": "Abstemiousness is hard during the holidays.", "contexts": ["time", "food"]}], "usageTip": "Use it for moderation in eating and drinking.", "tags": ["food", "health", "formal"], "definition": "moderation in eating and drinking"}
+{"word": "acquittance", "keep": false}
+{"word": "canalisation", "keep": false}
+{"word": "fingerpointing", "keep": true, "examples": [{"text": "Let's skip the fingerpointing and fix the bug.", "contexts": ["work", "tech"]}, {"text": "The fingerpointing after the loss got ugly.", "contexts": ["sports"]}, {"text": "There was a lot of fingerpointing over who broke the vase.", "contexts": ["family", "home"]}], "usageTip": "Use it for blaming others instead of fixing a problem.", "tags": ["work", "communication", "casual"]}
+{"word": "haemoptysis", "keep": false}
+{"word": "myotomy", "keep": false}
+{"word": "palaeoclimatology", "keep": false}
+{"word": "pauperization", "keep": false}
+{"word": "pleuropneumonia", "keep": false}
+{"word": "pyretic", "keep": false}
+{"word": "travelog", "keep": false}
+{"word": "viscountcy", "keep": false}
+{"word": "complaisance", "keep": true, "examples": [{"text": "His complaisance makes him an easy roommate.", "contexts": ["home"]}, {"text": "She mistook my complaisance for agreement.", "contexts": ["relationships"]}, {"text": "The board's complaisance let the CEO do anything.", "contexts": ["work"]}], "usageTip": "Use it for a willingness to go along with others' wishes.", "tags": ["social", "formal"]}
+{"word": "fitspiration", "keep": false}
+{"word": "furunculosis", "keep": false}
+{"word": "kernicterus", "keep": false}
+{"word": "moue", "keep": true, "examples": [{"text": "She made a moue at the cold soup.", "contexts": ["food"]}, {"text": "He gave a moue when I mentioned Monday.", "contexts": ["work", "time"]}, {"text": "The toddler's moue meant no broccoli.", "contexts": ["family", "food"]}], "usageTip": "Use it for a little pout of disappointment or distaste.", "tags": ["emotions", "body", "written"]}
+{"word": "rubeola", "keep": false}
+{"word": "scantiness", "keep": true, "examples": [{"text": "The scantiness of the portions left us hungry.", "contexts": ["food"]}, {"text": "I complained about the scantiness of my raise.", "contexts": ["work", "money"]}, {"text": "The scantiness of the evidence surprised the jury.", "contexts": ["law"]}], "usageTip": "Use it for the quality of being too small or too little.", "tags": ["money", "food", "formal"]}
+{"word": "thraldom", "keep": false}
+{"word": "avaritia", "keep": false}
+{"word": "cicatrix", "keep": false}
+{"word": "malversation", "keep": false}
+{"word": "resplendence", "keep": true, "examples": [{"text": "The resplendence of the fall leaves stopped us in our tracks.", "contexts": ["nature"]}, {"text": "The bride's resplendence made her mother cry.", "contexts": ["relationships", "family"]}, {"text": "The palace's resplendence was worth the ticket.", "contexts": ["travel"]}], "usageTip": "Use it for dazzling, splendid beauty.", "tags": ["arts", "nature", "written"]}
+{"word": "sapid", "keep": false}
+{"word": "semibreve", "keep": false}
+{"word": "spondee", "keep": false}
+{"word": "surprisal", "keep": false}
+{"word": "adenoidectomy", "keep": false}
+{"word": "aerology", "keep": false}
+{"word": "alphanumerics", "keep": false}
+{"word": "ascendence", "keep": false}
+{"word": "brachydactyly", "keep": false}
+{"word": "chanoyu", "keep": false}
+{"word": "dermatophytosis", "keep": false}
+{"word": "encopresis", "keep": false}
+{"word": "episcleritis", "keep": false}
+{"word": "exotropia", "keep": false}
+{"word": "hemorrhoidectomy", "keep": false}
+{"word": "hypogammaglobulinemia", "keep": false}
+{"word": "metritis", "keep": false}
+{"word": "nonbeing", "keep": false}
+{"word": "oligospermia", "keep": false}
+{"word": "promptitude", "keep": true, "examples": [{"text": "I appreciate your promptitude in replying.", "contexts": ["work", "communication"]}, {"text": "The plumber came with impressive promptitude.", "contexts": ["home"]}, {"text": "Pay with promptitude and avoid late fees.", "contexts": ["money"]}], "usageTip": "Use it for doing things quickly and without delay.", "tags": ["work", "time", "formal"]}
+{"word": "supertonic", "keep": false}
+{"word": "talipes", "keep": false}
+{"word": "thanatopsis", "keep": false}
+{"word": "unpurified", "keep": false}
+{"word": "variolation", "keep": false}
+{"word": "melioration", "keep": true, "examples": [{"text": "The melioration of the trail took a year.", "contexts": ["nature"]}, {"text": "We saw some melioration in her health.", "contexts": ["health"]}, {"text": "The plan focuses on the melioration of schools.", "contexts": ["school", "politics"]}], "usageTip": "Use it for making things better; the opposite of 'deterioration'.", "tags": ["work", "formal"]}
+{"word": "delegacy", "keep": false}
+{"word": "autarchy", "keep": false}
+{"word": "foxhunt", "keep": true, "examples": [{"text": "The village banned its annual foxhunt.", "contexts": ["nature", "law"]}, {"text": "She painted the old foxhunt scene.", "contexts": ["arts"]}, {"text": "Foxhunt outfits are bright red.", "contexts": ["sports"]}], "usageTip": "Use it for a hunt on horseback with hounds chasing a fox.", "tags": ["sports", "nature", "formal"]}
+{"word": "rapaciousness", "keep": true, "examples": [{"text": "The rapaciousness of ticket resellers is shameless.", "contexts": ["entertainment", "money"]}, {"text": "The landlord's rapaciousness knows no limits.", "contexts": ["home"]}, {"text": "The company's rapaciousness hurt its reputation.", "contexts": ["work"]}], "usageTip": "Use it for greedy grabbing of money or things.", "tags": ["money", "formal"], "definition": "greed for money or possessions"}
+{"word": "asepsis", "keep": false}
+{"word": "unmalted", "keep": false}
+{"word": "cahoot", "keep": false}
+{"word": "cesarian", "keep": false}
+{"word": "quartan", "keep": false}
+{"word": "collotype", "keep": false}
+{"word": "thermotherapy", "keep": false}
+{"word": "autotomy", "keep": false}
+{"word": "hematemesis", "keep": false}
+{"word": "superficies", "keep": false}
+{"word": "thrombocytosis", "keep": false}
+{"word": "perinatology", "keep": false}
+{"word": "deconstructionism", "keep": false}
+{"word": "probabilism", "keep": false}
+{"word": "persiflage", "keep": true, "examples": [{"text": "Their witty persiflage kept the dinner lively.", "contexts": ["food", "social"]}, {"text": "The podcast is mostly persiflage.", "contexts": ["entertainment"]}, {"text": "Enough persiflage, let's get to work.", "contexts": ["work"]}], "usageTip": "Use it for light, playful mockery or banter.", "tags": ["communication", "social", "formal"]}
+{"word": "steatorrhea", "keep": false}
+{"word": "lues", "keep": false}
+{"word": "centile", "keep": false}
+{"word": "sawm", "keep": false}
+{"word": "plentitude", "keep": false}
+{"word": "tenesmus", "keep": false}
+{"word": "consubstantiation", "keep": false}
+{"word": "fantan", "keep": false}
+{"word": "speciously", "keep": true, "examples": [{"text": "He argued speciously that dessert counts as a vegetable.", "contexts": ["food", "family"]}, {"text": "The ad speciously claims the cream removes wrinkles.", "contexts": ["shopping", "health"]}, {"text": "She speciously blamed the traffic for her late report.", "contexts": ["work", "travel"]}], "usageTip": "Use it for arguing in a way that sounds right but is actually false.", "tags": ["communication", "formal"]}
+{"word": "munificently", "keep": false}
+{"word": "timorously", "keep": true, "examples": [{"text": "The puppy timorously approached the cat.", "contexts": ["home", "nature"]}, {"text": "She timorously raised her hand in class.", "contexts": ["school"]}, {"text": "He timorously asked for a refund.", "contexts": ["shopping", "money"]}], "usageTip": "Use it for doing something nervously and timidly.", "tags": ["emotions", "written"]}
+{"word": "winsomely", "keep": true, "examples": [{"text": "The toddler smiled winsomely at the waiter.", "contexts": ["food", "family"]}, {"text": "She asked winsomely for one more day off.", "contexts": ["work"]}, {"text": "The puppy begged winsomely for scraps.", "contexts": ["home", "nature"]}], "usageTip": "Use it for doing something in a sweet, charming way.", "tags": ["relationships", "written"]}
+{"word": "adjectivally", "keep": false}
+{"word": "extortionately", "keep": true, "examples": [{"text": "Stadium beer is extortionately priced.", "contexts": ["sports", "food"]}, {"text": "The hotel charged extortionately for Wi-Fi.", "contexts": ["travel", "tech"]}, {"text": "Rents are extortionately high downtown.", "contexts": ["home", "money"]}], "usageTip": "Use it for prices that are outrageously high.", "tags": ["money", "formal"]}
+{"word": "nephrosis", "keep": false}
+{"word": "obdurately", "keep": true, "examples": [{"text": "He obdurately refused to apologize.", "contexts": ["relationships"]}, {"text": "The cat obdurately ignored the new bed.", "contexts": ["home"]}, {"text": "The landlord obdurately kept our deposit.", "contexts": ["money"]}], "usageTip": "Use it for refusing stubbornly to change.", "tags": ["emotions", "formal"]}
+{"word": "perspicuously", "keep": false}
+{"word": "actinomycosis", "keep": false}
+{"word": "chirpily", "keep": true, "examples": [{"text": "She chirpily announced the meeting was moved to 7 a.m.", "contexts": ["work", "time"]}, {"text": "He chirpily greeted every customer.", "contexts": ["shopping"]}, {"text": "The kids chirpily sang the whole drive.", "contexts": ["travel", "family"]}], "usageTip": "Use it for doing something in a cheerful, perky way.", "tags": ["emotions", "casual"]}
+{"word": "evenhandedly", "keep": true, "examples": [{"text": "The teacher graded evenhandedly.", "contexts": ["school"]}, {"text": "Mom split the cake evenhandedly.", "contexts": ["family", "food"]}, {"text": "The referee called the game evenhandedly.", "contexts": ["sports"]}], "usageTip": "Use it for treating everyone fairly.", "tags": ["law", "formal"]}
+{"word": "hypercalcaemia", "keep": false}
+{"word": "tined", "keep": false}
+{"word": "volitionally", "keep": true, "examples": [{"text": "She left the job volitionally.", "contexts": ["work"]}, {"text": "He volitionally gave up sugar.", "contexts": ["food", "health"]}, {"text": "Nobody joins this club volitionally.", "contexts": ["social"]}], "usageTip": "Use it for doing something by your own choice.", "tags": ["emotions", "formal"]}
+{"word": "importunately", "keep": true, "examples": [{"text": "The dog stared importunately at my sandwich.", "contexts": ["food", "home"]}, {"text": "The kids begged importunately for ice cream.", "contexts": ["family"]}, {"text": "He importunately asked for a second chance.", "contexts": ["relationships"]}], "usageTip": "Use it for asking in a pleading, persistent way.", "tags": ["communication", "formal"]}
+{"word": "estranging", "keep": true, "examples": [{"text": "Moving abroad was estranging at first.", "contexts": ["travel"]}, {"text": "His constant work trips were estranging.", "contexts": ["relationships"]}, {"text": "Working from home for a year felt oddly estranging.", "contexts": ["work"]}], "usageTip": "Use it for something that makes you feel distant or alienated.", "tags": ["relationships", "formal"]}
+{"word": "burred", "keep": false}
+{"word": "calendered", "keep": false}
+{"word": "rimed", "keep": false}
+{"word": "ladened", "keep": false}
+{"word": "hiccough", "keep": false}
+{"word": "adverbially", "keep": false}
+{"word": "phonemically", "keep": false}
+{"word": "vagary", "keep": true, "examples": [{"text": "Thanks to that bus line's vagaries, I'm late twice a week.", "contexts": ["travel"]}, {"text": "One sudden vagary in the forecast and our picnic was rained out.", "contexts": ["weather", "food"]}, {"text": "I'm used to the vagaries of my old laptop.", "contexts": ["tech"]}], "usageTip": "Use it for an unpredictable change; usually plural, 'the vagaries of'.", "tags": ["weather", "time", "formal"]}
+{"word": "asterisked", "keep": false}
+{"word": "burled", "keep": false}
+{"word": "lxxx", "keep": false}
+{"word": "miaou", "keep": false}
+{"word": "bespoken", "keep": false}
+{"word": "caterwaul", "keep": true, "examples": [{"text": "The caterwaul of alley cats woke me.", "contexts": ["home", "nature"]}, {"text": "My brother's karaoke was a caterwaul.", "contexts": ["entertainment"]}, {"text": "The baby let out a caterwaul at the airport.", "contexts": ["family", "travel"]}], "usageTip": "Use it for a loud, ugly wailing noise.", "tags": ["home", "nature", "casual"], "definition": "a loud wailing or yowling noise"}
+{"word": "peripeteia", "keep": false}
+{"word": "fortuity", "keep": true, "examples": [{"text": "Meeting my wife was pure fortuity.", "contexts": ["relationships"]}, {"text": "By fortuity, we got the last table.", "contexts": ["food"]}, {"text": "The discovery was a happy fortuity.", "contexts": ["science"]}], "usageTip": "Use it for something that happens by chance.", "tags": ["everyday", "formal"]}
+{"word": "oliguria", "keep": false}
+{"word": "rattrap", "keep": true, "examples": [{"text": "Our first apartment was a rattrap.", "contexts": ["home"]}, {"text": "The motel was a total rattrap.", "contexts": ["travel"]}, {"text": "They turned the old rattrap into a café.", "contexts": ["food"]}], "usageTip": "Use it for a filthy, run-down building.", "tags": ["home", "casual"], "definition": "a filthy, run-down building"}
+{"word": "incased", "keep": false}
+{"word": "hymeneal", "keep": false}
+{"word": "bellying", "keep": false}
+{"word": "arccos", "keep": false}
+{"word": "durative", "keep": false}
+{"word": "shivah", "keep": false}
+{"word": "videlicet", "keep": false}
+{"word": "paradiddle", "keep": false}
+{"word": "arcsin", "keep": false}
+{"word": "heavenwards", "keep": false}
+{"word": "kismat", "keep": false}
+{"word": "unconfessed", "keep": false}
+{"word": "rataplan", "keep": false}
+{"word": "arctangent", "keep": false}
+{"word": "autogamy", "keep": false}
+{"word": "isomerisation", "keep": false}
+{"word": "arcsine", "keep": false}
+{"word": "cosecant", "keep": false}
+{"word": "longueur", "keep": true, "examples": [{"text": "The movie has a few longueurs in the middle.", "contexts": ["entertainment"]}, {"text": "The wedding had its longueurs during the speeches.", "contexts": ["family"]}, {"text": "Skip the longueurs and read the last chapter.", "contexts": ["arts"]}], "usageTip": "Use it for a boring, dragging stretch in a book, film or event.", "tags": ["arts", "entertainment", "formal"]}
+{"word": "tictac", "keep": false}
+{"word": "decennium", "keep": true, "examples": [{"text": "The last decennium brought big changes.", "contexts": ["time"]}, {"text": "Census data comes every decennium.", "contexts": ["politics"]}, {"text": "The band celebrated a decennium together.", "contexts": ["entertainment"]}], "usageTip": "Use it as a formal word for a decade.", "tags": ["time", "formal"]}
+{"word": "playday", "keep": false}
+{"word": "stinting", "keep": true, "examples": [{"text": "She's not stinting with the chocolate chips.", "contexts": ["food"]}, {"text": "The stinting budget left no room for a party.", "contexts": ["money", "work"]}, {"text": "We kept a stinting eye on the heating bill.", "contexts": ["home", "money"]}], "usageTip": "Use it for being sparing and careful not to waste; usually 'not stinting'.", "tags": ["money", "formal"]}
+{"word": "crepuscule", "keep": true, "examples": [{"text": "We walked on the beach at crepuscule.", "contexts": ["travel"]}, {"text": "The crepuscule painted the sky purple.", "contexts": ["nature"]}, {"text": "Bats come out at crepuscule.", "contexts": ["time"]}], "usageTip": "Use it as a poetic word for twilight.", "tags": ["nature", "time", "written"]}
+{"word": "jounce", "keep": true, "examples": [{"text": "Every jounce of the bus spilled my coffee.", "contexts": ["travel", "food"]}, {"text": "The cart gave a jounce over the curb.", "contexts": ["shopping"]}, {"text": "I felt each jounce on the dirt road.", "contexts": ["travel"]}], "usageTip": "Use it for a bumpy jolt.", "tags": ["travel", "casual"]}
+{"word": "preterit", "keep": false}
+{"word": "bibbed", "keep": false}
+{"word": "coreference", "keep": false}
+{"word": "inapplicability", "keep": false}
+{"word": "intradermally", "keep": false}
+{"word": "caitiff", "keep": false}
+{"word": "percipient", "keep": false}
+{"word": "recreant", "keep": false}
+{"word": "voluptuary", "keep": true, "examples": [{"text": "He's a voluptuary who lives for spa days.", "contexts": ["health"]}, {"text": "The voluptuary ordered every dessert.", "contexts": ["food"]}, {"text": "She lives like a voluptuary on vacation.", "contexts": ["travel"]}], "usageTip": "Use it for someone devoted to luxury and pleasure.", "tags": ["social", "written"]}
+{"word": "solfa", "keep": false}
+{"word": "lighterage", "keep": false}
+{"word": "psychoneurotic", "keep": false}
+{"word": "duette", "keep": false}
+{"word": "cogged", "keep": false}
+{"word": "crookback", "keep": false}
+{"word": "illative", "keep": false}
+{"word": "porterage", "keep": false}
+{"word": "prelature", "keep": false}
+{"word": "twirp", "keep": false}
+{"word": "sublunary", "keep": false}
+{"word": "hejira", "keep": false}
+{"word": "parturient", "keep": false}
+{"word": "sectary", "keep": false}
+{"word": "habitue", "keep": true, "examples": [{"text": "He's been a habitue at that corner café for twenty years.", "contexts": ["food"]}, {"text": "The bar's habitues all know my name.", "contexts": ["social"]}, {"text": "Every morning at seven, the same dog-park habitues show up.", "contexts": ["nature"]}], "usageTip": "Use it for a regular at a particular place; from French 'habitué'.", "tags": ["social", "food", "formal"]}
+{"word": "quintette", "keep": false}
+{"word": "terrene", "keep": false}
+{"word": "occidentalism", "keep": false}
+{"word": "onomatopoetic", "keep": false}
+{"word": "translunar", "keep": false}
+{"word": "chaffy", "keep": false}
+{"word": "featherbedding", "keep": true, "examples": [{"text": "Critics accused the union of featherbedding.", "contexts": ["work"]}, {"text": "Featherbedding made the project cost double.", "contexts": ["money"]}, {"text": "The new owner promised to end featherbedding.", "contexts": ["work", "politics"]}], "usageTip": "Use it for hiring or keeping more workers than needed.", "tags": ["work", "money", "formal"]}
+{"word": "haematocrit", "keep": false}
+{"word": "walloper", "keep": false}
+{"word": "abetter", "keep": false}
+{"word": "backwoodsman", "keep": true, "examples": [{"text": "He's a real backwoodsman who chops his own wood.", "contexts": ["nature", "home"]}, {"text": "The backwoodsman taught us to make a fire.", "contexts": ["travel"]}, {"text": "My uncle plays the backwoodsman every hunting season.", "contexts": ["family"]}], "usageTip": "Use it for someone who lives far out in the wild woods.", "tags": ["nature", "written"]}
+{"word": "costumier", "keep": true, "examples": [{"text": "The costumier made us pirate outfits.", "contexts": ["entertainment"]}, {"text": "She works as a costumier for the theater.", "contexts": ["arts", "work"]}, {"text": "We rented the gowns from a costumier.", "contexts": ["shopping"]}], "usageTip": "Use it for someone who makes or supplies costumes.", "tags": ["arts", "entertainment", "formal"]}
+{"word": "cuirassier", "keep": false}
+{"word": "enlistee", "keep": true, "examples": [{"text": "The new enlistees arrived at boot camp.", "contexts": ["politics"]}, {"text": "She's the latest enlistee in our book club.", "contexts": ["arts", "social"]}, {"text": "Enlistees for the beach cleanup get free coffee.", "contexts": ["nature", "food"]}], "usageTip": "Use it for a new recruit, in the military or any cause.", "tags": ["politics", "work", "formal"]}
+{"word": "fascista", "keep": false}
+{"word": "gulper", "keep": false}
+{"word": "haemophiliac", "keep": false}
+{"word": "lepidopterist", "keep": true, "examples": [{"text": "The lepidopterist spotted a rare moth.", "contexts": ["nature"]}, {"text": "My son wants to be a lepidopterist.", "contexts": ["family", "science"]}, {"text": "The lepidopterist led our garden tour.", "contexts": ["travel"]}], "usageTip": "Use it for an expert on butterflies and moths.", "tags": ["science", "nature", "formal"]}
+{"word": "lumper", "keep": false}
+{"word": "mompreneur", "keep": false}
+{"word": "muleteer", "keep": false}
+{"word": "ragpicker", "keep": false}
+{"word": "sannyasin", "keep": false}
+{"word": "truster", "keep": false}
+{"word": "watercolourist", "keep": false}
+{"word": "bargeman", "keep": false}
+{"word": "limner", "keep": false}
+{"word": "scenarist", "keep": true, "examples": [{"text": "The scenarist rewrote the ending.", "contexts": ["entertainment"]}, {"text": "She's a scenarist for TV dramas.", "contexts": ["work", "arts"]}, {"text": "The scenarist won an award.", "contexts": ["arts"]}], "usageTip": "Use it for a screenwriter.", "tags": ["arts", "entertainment", "formal"]}
+{"word": "wooer", "keep": true, "examples": [{"text": "Her wooer sent flowers every day.", "contexts": ["relationships"]}, {"text": "He was a clumsy wooer.", "contexts": ["social"]}, {"text": "The cat has a new wooer from next door.", "contexts": ["home", "nature"]}], "usageTip": "Use it for someone trying to win another's love.", "tags": ["relationships", "written"], "definition": "someone trying to win another's love"}
+{"word": "worrywart", "keep": true, "examples": [{"text": "My mom is a total worrywart about flying.", "contexts": ["family", "travel"]}, {"text": "Don't be a worrywart, the oven's off.", "contexts": ["home"]}, {"text": "He's a worrywart about every exam.", "contexts": ["school"]}], "usageTip": "Use it for someone who worries too much.", "tags": ["emotions", "casual"]}
+{"word": "despoiler", "keep": false}
+{"word": "hagiographer", "keep": true, "examples": [{"text": "The book's author is more hagiographer than critic.", "contexts": ["arts"]}, {"text": "His press secretary acts like a hagiographer.", "contexts": ["politics"]}, {"text": "Don't be a hagiographer, show his flaws.", "contexts": ["communication"]}], "usageTip": "Use it for a biographer who praises their subject far too much.", "tags": ["arts", "written"]}
+{"word": "psephologist", "keep": true, "examples": [{"text": "The psephologist predicted a close race.", "contexts": ["politics"]}, {"text": "TV hired a psephologist for election night.", "contexts": ["entertainment"]}, {"text": "My friend is a psephologist and loves exit polls.", "contexts": ["social"]}], "usageTip": "Use it for an expert who studies elections and voting.", "tags": ["politics", "science", "formal"]}
+{"word": "sepulture", "keep": false}
+{"word": "coalman", "keep": false}
+{"word": "fruiterer", "keep": true, "examples": [{"text": "The fruiterer saved the ripest mangoes for me.", "contexts": ["food", "shopping"]}, {"text": "Our local fruiterer knows every customer.", "contexts": ["social"]}, {"text": "I bought cherries from the fruiterer.", "contexts": ["food"]}], "usageTip": "Use it for someone who sells fruit; mostly British.", "tags": ["food", "shopping", "formal"]}
+{"word": "hitwoman", "keep": false}
+{"word": "padder", "keep": false}
+{"word": "remuda", "keep": false}
+{"word": "sovietism", "keep": false}
+{"word": "stableboy", "keep": false}
+{"word": "timpanist", "keep": false}
+{"word": "unicyclist", "keep": true, "examples": [{"text": "A unicyclist juggled in the park.", "contexts": ["entertainment"]}, {"text": "The unicyclist wobbled down the street.", "contexts": ["travel"]}, {"text": "My cousin is a skilled unicyclist.", "contexts": ["family", "sports"]}], "usageTip": "Use it for someone who rides a unicycle.", "tags": ["sports", "entertainment", "casual"]}
+{"word": "warrener", "keep": false}
+{"word": "burgrave", "keep": false}
+{"word": "craftswoman", "keep": false}
+{"word": "gallimaufry", "keep": true, "examples": [{"text": "The flea market is a gallimaufry of junk.", "contexts": ["shopping"]}, {"text": "Her essay is a gallimaufry of ideas.", "contexts": ["school"]}, {"text": "The menu was a gallimaufry of cuisines.", "contexts": ["food"]}], "usageTip": "Use it for a jumbled mix of things.", "tags": ["everyday", "written"]}
+{"word": "metic", "keep": false}
+{"word": "promisor", "keep": false}
+{"word": "scapegrace", "keep": true, "examples": [{"text": "My scapegrace nephew dyed the dog blue.", "contexts": ["family"]}, {"text": "He was a charming scapegrace in college.", "contexts": ["school"]}, {"text": "The scapegrace sneaked into the concert.", "contexts": ["entertainment"]}], "usageTip": "Use it for a rascal who is always in trouble.", "tags": ["social", "written"]}
+{"word": "thaumaturge", "keep": false}
+{"word": "analysand", "keep": false}
+{"word": "catamite", "keep": false}
+{"word": "chorine", "keep": false}
+{"word": "compeer", "keep": false}
+{"word": "danseur", "keep": false}
+{"word": "drawee", "keep": false}
+{"word": "endomorph", "keep": false}
+{"word": "horologist", "keep": false}
+{"word": "moneyer", "keep": false}
+{"word": "oenophile", "keep": true, "examples": [{"text": "The oenophile at the table ordered for us.", "contexts": ["food", "social"]}, {"text": "My oenophile friend plans trips to vineyards.", "contexts": ["travel"]}, {"text": "He's an oenophile with a cellar of 500 bottles.", "contexts": ["home"]}], "usageTip": "Use it for a lover of wine.", "tags": ["food", "formal"]}
+{"word": "strapper", "keep": false}
+{"word": "tsaritsa", "keep": false}
+{"word": "valuator", "keep": false}
+{"word": "celebrator", "keep": true, "examples": [{"text": "Celebrators filled the streets after the win.", "contexts": ["sports"]}, {"text": "The last celebrator left the party at dawn.", "contexts": ["social"]}, {"text": "The birthday celebrator got a crown.", "contexts": ["family"]}], "usageTip": "Use it for someone celebrating.", "tags": ["social", "casual"]}
+{"word": "counterspy", "keep": true, "examples": [{"text": "The movie's hero is a counterspy.", "contexts": ["entertainment"]}, {"text": "The counterspy uncovered the mole.", "contexts": ["politics"]}, {"text": "My son plays counterspy with walkie-talkies.", "contexts": ["family"]}], "usageTip": "Use it for a spy who works against enemy spies.", "tags": ["politics", "entertainment", "formal"]}
+{"word": "ejaculator", "keep": false}
+{"word": "elocutionist", "keep": true, "examples": [{"text": "The elocutionist taught us to project our voices.", "contexts": ["school"]}, {"text": "She reads the news like an elocutionist.", "contexts": ["entertainment"]}, {"text": "My grandmother hired an elocutionist for my uncle.", "contexts": ["family"]}], "usageTip": "Use it for a trained public speaker.", "tags": ["communication", "arts", "formal"]}
+{"word": "fantast", "keep": false}
+{"word": "punster", "keep": true, "examples": [{"text": "My dad is an incurable punster.", "contexts": ["family"]}, {"text": "The punster at work names every file with a joke.", "contexts": ["work"]}, {"text": "She's a punster who can't resist a dad joke.", "contexts": ["social"]}], "usageTip": "Use it for someone who loves making puns.", "tags": ["communication", "entertainment", "casual"]}
+{"word": "supertax", "keep": false}
+{"word": "advocator", "keep": false}
+{"word": "bunkmate", "keep": true, "examples": [{"text": "My bunkmate at camp snored all night.", "contexts": ["travel", "school"]}, {"text": "He's still friends with his army bunkmate.", "contexts": ["relationships"]}, {"text": "The hostel paired me with a quiet bunkmate.", "contexts": ["travel"]}], "usageTip": "Use it for the person who shares your bunk or room.", "tags": ["travel", "school", "casual"]}
+{"word": "congeries", "keep": false}
+{"word": "dialectician", "keep": false}
+{"word": "floozie", "keep": false}
+{"word": "hudood", "keep": false}
+{"word": "plowboy", "keep": false}
+{"word": "arriviste", "keep": true, "examples": [{"text": "The arriviste bought the biggest house on the hill.", "contexts": ["home", "money"]}, {"text": "Old-money families sneered at the arriviste.", "contexts": ["social"]}, {"text": "He's an arriviste in the art world.", "contexts": ["arts"]}], "usageTip": "Use it for someone newly successful who is seen as pushy or unrefined.", "tags": ["money", "social", "formal"]}
+{"word": "busman", "keep": false}
+{"word": "galoot", "keep": true, "examples": [{"text": "That big galoot stepped on my foot.", "contexts": ["social"]}, {"text": "My brother's a lovable galoot.", "contexts": ["family"]}, {"text": "The galoot knocked over the drinks.", "contexts": ["food"]}], "usageTip": "Use it, affectionately or not, for a big clumsy man.", "tags": ["social", "casual"]}
+{"word": "liturgist", "keep": false}
+{"word": "noncom", "keep": false}
+{"word": "wigmaker", "keep": false}
+{"word": "clowder", "keep": true, "examples": [{"text": "A clowder of cats lives behind the restaurant.", "contexts": ["nature", "food"]}, {"text": "My aunt's house has a whole clowder.", "contexts": ["family", "home"]}, {"text": "The clowder waited at the door for dinner.", "contexts": ["home"]}], "usageTip": "Use it for a group of cats; a fun collective noun.", "tags": ["nature", "casual"]}
+{"word": "cosmetician", "keep": true, "examples": [{"text": "The cosmetician did my makeup for the wedding.", "contexts": ["relationships", "body"]}, {"text": "Ask the cosmetician which shade suits you.", "contexts": ["shopping"]}, {"text": "She trained as a cosmetician.", "contexts": ["work"]}], "usageTip": "Use it for someone who sells or applies makeup.", "tags": ["body", "shopping", "formal"]}
+{"word": "dissembler", "keep": true, "examples": [{"text": "He's a smooth dissembler, so don't trust his smile.", "contexts": ["social"]}, {"text": "The dissembler acted surprised at the party.", "contexts": ["relationships"]}, {"text": "Politicians can be skilled dissemblers.", "contexts": ["politics"]}], "usageTip": "Use it for someone who hides their real feelings or motives.", "tags": ["social", "communication", "formal"]}
+{"word": "draftsperson", "keep": false}
+{"word": "landscapist", "keep": false}
+{"word": "mimer", "keep": false}
+{"word": "oenologist", "keep": true, "examples": [{"text": "The oenologist tasted every barrel.", "contexts": ["food", "work"]}, {"text": "She studied to become an oenologist.", "contexts": ["school"]}, {"text": "An oenologist led our vineyard tour.", "contexts": ["travel"]}], "usageTip": "Use it for a wine-making expert.", "tags": ["food", "science", "formal"]}
+{"word": "ploughboy", "keep": false}
+{"word": "sloven", "keep": true, "examples": [{"text": "My teenage self was a total sloven.", "contexts": ["home", "family"]}, {"text": "Only a sloven leaves dishes for a week.", "contexts": ["food", "home"]}, {"text": "The sloven at the next desk spilled coffee again.", "contexts": ["work"]}], "usageTip": "Use it for a messy, untidy person.", "tags": ["home", "written"], "definition": "a messy, careless, untidy person"}
+{"word": "enterpriser", "keep": false}
+{"word": "expounder", "keep": false}
+{"word": "gadgeteer", "keep": true, "examples": [{"text": "My gadgeteer uncle built a robot vacuum.", "contexts": ["tech", "family"]}, {"text": "The gadgeteer has a smart lock on every door.", "contexts": ["home"]}, {"text": "She's a gadgeteer who loves kitchen tools.", "contexts": ["food"]}], "usageTip": "Use it for someone who loves building or using gadgets.", "tags": ["tech", "casual"]}
+{"word": "mobocracy", "keep": true, "examples": [{"text": "The comment section is pure mobocracy.", "contexts": ["tech"]}, {"text": "He warned that the vote would lead to mobocracy.", "contexts": ["politics"]}, {"text": "The meeting descended into mobocracy.", "contexts": ["work"]}], "usageTip": "Use it for rule by an angry crowd.", "tags": ["politics", "formal"]}
+{"word": "pentathlete", "keep": true, "examples": [{"text": "The pentathlete trains in five sports.", "contexts": ["sports"]}, {"text": "She's a pentathlete aiming for the Olympics.", "contexts": ["sports"]}, {"text": "Our gym has a former pentathlete.", "contexts": ["health"]}], "usageTip": "Use it for an athlete who competes in the pentathlon.", "tags": ["sports", "formal"]}
+{"word": "sheika", "keep": false}
+{"word": "terpsichorean", "keep": false}
+{"word": "foliaceous", "keep": false}
+{"word": "bargee", "keep": false}
+{"word": "beldame", "keep": false}
+{"word": "dogmatist", "keep": true, "examples": [{"text": "He's a dogmatist about diets.", "contexts": ["health", "food"]}, {"text": "The dogmatist wouldn't hear other views.", "contexts": ["politics"]}, {"text": "Don't be a dogmatist about grammar.", "contexts": ["school"]}], "usageTip": "Use it for someone who insists their opinions are the only truth.", "tags": ["communication", "social", "formal"]}
+{"word": "econometrician", "keep": false}
+{"word": "oyabun", "keep": false}
+{"word": "paretic", "keep": false}
+{"word": "versifier", "keep": true, "examples": [{"text": "He's a weekend versifier who writes birthday rhymes.", "contexts": ["arts", "family"]}, {"text": "The card's versifier deserves a raise.", "contexts": ["shopping"]}, {"text": "She's a modest versifier.", "contexts": ["arts"]}], "usageTip": "Use it, often mockingly, for a writer of light or poor verse.", "tags": ["arts", "written"]}
+{"word": "assimilator", "keep": false}
+{"word": "epistemologist", "keep": false}
+{"word": "juryman", "keep": false}
+{"word": "pilferer", "keep": true, "examples": [{"text": "A pilferer keeps taking yogurt from the office fridge.", "contexts": ["work", "food"]}, {"text": "Stores install cameras to catch pilferers.", "contexts": ["shopping"]}, {"text": "The raccoon is our garbage pilferer.", "contexts": ["home", "nature"]}], "usageTip": "Use it for someone who steals small things.", "tags": ["law", "shopping", "casual"]}
+{"word": "pretor", "keep": false}
+{"word": "prosthodontist", "keep": false}
+{"word": "apomictic", "keep": false}
+{"word": "comestible", "keep": false}
+{"word": "equalitarian", "keep": false}
+{"word": "famulus", "keep": false}
+{"word": "nitpicker", "keep": true, "examples": [{"text": "My editor is a nitpicker about commas.", "contexts": ["work"]}, {"text": "Don't be a nitpicker, the cake is great.", "contexts": ["food"]}, {"text": "She's a nitpicker about how I fold towels.", "contexts": ["home"]}], "usageTip": "Use it for someone fussing over tiny faults.", "tags": ["communication", "work", "casual"]}
+{"word": "steeplejack", "keep": true, "examples": [{"text": "A steeplejack fixed the church clock.", "contexts": ["work"]}, {"text": "My grandpa was a steeplejack, never scared of heights.", "contexts": ["family"]}, {"text": "The steeplejack waved from the chimney top.", "contexts": ["home"]}], "usageTip": "Use it for someone who climbs tall structures to repair them.", "tags": ["work", "casual"]}
+{"word": "theatregoer", "keep": false}
+{"word": "tutee", "keep": true, "examples": [{"text": "My tutee aced her math exam.", "contexts": ["school"]}, {"text": "He has three tutees on weekends.", "contexts": ["work"]}, {"text": "The tutee brought cookies to the last session.", "contexts": ["food"]}], "usageTip": "Use it for someone being taught by a tutor.", "tags": ["school", "formal"]}
+{"word": "yachtswoman", "keep": false}
+{"word": "algebraist", "keep": false}
+{"word": "autochthon", "keep": false}
+{"word": "bullyboy", "keep": true, "examples": [{"text": "The landlord sent a bullyboy to scare tenants.", "contexts": ["home", "law"]}, {"text": "Bullyboy tactics won't win the debate.", "contexts": ["politics"]}, {"text": "He played a bullyboy in the gangster film.", "contexts": ["entertainment"]}], "usageTip": "Use it for a hired tough who intimidates people.", "tags": ["politics", "social", "formal"]}
+{"word": "dyarchy", "keep": false}
+{"word": "henchwoman", "keep": false}
+{"word": "linkman", "keep": false}
+{"word": "nonalignment", "keep": false}
+{"word": "pledgee", "keep": false}
+{"word": "postilion", "keep": false}
+{"word": "rhymester", "keep": true, "examples": [{"text": "The greeting-card rhymester had a busy December.", "contexts": ["shopping", "time"]}, {"text": "He fancies himself a rhymester at birthdays.", "contexts": ["family"]}, {"text": "The rapper started as a schoolyard rhymester.", "contexts": ["school", "entertainment"]}], "usageTip": "Use it, often mockingly, for a writer of simple rhymes.", "tags": ["arts", "casual"]}
+{"word": "ruralist", "keep": false}
+{"word": "sheepman", "keep": false}
+{"word": "wetnurse", "keep": false}
+{"word": "atavist", "keep": false}
+{"word": "bosk", "keep": false}
+{"word": "copartnership", "keep": false}
+{"word": "cosmographer", "keep": false}
+{"word": "debauchee", "keep": true, "examples": [{"text": "The novel's hero is a charming debauchee.", "contexts": ["arts"]}, {"text": "He was a debauchee in his twenties.", "contexts": ["social"]}, {"text": "The party was full of debauchees.", "contexts": ["entertainment"]}], "usageTip": "Use it for someone who indulges wildly in sensual pleasures.", "tags": ["social", "written"]}
+{"word": "diarchy", "keep": false}
+{"word": "eightpence", "keep": false}
+{"word": "emulous", "keep": true, "examples": [{"text": "The emulous kids raced to finish their chores first.", "contexts": ["family", "home"]}, {"text": "She's emulous of her older sister's grades.", "contexts": ["school"]}, {"text": "Emulous coworkers can spur each other on.", "contexts": ["work"]}], "usageTip": "Use it for being eager to match or outdo someone.", "tags": ["work", "sports", "formal"], "definition": "eager to match or outdo others"}
+{"word": "eremite", "keep": false}
+{"word": "righthander", "keep": false}
+{"word": "alderwoman", "keep": false}
+{"word": "exciseman", "keep": false}
+{"word": "extortioner", "keep": false}
+{"word": "hornist", "keep": false}
+{"word": "kibitzer", "keep": true, "examples": [{"text": "A kibitzer watched our chess game and wouldn't shut up.", "contexts": ["entertainment"]}, {"text": "My uncle is the family kibitzer at card games.", "contexts": ["family"]}, {"text": "Ignore the kibitzers at the barbecue grill.", "contexts": ["food"]}], "usageTip": "Use it, from Yiddish, for an onlooker who gives unwanted advice.", "tags": ["social", "casual"]}
+{"word": "muzhik", "keep": false}
+{"word": "phratry", "keep": false}
+{"word": "preterist", "keep": false}
+{"word": "skycap", "keep": true, "examples": [{"text": "The skycap helped with our heavy bags.", "contexts": ["travel"]}, {"text": "Tip the skycap a few dollars.", "contexts": ["money", "travel"]}, {"text": "A skycap checked us in at the curb.", "contexts": ["travel"]}], "usageTip": "Use it for an airport porter who handles luggage.", "tags": ["travel", "casual"]}
+{"word": "uxor", "keep": false}
+{"word": "aphorist", "keep": true, "examples": [{"text": "My grandmother was a born aphorist.", "contexts": ["family"]}, {"text": "The aphorist's quotes are all over social media.", "contexts": ["tech"]}, {"text": "He fancies himself an aphorist.", "contexts": ["social"]}], "usageTip": "Use it for someone known for short, witty sayings.", "tags": ["communication", "arts", "formal"]}
+{"word": "clerisy", "keep": false}
+{"word": "filmdom", "keep": true, "examples": [{"text": "All of filmdom showed up for the awards.", "contexts": ["entertainment"]}, {"text": "He's a legend in filmdom.", "contexts": ["arts"]}, {"text": "Filmdom gossip fills the magazines.", "contexts": ["communication"]}], "usageTip": "Use it for the movie world and its people.", "tags": ["entertainment", "casual"]}
+{"word": "halberdier", "keep": false}
+{"word": "instructress", "keep": false}
+{"word": "mandatary", "keep": false}
+{"word": "seamster", "keep": false}
+{"word": "disputant", "keep": true, "examples": [{"text": "The two disputants agreed to mediation.", "contexts": ["law"]}, {"text": "Each disputant wanted the last slice.", "contexts": ["food", "family"]}, {"text": "The mediator calmed the disputants.", "contexts": ["work"]}], "usageTip": "Use it for someone in an argument or dispute.", "tags": ["communication", "law", "formal"]}
+{"word": "encyclopedist", "keep": false}
+{"word": "eulogist", "keep": true, "examples": [{"text": "He was the eulogist at his grandfather's service.", "contexts": ["family"]}, {"text": "The eulogist made everyone laugh and cry.", "contexts": ["emotions"]}, {"text": "She was a natural eulogist.", "contexts": ["communication"]}], "usageTip": "Use it for someone who gives a speech of praise, often at a funeral.", "tags": ["communication", "formal"]}
+{"word": "loiterer", "keep": true, "examples": [{"text": "The store chased off loiterers.", "contexts": ["shopping"]}, {"text": "A loiterer stood outside the gym all night.", "contexts": ["sports"]}, {"text": "The cat is a loiterer by the fridge.", "contexts": ["home"]}], "usageTip": "Use it for someone hanging around aimlessly.", "tags": ["social", "law", "casual"]}
+{"word": "penologist", "keep": false}
+{"word": "tallyman", "keep": false}
+{"word": "weirdy", "keep": false}
+{"word": "anosmic", "keep": false}
+{"word": "superstrate", "keep": false}
+{"word": "centesimal", "keep": false}
+{"word": "scurfy", "keep": false}
+{"word": "predestinarian", "keep": false}
+{"word": "pragmatical", "keep": false}
+{"word": "fossilisation", "keep": false}
+{"word": "campanulate", "keep": false}
+{"word": "cinerary", "keep": false}
+{"word": "filar", "keep": false}
+{"word": "semiautobiographical", "keep": false}
+{"word": "crustose", "keep": false}
+{"word": "biquadratic", "keep": false}
+{"word": "hemopoietic", "keep": false}
+{"word": "macaronic", "keep": true, "examples": [{"text": "Their family texts are macaronic, half English, half Spanish.", "contexts": ["communication", "family"]}, {"text": "The song has macaronic lyrics.", "contexts": ["entertainment"]}, {"text": "He wrote a macaronic poem.", "contexts": ["arts"]}], "usageTip": "Use it for text that mixes two languages, often humorously.", "tags": ["communication", "arts", "formal"]}
+{"word": "geofence", "keep": false}
+{"word": "backscratcher", "keep": true, "examples": [{"text": "Politics is full of backscratchers.", "contexts": ["politics"]}, {"text": "My neighbor's a backscratcher: he mows my lawn, I fix his laptop.", "contexts": ["home", "tech"]}, {"text": "The deal was made by backscratchers.", "contexts": ["work"]}], "usageTip": "Use it for someone who trades favors, or the stick for scratching your back.", "tags": ["work", "politics", "casual"]}
+{"word": "nonthermal", "keep": false}
+{"word": "shoofly", "keep": false}
+{"word": "atheromatous", "keep": false}
+{"word": "casuistic", "keep": false}
+{"word": "epicanthic", "keep": false}
+{"word": "annalistic", "keep": false}
+{"word": "antecubital", "keep": false}
+{"word": "particularistic", "keep": false}
+{"word": "supernaturalist", "keep": false}
+{"word": "acrocentric", "keep": false}
+{"word": "transpolar", "keep": false}
+{"word": "catamenia", "keep": false}
+{"word": "mutative", "keep": false}
+{"word": "viatical", "keep": false}
+{"word": "allotropic", "keep": false}
+{"word": "ammoniated", "keep": false}
+{"word": "infinitival", "keep": false}
+{"word": "syntagmatic", "keep": false}
+{"word": "bifilar", "keep": false}
+{"word": "cartelization", "keep": false}
+{"word": "geomorphologic", "keep": false}
+{"word": "scuppernong", "keep": false}
+{"word": "fumigator", "keep": false}
+{"word": "philter", "keep": false}
+{"word": "galantine", "keep": false}
+{"word": "crudites", "keep": true, "examples": [{"text": "Nobody touched the crudites at the party.", "contexts": ["food", "social"]}, {"text": "I brought crudites and hummus.", "contexts": ["food"]}, {"text": "The crudites were the healthy option.", "contexts": ["health"]}], "usageTip": "Use it for raw vegetable sticks served with dip.", "tags": ["food", "casual"]}
+{"word": "felafel", "keep": false}
+{"word": "finocchio", "keep": false}
+{"word": "profiterole", "keep": true, "examples": [{"text": "I'll share a profiterole with you.", "contexts": ["food"]}, {"text": "The profiterole tower was the wedding cake.", "contexts": ["relationships", "food"]}, {"text": "She baked a dozen profiteroles.", "contexts": ["home", "food"]}], "usageTip": "Use it for a small cream puff, often covered in chocolate.", "tags": ["food", "casual"]}
+{"word": "zabaglione", "keep": true, "examples": [{"text": "We had zabaglione at the Italian place.", "contexts": ["food"]}, {"text": "Whisking zabaglione takes patience.", "contexts": ["food", "home"]}, {"text": "The zabaglione came with berries.", "contexts": ["food"]}], "usageTip": "Use it for a light, foamy Italian custard made with egg yolks and wine.", "tags": ["food", "casual"]}
+{"word": "philtre", "keep": false}
+{"word": "blintz", "keep": true, "examples": [{"text": "Grandma's cheese blintzes are the best.", "contexts": ["food", "family"]}, {"text": "I had a cherry blintz for brunch.", "contexts": ["food"]}, {"text": "The deli sells frozen blintzes.", "contexts": ["shopping"]}], "usageTip": "Use it for a thin pancake rolled around a filling.", "tags": ["food", "casual"]}
+{"word": "mulligatawny", "keep": true, "examples": [{"text": "Mulligatawny warms me up in winter.", "contexts": ["weather", "food"]}, {"text": "The café's mulligatawny is spicy.", "contexts": ["food"]}, {"text": "I made mulligatawny with leftover chicken.", "contexts": ["home"]}], "usageTip": "Use it for a spicy curry soup.", "tags": ["food", "casual"]}
+{"word": "apoapsis", "keep": false}
+{"word": "atole", "keep": false}
+{"word": "crustaceous", "keep": false}
+{"word": "drachm", "keep": false}
+{"word": "hushpuppy", "keep": true, "examples": [{"text": "The fried fish came with a hushpuppy.", "contexts": ["food"]}, {"text": "Hushpuppies are my favorite part of the meal.", "contexts": ["food"]}, {"text": "Grandpa makes hushpuppies on Fridays.", "contexts": ["family"]}], "usageTip": "Use it for a deep-fried ball of cornmeal batter, a Southern side dish.", "tags": ["food", "casual"]}
+{"word": "midplane", "keep": false}
+{"word": "oxidisation", "keep": false}
+{"word": "photoconductivity", "keep": false}
+{"word": "tensional", "keep": false}
+{"word": "androgenetic", "keep": false}
+{"word": "arbitrageur", "keep": false}
+{"word": "harborage", "keep": false}
+{"word": "hydrometric", "keep": false}
+{"word": "limpa", "keep": false}
+{"word": "papillose", "keep": false}
+{"word": "penial", "keep": false}
+{"word": "petfood", "keep": false}
+{"word": "scallopini", "keep": false}
+{"word": "uraemic", "keep": false}
+{"word": "zenithal", "keep": false}
+{"word": "acculturative", "keep": false}
+{"word": "ammoniacal", "keep": false}
+{"word": "anodal", "keep": false}
+{"word": "arteriosclerotic", "keep": false}
+{"word": "broadloom", "keep": false}
+{"word": "calcitic", "keep": false}
+{"word": "choky", "keep": false}
+{"word": "cuneus", "keep": false}
+{"word": "decagon", "keep": false}
+{"word": "decalcification", "keep": false}
+{"word": "khamsin", "keep": false}
+{"word": "lemniscate", "keep": false}
+{"word": "lempira", "keep": false}
+{"word": "markka", "keep": false}
+{"word": "stoloniferous", "keep": false}
+{"word": "tercet", "keep": false}
+{"word": "vacuolated", "keep": false}
+{"word": "extradural", "keep": false}
+{"word": "hemal", "keep": false}
+{"word": "psychopharmacological", "keep": false}
+{"word": "tankful", "keep": true, "examples": [{"text": "A tankful of gas costs a fortune now.", "contexts": ["travel", "money"]}, {"text": "One tankful gets me to the coast.", "contexts": ["travel"]}, {"text": "The fish tank needs a fresh tankful of water.", "contexts": ["home"]}], "usageTip": "Use it for as much as a tank holds.", "tags": ["travel", "money", "casual"]}
+{"word": "acidotic", "keep": false}
+{"word": "areolate", "keep": false}
+{"word": "avocational", "keep": true, "examples": [{"text": "His avocational interest is birdwatching.", "contexts": ["nature"]}, {"text": "She's an avocational baker who sells at fairs.", "contexts": ["food"]}, {"text": "Avocational archaeologists found the coins.", "contexts": ["science"]}], "usageTip": "Use it for something done as a hobby, not a job.", "tags": ["work", "formal"]}
+{"word": "chipolata", "keep": false}
+{"word": "entremets", "keep": false}
+{"word": "haemolysis", "keep": false}
+{"word": "isomorphous", "keep": false}
+{"word": "microcephalic", "keep": false}
+{"word": "morphemic", "keep": false}
+{"word": "poteen", "keep": false}
+{"word": "syneresis", "keep": false}
+{"word": "afebrile", "keep": false}
+{"word": "ambulacral", "keep": false}
+{"word": "artefactual", "keep": false}
+{"word": "botryoidal", "keep": false}
+{"word": "carbocyclic", "keep": false}
+{"word": "cherty", "keep": false}
+{"word": "diluvial", "keep": false}
+{"word": "hemicycle", "keep": false}
+{"word": "interlobular", "keep": false}
+{"word": "piscatorial", "keep": true, "examples": [{"text": "Grandpa's piscatorial stories grow every year.", "contexts": ["family", "nature"]}, {"text": "We planned a piscatorial weekend at the lake.", "contexts": ["travel", "sports"]}, {"text": "The restaurant has a piscatorial theme.", "contexts": ["food"]}], "usageTip": "Use it, often humorously, for anything to do with fishing.", "tags": ["sports", "nature", "written"]}
+{"word": "transamination", "keep": false}
+{"word": "bronchoscopic", "keep": false}
+{"word": "calcic", "keep": false}
+{"word": "chiliad", "keep": false}
+{"word": "demulcent", "keep": false}
+{"word": "dodecagon", "keep": false}
+{"word": "fibrillose", "keep": false}
+{"word": "heronry", "keep": false}
+{"word": "hyperemic", "keep": false}
+{"word": "multinucleate", "keep": false}
+{"word": "planation", "keep": false}
+{"word": "shoveller", "keep": false}
+{"word": "trapezohedron", "keep": false}
+{"word": "undulatory", "keep": false}
+{"word": "apostolical", "keep": false}
+{"word": "basilican", "keep": false}
+{"word": "bilocation", "keep": false}
+{"word": "fibrinous", "keep": false}
+{"word": "genoise", "keep": false}
+{"word": "hydrokinetic", "keep": false}
+{"word": "purlieu", "keep": false}
+{"word": "advective", "keep": false}
+{"word": "agronomical", "keep": false}
+{"word": "albuminous", "keep": false}
+{"word": "analeptic", "keep": false}
+{"word": "bicipital", "keep": false}
+{"word": "calciferous", "keep": false}
+{"word": "confiture", "keep": false}
+{"word": "crural", "keep": false}
+{"word": "synaesthetic", "keep": false}
+{"word": "anginal", "keep": false}
+{"word": "autoradiographic", "keep": false}
+{"word": "battledore", "keep": false}
+{"word": "bize", "keep": false}
+{"word": "casaba", "keep": false}
+{"word": "cryptanalytic", "keep": false}
+{"word": "kilobit", "keep": false}
+{"word": "paczki", "keep": false}
+{"word": "paramagnetism", "keep": false}
+{"word": "sextillion", "keep": false}
+{"word": "zwieback", "keep": true, "examples": [{"text": "The baby gnaws on zwieback.", "contexts": ["family", "food"]}, {"text": "Zwieback helps my upset stomach.", "contexts": ["health"]}, {"text": "The deli sells zwieback in packs.", "contexts": ["shopping"]}], "usageTip": "Use it for a crisp, twice-baked toast, often for teething babies.", "tags": ["food", "casual"]}
+{"word": "auditive", "keep": false}
+{"word": "catamenial", "keep": false}
+{"word": "gulyas", "keep": false}
+{"word": "hairsbreadth", "keep": true, "examples": [{"text": "We missed the train by a hairsbreadth.", "contexts": ["travel"]}, {"text": "She won the race by a hairsbreadth.", "contexts": ["sports"]}, {"text": "The car stopped a hairsbreadth from the wall.", "contexts": ["travel"]}], "usageTip": "Use it for a tiny distance; 'by a hairsbreadth' means just barely.", "tags": ["everyday", "casual"]}
+{"word": "kumis", "keep": false}
+{"word": "liebfraumilch", "keep": false}
+{"word": "ogdoad", "keep": false}
+{"word": "oleomargarine", "keep": false}
+{"word": "panocha", "keep": false}
+{"word": "saveloy", "keep": false}
+{"word": "aesculapian", "keep": false}
+{"word": "ascitic", "keep": false}
+{"word": "cornpone", "keep": true, "examples": [{"text": "Grandma's cornpone goes with every meal.", "contexts": ["food", "family"]}, {"text": "We ate cornpone with chili.", "contexts": ["food"]}, {"text": "The diner makes cornpone in a skillet.", "contexts": ["food", "shopping"]}], "usageTip": "Use it for a simple Southern cornbread; also used for folksy, homespun style.", "tags": ["food", "casual"]}
+{"word": "cyclothymic", "keep": false}
+{"word": "doubleton", "keep": false}
+{"word": "lexicalized", "keep": false}
+{"word": "orthoptic", "keep": false}
+{"word": "papillate", "keep": false}
+{"word": "ugli", "keep": false}
+{"word": "agential", "keep": false}
+{"word": "akvavit", "keep": false}
+{"word": "aluminous", "keep": false}
+{"word": "autarchic", "keep": false}
+{"word": "autotelic", "keep": false}
+{"word": "cacodemon", "keep": false}
+{"word": "chemosynthesis", "keep": false}
+{"word": "depolarisation", "keep": false}
+{"word": "emphysematous", "keep": false}
+{"word": "haemal", "keep": false}
+{"word": "hectoliter", "keep": false}
+{"word": "isochrone", "keep": false}
+{"word": "multiplicand", "keep": false}
+{"word": "petaflop", "keep": false}
+{"word": "polony", "keep": false}
+{"word": "shamanist", "keep": false}
+{"word": "solanaceous", "keep": false}
+{"word": "tetragon", "keep": false}
+{"word": "trihydroxy", "keep": false}
+{"word": "xerographic", "keep": false}
+{"word": "anencephalic", "keep": false}
+{"word": "baldpate", "keep": false}
+{"word": "caecal", "keep": false}
+{"word": "distich", "keep": false}
+{"word": "gallinaceous", "keep": false}
+{"word": "gonadotropic", "keep": false}
+{"word": "heptad", "keep": false}
+{"word": "hydrolyzable", "keep": false}
+{"word": "monocarpic", "keep": false}
+{"word": "myopathic", "keep": false}
+{"word": "vigesimal", "keep": false}
+{"word": "amblyopic", "keep": false}
+{"word": "antidotal", "keep": false}
+{"word": "dkl", "keep": false}
+{"word": "septenary", "keep": false}
+{"word": "zoic", "keep": false}
+{"word": "atactic", "keep": false}
+{"word": "cleistogamous", "keep": false}
+{"word": "iodised", "keep": false}
+{"word": "neotenous", "keep": false}
+{"word": "postmillennial", "keep": false}
+{"word": "toxicologic", "keep": false}
+{"word": "addend", "keep": false}
+{"word": "auscultatory", "keep": false}
+{"word": "epical", "keep": false}
+{"word": "operculate", "keep": false}
+{"word": "pinocytosis", "keep": false}
+{"word": "satyrical", "keep": false}
+{"word": "sheikhdom", "keep": false}
+{"word": "thyroxin", "keep": false}
+{"word": "joggle", "keep": false}
+{"word": "barytone", "keep": false}
+{"word": "biocatalytic", "keep": false}
+{"word": "demoniacal", "keep": false}
+{"word": "furcation", "keep": false}
+{"word": "hexahedron", "keep": false}
+{"word": "humification", "keep": false}
+{"word": "pleochroism", "keep": false}
+{"word": "thermoelectricity", "keep": false}
+{"word": "accouchement", "keep": false}
+{"word": "anagrammatic", "keep": false}
+{"word": "cambial", "keep": false}
+{"word": "canalicular", "keep": false}
+{"word": "carbonisation", "keep": false}
+{"word": "hectolitre", "keep": false}
+{"word": "homiletical", "keep": false}
+{"word": "marmoreal", "keep": true, "examples": [{"text": "Her marmoreal calm during the crisis amazed us.", "contexts": ["emotions", "work"]}, {"text": "The lobby has marmoreal floors.", "contexts": ["home", "travel"]}, {"text": "The statue had a marmoreal gleam.", "contexts": ["arts"]}], "usageTip": "Use it for something cold, smooth or white like marble.", "tags": ["arts", "written"]}
+{"word": "mediatorial", "keep": false}
+{"word": "potful", "keep": false}
+{"word": "zettabyte", "keep": false}
+{"word": "stemma", "keep": false}
+{"word": "syllabub", "keep": true, "examples": [{"text": "The historical cookbook has a syllabub recipe.", "contexts": ["food", "arts"]}, {"text": "We served syllabub at the costume party.", "contexts": ["social"]}, {"text": "Syllabub tastes like boozy whipped cream.", "contexts": ["food"]}], "usageTip": "Use it for an old-fashioned dessert of whipped cream and wine.", "tags": ["food", "casual"]}
+{"word": "chemoreceptor", "keep": false}
+{"word": "linin", "keep": false}
+{"word": "pollex", "keep": false}
+{"word": "brattice", "keep": false}
+{"word": "chiasma", "keep": false}
+{"word": "eschar", "keep": false}
+{"word": "leucocyte", "keep": false}
+{"word": "shrilling", "keep": false}
+{"word": "spicule", "keep": false}
+{"word": "supercilium", "keep": false}
+{"word": "diaphysis", "keep": false}
+{"word": "gonadotrophin", "keep": false}
+{"word": "zygoma", "keep": false}
+{"word": "secretor", "keep": false}
+{"word": "tastebud", "keep": false}
+{"word": "comedo", "keep": false}
+{"word": "mustachio", "keep": true, "examples": [{"text": "His waxed mustachio is famous.", "contexts": ["body"]}, {"text": "The villain twirled his mustachio.", "contexts": ["entertainment"]}, {"text": "Grandpa grew a mustachio for the reunion.", "contexts": ["family"]}], "usageTip": "Use it, often humorously, for a big, fancy mustache.", "tags": ["body", "casual"]}
+{"word": "mesothelium", "keep": false}
+{"word": "inion", "keep": false}
+{"word": "unguis", "keep": false}
+{"word": "lentigo", "keep": false}
+{"word": "locule", "keep": false}
+{"word": "megakaryocyte", "keep": false}
+{"word": "saccule", "keep": false}
+{"word": "blastema", "keep": false}
+{"word": "marsupium", "keep": false}
+{"word": "cavum", "keep": false}
+{"word": "fauces", "keep": false}
+{"word": "hectograph", "keep": false}
+{"word": "caruncle", "keep": false}
+{"word": "seax", "keep": false}
+{"word": "somatotropin", "keep": false}
+{"word": "supinator", "keep": false}
+{"word": "bregma", "keep": false}
+{"word": "epicardium", "keep": false}
+{"word": "metacarpus", "keep": false}
+{"word": "phenylpropanolamine", "keep": false}
+{"word": "adventitia", "keep": false}
+{"word": "baroreceptor", "keep": false}
+{"word": "perilymph", "keep": false}
+{"word": "rhombencephalon", "keep": false}
+{"word": "tentorium", "keep": false}
+{"word": "exuviae", "keep": false}
+{"word": "interstice", "keep": true, "examples": [{"text": "Crumbs fell into the interstices of the keyboard.", "contexts": ["tech"]}, {"text": "Weeds grow in the interstices of the patio.", "contexts": ["home", "nature"]}, {"text": "She finds time in the interstices of her day.", "contexts": ["time"]}], "usageTip": "Use it for a small gap or space between things.", "tags": ["science", "written"]}
+{"word": "loculus", "keep": false}
+{"word": "porringer", "keep": false}
+{"word": "decussation", "keep": false}
+{"word": "metaphysis", "keep": false}
+{"word": "canaliculus", "keep": false}
+{"word": "plastination", "keep": false}
+{"word": "sacculus", "keep": false}
+{"word": "alluvion", "keep": false}
+{"word": "autoinjector", "keep": false}
+{"word": "burgoo", "keep": false}
+{"word": "carbonator", "keep": false}
+{"word": "poniard", "keep": false}
+{"word": "garotte", "keep": false}
+{"word": "megadose", "keep": true, "examples": [{"text": "He takes a megadose of vitamin C.", "contexts": ["health"]}, {"text": "The doctor warned against megadoses.", "contexts": ["health"]}, {"text": "She drank a megadose of coffee before the exam.", "contexts": ["school", "food"]}], "usageTip": "Use it for a very large dose, as of a vitamin.", "tags": ["health", "casual"]}
+{"word": "annunciator", "keep": false}
+{"word": "bathyscaphe", "keep": false}
+{"word": "capelet", "keep": false}
+{"word": "demijohn", "keep": true, "examples": [{"text": "Dad keeps homemade wine in a demijohn.", "contexts": ["food", "home"]}, {"text": "I bought a demijohn for brewing cider.", "contexts": ["shopping"]}, {"text": "The demijohn sat in the cellar for months.", "contexts": ["home"]}], "usageTip": "Use it for a big narrow-necked bottle, often for wine or home brewing.", "tags": ["food", "home", "casual"]}
+{"word": "doorsill", "keep": false}
+{"word": "germicide", "keep": false}
+{"word": "phenacetin", "keep": false}
+{"word": "pushpin", "keep": false}
+{"word": "rheometer", "keep": false}
+{"word": "smeltery", "keep": false}
+{"word": "tachymeter", "keep": false}
+{"word": "terazosin", "keep": false}
+{"word": "actinomycin", "keep": false}
+{"word": "bandoleer", "keep": false}
+{"word": "bowknot", "keep": false}
+{"word": "cataphract", "keep": false}
+{"word": "cycloserine", "keep": false}
+{"word": "flashgun", "keep": false}
+{"word": "handcar", "keep": false}
+{"word": "hayfork", "keep": false}
+{"word": "helve", "keep": false}
+{"word": "pelisse", "keep": false}
+{"word": "potsherd", "keep": true, "examples": [{"text": "We found a potsherd at the dig.", "contexts": ["science"]}, {"text": "The museum has a case of potsherds.", "contexts": ["arts", "travel"]}, {"text": "Each potsherd was labeled.", "contexts": ["school"]}], "usageTip": "Use it for a broken piece of old pottery, often found by archaeologists.", "tags": ["science", "arts", "formal"]}
+{"word": "pouffe", "keep": false}
+{"word": "quinacrine", "keep": false}
+{"word": "regimentals", "keep": false}
+{"word": "shawm", "keep": false}
+{"word": "suntrap", "keep": false}
+{"word": "cowcatcher", "keep": false}
+{"word": "hasheesh", "keep": false}
+{"word": "longyi", "keep": false}
+{"word": "niblick", "keep": false}
+{"word": "scrod", "keep": false}
+{"word": "subtractor", "keep": false}
+{"word": "tompion", "keep": false}
+{"word": "tranquillizer", "keep": false}
+{"word": "bedcover", "keep": false}
+{"word": "burette", "keep": false}
+{"word": "doyley", "keep": false}
+{"word": "papaverine", "keep": false}
+{"word": "periwig", "keep": false}
+{"word": "tomograph", "keep": false}
+{"word": "wickiup", "keep": false}
+{"word": "aztreonam", "keep": false}
+{"word": "berretta", "keep": false}
+{"word": "breechblock", "keep": false}
+{"word": "buret", "keep": false}
+{"word": "flybridge", "keep": false}
+{"word": "tieback", "keep": false}
+{"word": "windcheater", "keep": true, "examples": [{"text": "Bring a windcheater for the boat trip.", "contexts": ["travel", "weather"]}, {"text": "My windcheater kept me dry.", "contexts": ["weather"]}, {"text": "She bought a bright yellow windcheater.", "contexts": ["shopping"]}], "usageTip": "Use it for a light windproof jacket; mainly British.", "tags": ["weather", "shopping", "casual"]}
+{"word": "asparaginase", "keep": false}
+{"word": "bedsitter", "keep": true, "examples": [{"text": "I rented a bedsitter in London.", "contexts": ["home", "travel"]}, {"text": "His bedsitter is tiny but cheap.", "contexts": ["money"]}, {"text": "She lived in a bedsitter during college.", "contexts": ["school"]}], "usageTip": "Use it for a one-room apartment with a bed and living space; British.", "tags": ["home", "casual"]}
+{"word": "birdfeeder", "keep": false}
+{"word": "brilliantine", "keep": false}
+{"word": "clinometer", "keep": false}
+{"word": "dialyzer", "keep": false}
+{"word": "flurbiprofen", "keep": false}
+{"word": "grigri", "keep": false}
+{"word": "indapamide", "keep": false}
+{"word": "merlon", "keep": false}
+{"word": "pavis", "keep": false}
+{"word": "servomechanism", "keep": false}
+{"word": "arbalest", "keep": false}
+{"word": "backspacer", "keep": false}
+{"word": "fathometer", "keep": false}
+{"word": "fluphenazine", "keep": false}
+{"word": "granulator", "keep": false}
+{"word": "iconoscope", "keep": false}
+{"word": "loxapine", "keep": false}
+{"word": "methacholine", "keep": false}
+{"word": "pelmet", "keep": false}
+{"word": "punkah", "keep": false}
+{"word": "scriber", "keep": false}
+{"word": "arteriogram", "keep": false}
+{"word": "brochette", "keep": false}
+{"word": "cascabel", "keep": false}
+{"word": "cittern", "keep": false}
+{"word": "counterpane", "keep": true, "examples": [{"text": "Grandma's counterpane is quilted.", "contexts": ["family", "home"]}, {"text": "The cat sleeps on the counterpane.", "contexts": ["home"]}, {"text": "The hotel had a lace counterpane.", "contexts": ["travel"]}], "usageTip": "Use it as an old-fashioned word for a bedspread.", "tags": ["home", "written"]}
+{"word": "gaberdine", "keep": false}
+{"word": "knout", "keep": false}
+{"word": "meprobamate", "keep": false}
+{"word": "nanomachine", "keep": false}
+{"word": "nondisjunction", "keep": false}
+{"word": "panpipe", "keep": true, "examples": [{"text": "A street musician played the panpipe.", "contexts": ["travel", "arts"]}, {"text": "My kid learned the panpipe at school.", "contexts": ["school"]}, {"text": "The panpipe music was relaxing.", "contexts": ["entertainment"]}], "usageTip": "Use it for a musical instrument made of pipes of different lengths.", "tags": ["arts", "entertainment", "casual"]}
+{"word": "pentazocine", "keep": false}
+{"word": "taffrail", "keep": false}
+{"word": "vermifuge", "keep": false}
+{"word": "chronoscope", "keep": false}
+{"word": "curet", "keep": false}
+{"word": "diamagnetism", "keep": false}
+{"word": "marline", "keep": false}
+{"word": "totalizator", "keep": false}
+{"word": "triskele", "keep": false}
+{"word": "altazimuth", "keep": false}
+{"word": "digitoxin", "keep": false}
+{"word": "lomustine", "keep": false}
+{"word": "phenazopyridine", "keep": false}
+{"word": "reflectometer", "keep": false}
+{"word": "digitiser", "keep": false}
+{"word": "lavaliere", "keep": false}
+{"word": "moquette", "keep": false}
+{"word": "orlop", "keep": false}
+{"word": "perphenazine", "keep": false}
+{"word": "phenobarbitone", "keep": false}
+{"word": "plyers", "keep": false}
+{"word": "ribband", "keep": false}
+{"word": "shlock", "keep": false}
+{"word": "snuffers", "keep": false}
+{"word": "stickpin", "keep": false}
+{"word": "agal", "keep": false}
+{"word": "antidiarrheal", "keep": false}
+{"word": "cefadroxil", "keep": false}
+{"word": "clodhopper", "keep": true, "examples": [{"text": "He clomped in wearing clodhoppers.", "contexts": ["shopping"]}, {"text": "These clodhoppers are great for hiking.", "contexts": ["sports"]}, {"text": "My clodhoppers left mud everywhere.", "contexts": ["home"]}], "usageTip": "Use it for a big, heavy shoe.", "tags": ["shopping", "casual"]}
+{"word": "deicer", "keep": false}
+{"word": "dimenhydrinate", "keep": false}
+{"word": "escritoire", "keep": false}
+{"word": "filagree", "keep": false}
+{"word": "hatrack", "keep": false}
+{"word": "hydantoin", "keep": false}
+{"word": "iglu", "keep": false}
+{"word": "kilocalorie", "keep": false}
+{"word": "nelfinavir", "keep": false}
+{"word": "pongee", "keep": false}
+{"word": "stockcar", "keep": false}
+{"word": "antimycin", "keep": false}
+{"word": "catholicon", "keep": false}
+{"word": "etodolac", "keep": false}
+{"word": "flipagram", "keep": false}
+{"word": "mahimahi", "keep": false}
+{"word": "myelogram", "keep": false}
+{"word": "oxytocic", "keep": false}
+{"word": "photoengraving", "keep": false}
+{"word": "setoff", "keep": false}
+{"word": "thiabendazole", "keep": false}
+{"word": "variometer", "keep": false}
+{"word": "workbox", "keep": false}
+{"word": "barograph", "keep": false}
+{"word": "brigandine", "keep": false}
+{"word": "cembalo", "keep": false}
+{"word": "civies", "keep": false}
+{"word": "feedbag", "keep": false}
+{"word": "fructification", "keep": false}
+{"word": "mangonel", "keep": false}
+{"word": "phentolamine", "keep": false}
+{"word": "portiere", "keep": false}
+{"word": "apsis", "keep": false}
+{"word": "cuspidor", "keep": false}
+{"word": "duckpin", "keep": false}
+{"word": "hautbois", "keep": false}
+{"word": "neostigmine", "keep": false}
+{"word": "tuffet", "keep": true, "examples": [{"text": "The kid sat on a tuffet by the fire.", "contexts": ["home", "family"]}, {"text": "I put my feet on the tuffet.", "contexts": ["home"]}, {"text": "The nursery rhyme mentions a tuffet.", "contexts": ["arts"]}], "usageTip": "Use it for a low stool or footrest, best known from 'Little Miss Muffet'.", "tags": ["home", "casual"]}
+{"word": "catboat", "keep": false}
+{"word": "chamberpot", "keep": false}
+{"word": "demister", "keep": false}
+{"word": "dinkey", "keep": false}
+{"word": "embrocation", "keep": false}
+{"word": "ketoprofen", "keep": false}
+{"word": "lazaret", "keep": false}
+{"word": "lazarette", "keep": false}
+{"word": "mydriatic", "keep": false}
+{"word": "ocellated", "keep": false}
+{"word": "photomicrograph", "keep": false}
+{"word": "spritsail", "keep": false}
+{"word": "barbital", "keep": false}
+{"word": "corncrib", "keep": false}
+{"word": "crupper", "keep": false}
+{"word": "gramicidin", "keep": false}
+{"word": "limning", "keep": false}
+{"word": "passementerie", "keep": false}
+{"word": "piolet", "keep": false}
+{"word": "piroxicam", "keep": false}
+{"word": "venogram", "keep": false}
+{"word": "aigrette", "keep": false}
+{"word": "fleapit", "keep": true, "examples": [{"text": "We saw the film at the local fleapit.", "contexts": ["entertainment"]}, {"text": "The old fleapit closed last year.", "contexts": ["arts"]}, {"text": "I love that fleapit's cheap tickets.", "contexts": ["money"]}], "usageTip": "Use it for a shabby old movie theater; British.", "tags": ["entertainment", "casual"]}
+{"word": "napery", "keep": false}
+{"word": "soutane", "keep": false}
+{"word": "thioguanine", "keep": false}
+{"word": "antimetabolite", "keep": false}
+{"word": "bedspring", "keep": false}
+{"word": "diflunisal", "keep": false}
+{"word": "jinrikisha", "keep": false}
+{"word": "mandril", "keep": false}
+{"word": "patka", "keep": false}
+{"word": "perirhinal", "keep": false}
+{"word": "rilievo", "keep": false}
+{"word": "spaghettini", "keep": false}
+{"word": "vasopressor", "keep": false}
+{"word": "entasis", "keep": false}
+{"word": "poleaxe", "keep": false}
+{"word": "trepan", "keep": false}
+{"word": "appurtenance", "keep": false}
+{"word": "reseau", "keep": false}
+{"word": "vizor", "keep": false}
+{"word": "sprag", "keep": false}
+{"word": "whizbang", "keep": false}
+{"word": "monocline", "keep": false}
+{"word": "setscrew", "keep": false}
+{"word": "annulet", "keep": false}
+{"word": "koppie", "keep": false}
+{"word": "micrometeorite", "keep": false}
+{"word": "planetesimal", "keep": false}
+{"word": "lochia", "keep": false}
+{"word": "soapsuds", "keep": true, "examples": [{"text": "The kids played with the soapsuds.", "contexts": ["family"]}, {"text": "Soapsuds overflowed from the dishwasher.", "contexts": ["home"]}, {"text": "He washed the car in soapsuds.", "contexts": ["travel"]}], "usageTip": "Use it for the bubbles from soap.", "tags": ["home", "casual"]}
+{"word": "alidade", "keep": false}
+{"word": "micrometeoroid", "keep": false}
+{"word": "platysma", "keep": false}
+{"word": "couchette", "keep": false}
+{"word": "diffusor", "keep": false}
+{"word": "ammonoid", "keep": false}
+{"word": "cardiograph", "keep": false}
+{"word": "quag", "keep": false}
+{"word": "squark", "keep": false}
+{"word": "neuropil", "keep": false}
+{"word": "obliterator", "keep": false}
+{"word": "petrifaction", "keep": false}
+{"word": "altostratus", "keep": false}
+{"word": "lagune", "keep": false}
+{"word": "negatron", "keep": false}
+{"word": "cirrostratus", "keep": false}
+{"word": "diapir", "keep": false}
+{"word": "foretop", "keep": false}
+{"word": "diacetylmorphine", "keep": false}
+{"word": "pipet", "keep": false}
+{"word": "gyroplane", "keep": false}
+{"word": "izar", "keep": false}
+{"word": "allomorph", "keep": false}
+{"word": "pentimento", "keep": false}
+{"word": "plethysmograph", "keep": false}
+{"word": "pithouse", "keep": false}
+{"word": "orthicon", "keep": false}
+{"word": "chlorthalidone", "keep": false}
+{"word": "burnisher", "keep": false}
+{"word": "vesicant", "keep": false}
+{"word": "morphophonemic", "keep": false}
+{"word": "gamboge", "keep": false}
+{"word": "carinate", "keep": false}
+{"word": "scablands", "keep": false}
+{"word": "brooklet", "keep": true, "examples": [{"text": "A brooklet runs behind the cabin.", "contexts": ["nature", "home"]}, {"text": "We cooled our feet in the brooklet.", "contexts": ["travel"]}, {"text": "The brooklet dries up in summer.", "contexts": ["weather"]}], "usageTip": "Use it for a little stream.", "tags": ["nature", "written"]}
+{"word": "quintupling", "keep": false}
+{"word": "anuran", "keep": false}
+{"word": "bovid", "keep": false}
+{"word": "pretorian", "keep": false}
+{"word": "chelonian", "keep": false}
+{"word": "restrainer", "keep": false}
+{"word": "artiodactyl", "keep": false}
+{"word": "caecilian", "keep": false}
+{"word": "anopheline", "keep": false}
+{"word": "cherimoya", "keep": false}
+{"word": "sapodilla", "keep": false}
+{"word": "tomogram", "keep": false}
+{"word": "funiculus", "keep": false}
+{"word": "feijoa", "keep": false}
+{"word": "iodoform", "keep": false}
+{"word": "marang", "keep": false}
+{"word": "sapote", "keep": false}
+{"word": "tomentum", "keep": false}
+{"word": "pitahaya", "keep": false}
+{"word": "cocoyam", "keep": false}
+{"word": "muskmelon", "keep": false}
+{"word": "doeskin", "keep": false}
+{"word": "banian", "keep": false}
+{"word": "swathing", "keep": false}
+{"word": "dasheen", "keep": false}
+{"word": "cubeb", "keep": false}
+{"word": "granadilla", "keep": false}
