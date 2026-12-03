@@ -7,15 +7,15 @@ tests reference these IDs. Change the spec before the code.
 | --- | --- | --- |
 | [words.md](words.md) | WORD-001 … WORD-012 | The bundled word list's contract, levels on the Zipf scale, validation, seeding and re-seeding without touching history |
 | [placement.md](placement.md) | PLACE-001 … PLACE-013 | Onboarding, daily contexts, the question form and distractors, the adaptive placement test, its estimator, skip and retake |
-| [selection.md](selection.md) | SELECT-001 … SELECT-010 | Target level, pool, the score factors, the seeded weighted draw, one word per day, selection traces |
+| [selection.md](selection.md) | SELECT-001 … SELECT-012 | Target level, pool, the score factors, the seeded weighted draw, one word per day, selection traces, register familiarity from "I already knew this" |
 | [steering.md](steering.md) | TAG-001 … TAG-006 | Thumbs up/down, "not relevant" tags, tag weights recomputed from the vote log, reset |
-| [today.md](today.md) | TODAY-001 … TODAY-013 | The Today tab: quiz then reveal, example choice, level adaptation and its weekly limit, midnight, practice words, re-reading after a restore |
-| [review.md](review.md) | REVIEW-001 … REVIEW-007 | History list, word detail, Leitner review quizzes, due badge |
+| [today.md](today.md) | TODAY-001 … TODAY-016 | The Today tab: quiz then reveal, example choice, level adaptation and its weekly limit, midnight, practice words, re-reading after a restore, "I already knew this" and its streak |
+| [review.md](review.md) | REVIEW-001 … REVIEW-008 | History list, word detail, Leitner review quizzes, due badge, known words skipping review |
 | [progress.md](progress.md) | PROG-001 … PROG-006 | Level card and chart, streak, words learned, accuracy by level |
 | [notifications.md](notifications.md) | NOTIF-001 … NOTIF-010 | The daily reminder: permission, inexact alarm, rescheduling, content that never reveals the word, suppression |
-| [backup.md](backup.md) | BACKUP-001 … BACKUP-010 | Backup file format, export and import through the system file picker, atomic restore, Android backup |
+| [backup.md](backup.md) | BACKUP-001 … BACKUP-011 | Backup file format, export and import through the system file picker, atomic restore, Android backup |
 | [settings.md](settings.md) | SETTINGS-001 … SETTINGS-009 | Settings tab items, theme, About and the dataset's licence and attribution |
-| [transparency.md](transparency.md) | WHY-001 … WHY-007 | "How it works": selection traces, tag weights and their votes, level history, placement records, the rules |
+| [transparency.md](transparency.md) | WHY-001 … WHY-008 | "How it works": selection traces, tag weights and their votes, level history, placement records, the rules, register familiarity in a trace |
 | [screens.md](screens.md) | HOME-001 … HOME-007 | Bottom navigation bar, full-window screens, navigation motion, first-run routing |
 | [core.md](core.md) | CORE-CLOCK-001, CORE-SCHEMA-001 | The one injected app clock, and the check that nothing else reads the system clock; the committed Room schema and the check that it matches the exported one |
 | [privacy.md](privacy.md) | PRIV-001 … PRIV-004 | No internet access, on-device data, the permission set, the privacy policy |

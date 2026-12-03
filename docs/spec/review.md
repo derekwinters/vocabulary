@@ -29,7 +29,8 @@ comes back tomorrow.
 
 - **REVIEW-003** Each answered word of the day or practice word enters review in **box 1**, due
   the day after it was answered. Boxes 1 to 5 have intervals of **1, 3, 7, 14 and 30 days**.
-  A word met again (a recycled pool word, SELECT-003) keeps its existing review state.
+  A word met again (a recycled pool word, SELECT-003) keeps its existing review state. A word
+  marked known (TODAY-014) leaves review at once (REVIEW-008).
 - **REVIEW-004** A review session asks every due word (due date ≤ today), oldest due date first
   (ties by word), one at a time, as the PLACE-003 question with fresh distractors. After each
   answer it shows the right definition and the result, and "Next". A correct answer moves the
@@ -49,6 +50,18 @@ comes back tomorrow.
   never asked; their state is kept and resumes if a later word list matches them again.
 - **REVIEW-007** Due dates are local dates from the app clock (CORE-CLOCK-001), not instants,
   so travel across time zones does not make words due early or late by a day.
+- **REVIEW-008** "I already knew this" (TODAY-014) skips review: in the same transaction as the
+  mark, the word's review state is deleted, so it is never due, never counted in the badge
+  (REVIEW-005) and never asked. Its review answers from an earlier meeting (REVIEW-003) are
+  kept, with their state set to box 5, due 30 days after the mark (the last box and its
+  interval), so a backup still carries them (BACKUP-001) and the word only returns rarely; a
+  word with no review answers has its state deleted. The word detail page (REVIEW-002) then
+  shows "Skipped review: you already knew this word" in place of a deleted box and due date.
+  The word enters review again only if it is met and answered again (a recycled pool word)
+  without being marked known.
+
+  **Invariant — Marking a word known never deletes a review answer.** Review answers are the
+  user's history (REVIEW-002); only a state with none is removed.
 
 ## Build checklist
 
@@ -59,6 +72,8 @@ comes back tomorrow.
       (REVIEW-004 invariant).
 - [x] Robolectric test: the word detail shows the shared card and vote row, and a thumbs down
       there is stored with source history (REVIEW-002, TAG-001, TAG-004).
+- [x] A repository test marks a correct word known and finds it not due and not counted; a word
+      with earlier review answers keeps them, in box 5 (REVIEW-008 and its invariant).
 - [x] Robolectric test: history rows show result and vote; the badge shows the due count
       (REVIEW-001, REVIEW-005).
 - [x] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is

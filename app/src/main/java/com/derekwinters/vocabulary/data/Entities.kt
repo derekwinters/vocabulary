@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.selection.TagWeightUse
 import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.LevelInfo
@@ -153,6 +154,8 @@ object WordRecordKind {
  * snapshot, the four options in shown order, which one is right, the selection trace, and the
  * answer once given. (date, purpose) is unique, so the day's word is insert-if-absent (SELECT-008
  * invariant). An answer is [answeredAt] set; [chosenOption] null with an answer means "I don't know".
+ * [expected] is the answer's *p* (TODAY-008), kept for a knew-it top-up (TODAY-015); [knewItAt] is
+ * when "I already knew this" was tapped (TODAY-014). Both were added in database version 2.
  */
 @Entity(
     tableName = "word_records",
@@ -175,6 +178,8 @@ data class WordRecordEntity(
     val answeredAt: Instant? = null,
     val chosenOption: Int? = null,
     val correct: Boolean? = null,
+    val expected: Double? = null,
+    val knewItAt: Instant? = null,
 )
 
 /** Where a vote was cast (TAG-004). */
@@ -243,7 +248,9 @@ object LevelEventSource {
 
 /**
  * Every update of the level score or level (TODAY-010, PLACE-011, BACKUP-007). The word fields,
- * [outcome] and [expected] are null for placement, retake, skip and restore events.
+ * [outcome] and [expected] are null for placement, retake, skip and restore events. [knewIt] marks
+ * a knew-it top-up (TODAY-015) and [weeklyLimitLifted] a move the knew-it streak lifted (TODAY-016);
+ * both were added in database version 2.
  */
 @Entity(tableName = "level_events", indices = [Index("at")])
 data class LevelEventEntity(
@@ -263,6 +270,8 @@ data class LevelEventEntity(
     val levelBefore: Int,
     val levelAfter: Int,
     val heldByWeeklyLimit: Boolean = false,
+    val knewIt: Boolean = false,
+    val weeklyLimitLifted: Boolean = false,
 )
 
 /** Sources of a placement record (PLACE-013). */
@@ -322,7 +331,8 @@ data class PlacementQuestionEntity(
 
 /**
  * A selection trace (SELECT-009): why a word was chosen. Kept forever (SELECT-010). [tagWeights]
- * are the weights in force for the draw, by tag id.
+ * are the weights in force for the draw, by tag id; [registers] each register tag's familiarity
+ * (SELECT-011), empty for algorithm versions without it (before 3, and 4; added in database version 2).
  */
 @Entity(
     tableName = "selection_traces",
@@ -350,11 +360,13 @@ data class SelectionTraceEntity(
     val chosenPos: String,
     val chosenLevel: Int,
     val chosenDefinition: String,
+    val registers: List<RegisterUse> = emptyList(),
 )
 
 /**
  * One candidate row of a trace (SELECT-009): the ten highest-scoring pool words plus the chosen
- * word. [poolRank] is its 1-based place in the whole pool by score (ties by id).
+ * word. [poolRank] is its 1-based place in the whole pool by score (ties by id). [registerOffset]
+ * is its register offset (SELECT-012; added in database version 2).
  */
 @Entity(
     tableName = "trace_candidates",
@@ -384,6 +396,7 @@ data class TraceCandidateEntity(
     val score: Double,
     val probability: Double,
     val chosen: Boolean,
+    val registerOffset: Int = 0,
 )
 
 // Derived values are extensions, not entity properties, so Room never tries to map them (as in
@@ -394,6 +407,16 @@ val ProfileEntity.onboardingComplete: Boolean get() = onboardingStep >= Onboardi
 
 /** TODAY-001: answered once [WordRecordEntity.answeredAt] is set. */
 val WordRecordEntity.answered: Boolean get() = answeredAt != null
+
+/** TODAY-014: "I already knew this" was tapped. */
+val WordRecordEntity.knewIt: Boolean get() = knewItAt != null
+
+/**
+ * TODAY-014: "I already knew this" may be offered: answered correctly, not yet marked, and its
+ * answer's *p* stored (TODAY-015 needs it).
+ */
+val WordRecordEntity.knewItOffered: Boolean
+    get() = answeredAt != null && correct == true && knewItAt == null && expected != null
 
 /** TODAY-002: answered with "I don't know". */
 val WordRecordEntity.answeredDontKnow: Boolean get() = answeredAt != null && chosenOption == null

@@ -12,6 +12,8 @@ import com.derekwinters.vocabulary.review.Leitner
 import com.derekwinters.vocabulary.rules.Rules
 import com.derekwinters.vocabulary.selection.Quiz
 import com.derekwinters.vocabulary.selection.QuizBuilder
+import com.derekwinters.vocabulary.selection.RegisterAnswer
+import com.derekwinters.vocabulary.selection.RegisterFamiliarity
 import com.derekwinters.vocabulary.selection.Seeds
 import com.derekwinters.vocabulary.selection.SelectionEngine
 import com.derekwinters.vocabulary.selection.SelectionInput
@@ -20,11 +22,13 @@ import com.derekwinters.vocabulary.steering.CountedVote
 import com.derekwinters.vocabulary.steering.TagWeights
 import com.derekwinters.vocabulary.today.LevelModel
 import com.derekwinters.vocabulary.today.LevelUpdate
+import com.derekwinters.vocabulary.today.StreakAnswer
 import com.derekwinters.vocabulary.words.DatasetIssue
 import com.derekwinters.vocabulary.words.DatasetLimits
 import com.derekwinters.vocabulary.words.DatasetLoad
 import com.derekwinters.vocabulary.words.DatasetParser
 import com.derekwinters.vocabulary.words.LevelInfo
+import com.derekwinters.vocabulary.words.TagGroup
 import com.derekwinters.vocabulary.words.TagInfo
 import com.derekwinters.vocabulary.words.Word
 import com.derekwinters.vocabulary.words.WordIndex
@@ -304,7 +308,8 @@ class VocabularyRepository(
 
         // SELECT-002 and WORD-011: every word shown before, by its current id, with its last date.
         val lastShown = HashMap<String, LocalDate>()
-        for (record in db.wordRecordDao().all()) {
+        val allRecords = db.wordRecordDao().all()
+        for (record in allRecords) {
             val word = index.resolve(record.wordId, record.word, record.pos) ?: continue
             val previous = lastShown[word.id]
             if (previous == null || record.date.isAfter(previous)) lastShown[word.id] = record.date
@@ -314,6 +319,14 @@ class VocabularyRepository(
             .mapNotNull { index.resolve(it.wordId, it.word, it.pos)?.id }
             .toSet()
         val weights = TagWeights.weights(countedVotes(index, db.voteDao().all()), profile.tagResetAt)
+        // SELECT-011: register familiarity from the answered records that match a current word.
+        val registerTags = db.datasetDao().tags().filter { it.toTagInfo().group == TagGroup.REGISTER }.map { it.id }
+        val registers = RegisterFamiliarity.compute(
+            registerTags,
+            allRecords.filter { it.answered }.mapNotNull { record ->
+                index.resolve(record.wordId, record.word, record.pos)?.let { RegisterAnswer(it.tags, record.knewIt) }
+            },
+        )
         val selection = SelectionEngine.select(
             SelectionInput(
                 installId = profile.installId,
@@ -325,6 +338,7 @@ class VocabularyRepository(
                 lastShown = lastShown,
                 placementCorrect = placementCorrect,
                 tagWeights = weights,
+                registers = registers,
             ),
         ) ?: return null
         val now = clock.instant()
@@ -373,9 +387,6 @@ class VocabularyRepository(
             if (record.answered) return@withTransaction AnswerResult(record, null)
             require(chosenOption == null || chosenOption in record.options.indices) { "no option $chosenOption" }
             val correct = chosenOption == record.correctOption
-            if (db.wordRecordDao().setAnswer(recordId, now, chosenOption, correct) == 0) {
-                return@withTransaction AnswerResult(checkNotNull(db.wordRecordDao().byId(recordId)), null)
-            }
             val profile = checkNotNull(db.profileDao().get())
             val update = LevelModel.update(
                 level = profile.level,
@@ -385,6 +396,10 @@ class VocabularyRepository(
                 correct = correct,
                 today = today,
             )
+            // TODAY-008: the answer's p is stored with it, for a knew-it top-up (TODAY-015).
+            if (db.wordRecordDao().setAnswer(recordId, now, chosenOption, correct, update.expected) == 0) {
+                return@withTransaction AnswerResult(checkNotNull(db.wordRecordDao().byId(recordId)), null)
+            }
             db.profileDao().update(
                 profile.copy(level = update.levelAfter, levelScore = update.scoreAfter, lastLevelChangeDate = update.lastChangeDate),
             )
@@ -421,6 +436,77 @@ class VocabularyRepository(
                 ),
             )
             AnswerResult(checkNotNull(db.wordRecordDao().byId(recordId)), update)
+        }
+    }
+
+    /**
+     * TODAY-014 to TODAY-016, REVIEW-008: "I already knew this" on the correctly answered record
+     * [recordId]. In one transaction: the record is marked known (once), the level score gets the
+     * knew-it top-up with the *p* stored at the answer, with the weekly limit lifted when the
+     * knew-it streak counting this word reaches [Rules.KNEW_IT_STREAK_FOR_LIFT], a level event
+     * records it, and the word leaves review (a word with earlier review answers keeps them, in
+     * the last box). Null, changing nothing, when the record is gone (TODAY-013), was not answered
+     * correctly, stores no *p*, or is already marked.
+     *
+     * TODAY-015 invariant: the mark and the top-up are written together, and only when the mark
+     * was not set, so the top-up is applied at most once per record.
+     */
+    suspend fun knewIt(recordId: Long): LevelUpdate? {
+        prepare()
+        val now = clock.instant()
+        val today = today()
+        return db.withTransaction {
+            val record = db.wordRecordDao().byId(recordId) ?: return@withTransaction null
+            val expected = record.expected ?: return@withTransaction null
+            if (db.wordRecordDao().setKnewIt(recordId, now) == 0) return@withTransaction null
+            val profile = checkNotNull(db.profileDao().get())
+            val streak = LevelModel.knewItStreak(
+                db.wordRecordDao().all().mapNotNull { r -> r.answeredAt?.let { StreakAnswer(r.id, it, r.knewItAt) } },
+                db.levelEventDao().lastLiftAt(),
+            )
+            val update = LevelModel.knewItTopUp(
+                level = profile.level,
+                score = profile.levelScore,
+                lastChangeDate = profile.lastLevelChangeDate,
+                expected = expected,
+                streak = streak,
+                today = today,
+            )
+            db.profileDao().update(
+                profile.copy(level = update.levelAfter, levelScore = update.scoreAfter, lastLevelChangeDate = update.lastChangeDate),
+            )
+            db.levelEventDao().insert(
+                LevelEventEntity(
+                    at = now,
+                    date = today,
+                    source = if (record.isPractice) LevelEventSource.PRACTICE else LevelEventSource.DAILY,
+                    wordId = record.wordId,
+                    word = record.word,
+                    pos = record.pos,
+                    wordLevel = record.wordLevel,
+                    definition = record.definition,
+                    outcome = update.outcome,
+                    expected = update.expected,
+                    scoreBefore = update.scoreBefore,
+                    scoreAfter = update.scoreAfter,
+                    levelBefore = update.levelBefore,
+                    levelAfter = update.levelAfter,
+                    heldByWeeklyLimit = update.heldByWeeklyLimit,
+                    knewIt = true,
+                    weeklyLimitLifted = update.weeklyLimitLifted,
+                ),
+            )
+            // REVIEW-008 and its invariant: out of review, never deleting a review answer.
+            val state = db.reviewDao().state(record.wordId)
+            if (state != null) {
+                if (db.reviewDao().answerCount(record.wordId) == 0) {
+                    db.reviewDao().deleteState(record.wordId)
+                } else {
+                    val kept = Leitner.known(today)
+                    db.reviewDao().upsertState(state.copy(box = kept.box, dueDate = kept.due))
+                }
+            }
+            update
         }
     }
 
@@ -786,6 +872,7 @@ internal fun SelectionTrace.toEntity(at: Instant): SelectionTraceEntity = Select
     chosenPos = chosen.word.pos,
     chosenLevel = chosen.word.level,
     chosenDefinition = chosen.word.definition,
+    registers = registers,
 )
 
 /** SELECT-009: the trace's candidate rows. */
@@ -805,5 +892,6 @@ internal fun SelectionTrace.candidateEntities(traceId: Long): List<TraceCandidat
         score = c.score,
         probability = c.probability,
         chosen = c.word.id == chosen.word.id,
+        registerOffset = c.registerOffset,
     )
 }

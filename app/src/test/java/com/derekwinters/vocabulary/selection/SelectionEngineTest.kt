@@ -25,10 +25,19 @@ class SelectionEngineTest {
         purpose: String = "daily",
         on: LocalDate = date,
         list: List<Word> = words,
+        registers: List<RegisterUse> = emptyList(),
     ) = SelectionInput(
         installId = "install-1", date = on, purpose = purpose, level = level, levelScore = level + 0.2,
         words = list, lastShown = lastShown, placementCorrect = placementCorrect, tagWeights = tagWeights,
+        registers = registers,
     )
+
+    private val registerTags = listOf("casual", "formal", "slang", "written")
+
+    /** SELECT-011: [familiar] registers at offset 1 (8 of 10 known), the rest at 0 (1 of 10). */
+    private fun registers(vararg familiar: String): List<RegisterUse> = registerTags.map {
+        if (it in familiar) RegisterUse(it, 10, 8, Rules.REGISTER_OFFSET) else RegisterUse(it, 10, 1, 0)
+    }
 
     // SELECT-001: T = clamp(L + 1, 1, 15); the range is T ± 1 within 1..15.
     @Test
@@ -54,6 +63,84 @@ class SelectionEngineTest {
         assertEquals(1.0, SelectionEngine.tagFactor(listOf("a", "b"), emptyMap()), 1e-12)
         assertEquals(Math.sqrt(1.5 * 0.25), SelectionEngine.tagFactor(listOf("a", "b"), mapOf("a" to 1.5, "b" to 0.25)), 1e-12)
         assertEquals(Math.cbrt(0.5), SelectionEngine.tagFactor(listOf("a", "b", "c"), mapOf("a" to 0.5)), 1e-12)
+    }
+
+    // SELECT-004, SELECT-012: levelFit is 0.25 two levels off the word's own target.
+    @Test
+    fun levelFitFar() {
+        assertEquals(Rules.LEVEL_FIT_FAR, SelectionEngine.levelFit(4, 6), 0.0)
+        assertEquals(Rules.LEVEL_FIT_FAR, SelectionEngine.levelFit(8, 6), 0.0)
+        assertEquals(6, SelectionEngine.ownTarget(5, 1))
+        assertEquals(Rules.MAX_LEVEL, SelectionEngine.ownTarget(Rules.MAX_LEVEL, 1))
+        assertTrue(SelectionEngine.isInRange(7, 5, 1))
+        assertFalse(SelectionEngine.isInRange(7, 5, 0))
+        assertTrue(SelectionEngine.isInRange(4, 5, 1))
+    }
+
+    // SELECT-012: a familiar register (formal) at T = 5 aims its words at 6: formal words at 7 join
+    // the pool, formal words at 4 stay with levelFit 0.25, other registers are unchanged.
+    @Test
+    fun familiarRegisterShiftsItsWords() {
+        val t = SelectionEngine.select(input(level = 4, registers = registers("formal")))!!.trace
+        // 30 words at 4..6 plus the 7 formal words at 7. Sum: at 4, 3 formal × 0.25 + 7 × 0.5;
+        // at 5, 5 formal × 0.5 + 5 × 1.0; at 6, 5 formal × 1.0 + 5 × 0.5; at 7, 7 formal × 0.5.
+        assertEquals(37, t.poolSize)
+        assertEquals(22.75, t.scoreSum, 1e-9)
+        assertEquals(registers("formal"), t.registers)
+        val all = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id in setOf("abdicate", "acclaim", "abhorrent", "abstain", "alibi") }))!!.trace
+        val byId = all.candidates.associateBy { it.word.id }
+        assertEquals(0.5, byId.getValue("abdicate").levelFit, 0.0) // formal 7, new to the pool
+        assertEquals(0.25, byId.getValue("acclaim").levelFit, 0.0) // formal 4
+        assertEquals(1.0, byId.getValue("abhorrent").levelFit, 0.0) // formal 6, its own target
+        assertEquals(0.5, byId.getValue("abstain").levelFit, 0.0) // formal 5
+        assertEquals(1.0, byId.getValue("alibi").levelFit, 0.0) // casual 5, T
+        assertEquals(1, byId.getValue("abdicate").registerOffset)
+        assertEquals(0, byId.getValue("alibi").registerOffset)
+        // A casual word at 7 does not join.
+        val casualSeven = SelectionEngine.select(input(level = 4, registers = registers("formal"), list = words.filter { it.id == "aggravation" }))
+        assertNull(casualSeven)
+    }
+
+    // SELECT-012 invariant: with any registers familiar, every word of the level range is still in
+    // the pool with levelFit at least 0.25; words above it join only for a familiar register.
+    @Test
+    fun familiarityShiftsNeverExcludes() {
+        for (level in Rules.MIN_LEVEL until Rules.MAX_LEVEL) {
+            val target = SelectionEngine.targetLevel(level)
+            val range = SelectionEngine.levelRange(target)
+            val base = words.filter { it.level in range }
+            for (familiar in listOf(emptyList(), listOf("formal"), registerTags)) {
+                val uses = registers(*familiar.toTypedArray())
+                val t = SelectionEngine.select(input(level = level, registers = uses))!!.trace
+                val offsets = uses.associate { it.tag to it.offset }
+                val added = words.filter { w ->
+                    w.level !in range && w.tags.any { it in familiar } &&
+                        w.level in SelectionEngine.levelRange(SelectionEngine.ownTarget(target, RegisterFamiliarity.wordOffset(w.tags, offsets)))
+                }
+                assertEquals("level $level, $familiar", base.size + added.size, t.poolSize)
+                assertTrue(added.all { it.level > range.last })
+                for (w in base) {
+                    val own = SelectionEngine.ownTarget(target, RegisterFamiliarity.wordOffset(w.tags, offsets))
+                    assertTrue(SelectionEngine.levelFit(w.level, own) >= Rules.LEVEL_FIT_FAR)
+                }
+                assertTrue(t.candidates.all { it.score > 0 && it.probability > 0 })
+                if (familiar.isEmpty()) assertTrue(added.isEmpty())
+            }
+        }
+    }
+
+    // SELECT-010: with no familiar register (none listed, or all at offset 0) the draw is version 4's.
+    @Test
+    fun noFamiliarRegisterDrawsAsBefore() {
+        repeat(20) { d ->
+            val on = date.plusDays(d.toLong())
+            val plain = SelectionEngine.select(input(on = on, level = 5))!!
+            val zero = SelectionEngine.select(input(on = on, level = 5, registers = registers()))!!
+            assertEquals(plain.quiz, zero.quiz)
+            assertEquals(plain.trace.r, zero.trace.r, 0.0)
+            assertEquals(plain.trace.candidates, zero.trace.candidates)
+            assertEquals(plain.trace.scoreSum, zero.trace.scoreSum, 0.0)
+        }
     }
 
     // SELECT-005: a recycled word's novelty is clamp(d / 180, 0.1, 1.0).

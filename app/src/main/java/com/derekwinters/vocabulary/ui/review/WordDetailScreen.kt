@@ -33,6 +33,7 @@ import com.derekwinters.vocabulary.R
 import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.rules.Rules
 import com.derekwinters.vocabulary.steering.WordVoteRow
+import com.derekwinters.vocabulary.today.KnewItUi
 import com.derekwinters.vocabulary.today.WordCard
 import com.derekwinters.vocabulary.words.WordSnapshot
 
@@ -117,7 +118,12 @@ private fun ReviewSection(state: WordDetailState) {
         val reviewState = state.reviewState
         Text(
             if (reviewState == null) {
-                stringResource(R.string.detail_not_in_review)
+                // REVIEW-008: a word marked known skipped review.
+                if (state.card.knewIt == KnewItUi.KNOWN) {
+                    stringResource(R.string.detail_skipped_review)
+                } else {
+                    stringResource(R.string.detail_not_in_review)
+                }
             } else {
                 stringResource(
                     R.string.detail_box,

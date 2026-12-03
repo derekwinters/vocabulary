@@ -136,6 +136,18 @@ class TodayViewModel(
         }
     }
 
+    private var knewItJob: Job? = null
+
+    /**
+     * TODAY-014: "I already knew this" on the revealed word of the day. The repository marks it and
+     * applies the top-up once (TODAY-015 invariant); a second tap is ignored here as well.
+     */
+    fun knewIt() {
+        val card = (state.value as? WordUiState.Revealed)?.card ?: return
+        if (card.knewIt != KnewItUi.OFFERED || knewItJob?.isActive == true) return
+        knewItJob = viewModelScope.launch { repository.knewIt(card.recordId) }
+    }
+
     companion object {
         /** TODAY-011: "once a minute while shown". */
         const val REFRESH_MILLIS = 60_000L
@@ -160,6 +172,7 @@ fun TodayContent(
     onWhy: (Long) -> Unit,
     onPractice: () -> Unit,
     voteRow: @Composable (WordCardUi) -> Unit = {},
+    onKnewIt: () -> Unit = {},
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
         val modifier = Modifier.padding(padding)
@@ -173,6 +186,7 @@ fun TodayContent(
                 WordCard(
                     card = state.card,
                     onWhy = onWhy,
+                    onKnewIt = onKnewIt,
                     voteRow = { voteRow(state.card) },
                     actions = {
                         // TODAY-012
@@ -201,6 +215,7 @@ fun TodayScreen(viewModel: TodayViewModel, onPractice: () -> Unit, onWhy: (Long)
         onWhy = onWhy,
         onPractice = onPractice,
         voteRow = { card -> WordVoteRow(card.snapshot, viewModel.votes) },
+        onKnewIt = viewModel::knewIt,
     )
 }
 

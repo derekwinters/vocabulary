@@ -77,6 +77,13 @@ object BackupValidator {
             if (chosen != null && chosen !in options.indices) report("$what: chosenOption $chosen outside options")
         }
 
+        // BACKUP-011: a knew-it mark only on a correct answer, and a p between 0 and 1.
+        fun knewIt(what: String, knewItAt: String?, answeredAt: String?, correct: Boolean?, expected: Double?) {
+            dateTime("$what.knewItAt", knewItAt)
+            if (knewItAt != null && (answeredAt == null || correct != true)) report("$what: knewItAt on a record not answered correctly")
+            if (expected != null && !(expected >= 0.0 && expected <= 1.0)) report("$what: expected $expected outside 0..1")
+        }
+
         fun unique(what: String, keys: List<Any>) {
             val seen = HashSet<Any>()
             keys.forEach { if (!seen.add(it)) report("$what: duplicate $it") }
@@ -118,6 +125,7 @@ object BackupValidator {
             quiz("days[$i]", d.options, d.correctOption, d.chosenOption)
             dateTime("days[$i].chosenAt", d.chosenAt)
             dateTime("days[$i].answeredAt", d.answeredAt)
+            knewIt("days[$i]", d.knewItAt, d.answeredAt, d.correct, d.expected)
         }
         unique("days", file.days.map { it.date })
 
@@ -128,6 +136,7 @@ object BackupValidator {
             quiz("practice[$i]", p.options, p.correctOption, p.chosenOption)
             dateTime("practice[$i].chosenAt", p.chosenAt)
             dateTime("practice[$i].answeredAt", p.answeredAt)
+            knewIt("practice[$i]", p.knewItAt, p.answeredAt, p.correct, p.expected)
         }
         unique("practice", file.practice.map { it.date to it.purpose })
 

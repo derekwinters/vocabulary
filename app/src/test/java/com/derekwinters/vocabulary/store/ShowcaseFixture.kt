@@ -285,8 +285,12 @@ object ShowcaseFixture {
         )
     }
 
-    /** Today's word of the day, answered correctly a few minutes ago (TODAY-003). */
+    /**
+     * Today's word of the day, answered correctly a few minutes ago (TODAY-003), with its *p*
+     * stored, so the card offers "I already knew this" (TODAY-014).
+     */
     private val todayRecord = record(12, today, exuberant, listOf(monotonous, painstaking, exuberant, resentful), correct = 2, chosen = 2)
+        .copy(expected = 0.5)
 
     /** Today's practice word (TODAY-012), answered wrong. */
     private val practiceRecord = record(13, today, lackluster, listOf(brash, elated, lackluster, livid), correct = 2, chosen = 0, practice = true)

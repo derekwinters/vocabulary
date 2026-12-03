@@ -14,6 +14,7 @@ import com.derekwinters.vocabulary.data.VoteSource
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.WordRecordKind
 import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.selection.TagWeightUse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -85,6 +86,33 @@ class WhyTextTest {
         assertEquals(Rules.SELECTION_ALGORITHM_VERSION.toString(), facts["Algorithm version"])
     }
 
+    // WHY-008: a familiar register's word is compared with its own target, and the sentence says why,
+    // from the trace's stored counts only.
+    @Test
+    fun sentenceExplainsARegisterShift() {
+        val registers = listOf(RegisterUse("casual", 9, 2, 0), RegisterUse("formal", 8, 6, 1))
+        val t = trace().copy(registers = registers)
+        val c = candidate(level = 8, levelFit = 1.0, tagFactor = 1.0).copy(
+            tags = listOf(TagWeightUse("work", 1.0), TagWeightUse("formal", 1.0)),
+            registerOffset = 1,
+        )
+        assertEquals(
+            "candid was drawn with a 3.1% chance. It is at your target level for formal words (levelFit 1) and its " +
+                "tags weigh the same as average (tagFactor 1). You already knew 6 of the 8 formal words you " +
+                "answered, so formal words are aimed one level higher for you (target 8).",
+            TraceText.sentence(t, c),
+        )
+        // Without an offset the sentence reads as before.
+        assertEquals(TraceText.sentence(trace(), candidate()), TraceText.sentence(t, candidate()))
+        val facts = TraceText.facts(t).associate { it.label to it.value }
+        assertEquals("knew 6 of 8 · target +1", facts["Register formal"])
+        assertEquals("knew 2 of 9 · no change", facts["Register casual"])
+        assertEquals("Level 8 · adjective · register target +1", TraceText.candidateLine(c))
+        assertEquals("Level 8 · adjective", TraceText.candidateLine(candidate()))
+        // A trace without register data (before version 3, or version 4) has no register rows.
+        assertFalse(TraceText.facts(trace()).any { it.label.startsWith("Register") })
+    }
+
     // WHY-002 invariant: an unanswered word's trace is locked; an answered one, or none, opens.
     @Test
     fun unansweredTracesAreLocked() {
@@ -106,7 +134,15 @@ class WhyTextTest {
         has("Target level T = your level L + ${Rules.TARGET_LEVEL_OFFSET}")
         has("T − ${Rules.LEVEL_RANGE_RADIUS} to T + ${Rules.LEVEL_RANGE_RADIUS}")
         has("${Rules.EXHAUSTED_POOL_SIZE} words")
-        has("levelFit is ${WhyNumbers.num(Rules.LEVEL_FIT_ON_TARGET)} at the target level and ${WhyNumbers.num(Rules.LEVEL_FIT_OFF_TARGET)}")
+        has("levelFit is ${WhyNumbers.num(Rules.LEVEL_FIT_ON_TARGET)} at the target level, ${WhyNumbers.num(Rules.LEVEL_FIT_OFF_TARGET)}")
+        has("${WhyNumbers.num(Rules.LEVEL_FIT_FAR)} two levels off")
+        // TODAY-014 to TODAY-016, SELECT-011: the button and register familiarity, from the constants.
+        has("I already knew this")
+        has("s moves by ${WhyNumbers.num(Rules.KNEW_IT_LEARNING_RATE)} × (1 − p) in all")
+        has("${WhyNumbers.num(Rules.KNEW_IT_LEARNING_RATE - Rules.LEVEL_LEARNING_RATE, 3)} × (1 − p)")
+        has("${Rules.KNEW_IT_STREAK_FOR_LIFT} knew-it answers in a row lift the weekly limit")
+        has("After at least ${Rules.REGISTER_MIN_ANSWERS} answered words")
+        has("${Rules.REGISTER_FAMILIAR_NUMERATOR}/${Rules.REGISTER_FAMILIAR_DENOMINATOR}")
         has("÷ ${WhyNumbers.num(Rules.NOVELTY_RECYCLE_DAYS)}")
         has("weight = ${WhyNumbers.num(Rules.TAG_UP_FACTOR)}^u × ${WhyNumbers.num(Rules.TAG_DOWN_FACTOR)}^d")
         has("${WhyNumbers.num(Rules.TAG_WEIGHT_FLOOR)} to ${WhyNumbers.num(Rules.TAG_WEIGHT_CAP)}")
@@ -123,6 +159,7 @@ class WhyTextTest {
         listOf(
             "SELECT-001", "SELECT-002", "SELECT-003", "SELECT-004", "SELECT-005", "SELECT-006", "TAG-003",
             "TODAY-008", "TODAY-009", "PLACE-005", "PLACE-009", "REVIEW-003",
+            "SELECT-011", "SELECT-012", "TODAY-014", "TODAY-015", "TODAY-016", "REVIEW-008",
         ).forEach { assertTrue(it, ids.contains(it)) }
     }
 
@@ -163,6 +200,12 @@ class WhyTextTest {
         val placement = event.copy(source = LevelEventSource.PLACEMENT, word = null, outcome = null, expected = null, heldByWeeklyLimit = false)
         assertEquals("Placement test", LevelEventText.title(placement))
         assertEquals(listOf("Level score (s)", "Level (L)"), LevelEventText.facts(placement).map { it.label })
+        // TODAY-015, TODAY-016: a knew-it top-up and a lifted move say so.
+        val top = event.copy(knewIt = true, heldByWeeklyLimit = false, weeklyLimitLifted = true, levelAfter = 7)
+        val topFacts = LevelEventText.facts(top).associate { it.label to it.value }
+        assertEquals("I already knew this", topFacts["Outcome"])
+        assertEquals("knew-it top-up: ${WhyNumbers.num(Rules.KNEW_IT_LEARNING_RATE - Rules.LEVEL_LEARNING_RATE, 3)} × (1 − p)", topFacts["Step"])
+        assertEquals("weekly limit lifted by ${Rules.KNEW_IT_STREAK_FOR_LIFT} knew-it answers in a row", topFacts["Note"])
     }
 
     // WHY-005: the per-level table and the rule that placed the user.

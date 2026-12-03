@@ -32,29 +32,48 @@ can see exactly what happened.
   The sentence compares the word's level with *T* ("at your target level", "one level above
   your target"), describes tagFactor as average (exactly 1), slightly above or below average
   (within 0.1 of 1) or above or below average, and adds a clause when noveltyFactor is below 1
-  (answered right in a placement test, or back from an exhausted pool).
+  (answered right in a placement test, or back from an exhausted pool). When the word's register
+  offset is above 0 the sentence compares its level with its own target instead, and says why
+  (WHY-008).
 - **WHY-004** **Tag weights**: a table of every tag with group, current weight (TAG-003),
   counted ups *u* and downs *d*, sorted by weight; tapping a tag lists the votes that produced
   it (word, date, up/down), with votes before the last reset shown as "not counted (before
   reset on *date*)".
 - **WHY-005** **Level history**: every level event (TODAY-010), newest first, showing source,
   word and level, outcome, *p*, *s* before → after, *L* before → after, and "held by the weekly
-  limit" where it applies. **Placement tests**: every placement record (PLACE-013); a record
+  limit" where it applies. A knew-it top-up (TODAY-015) shows the outcome "I already knew this"
+  and its step, and a lifted move (TODAY-016) shows "weekly limit lifted by 3 knew-it answers in
+  a row". **Placement tests**: every placement record (PLACE-013); a record
   shows the per-level table and every question with the word, level asked at, the four
   options, the answer chosen, correct or not, and the placed level with the rule that gave it
   (highest level at ≥ 2/3, or the fallback).
 - **WHY-006** **The rules** shows the current formulas and constants in words, generated from
-  the same constants the code uses: SELECT-001 to SELECT-006, TAG-003, TODAY-008, TODAY-009,
-  PLACE-005, PLACE-009 and REVIEW-003, with the selection and placement algorithm versions.
+  the same constants the code uses: SELECT-001 to SELECT-006, SELECT-011, SELECT-012, TAG-003,
+  TODAY-008, TODAY-009, TODAY-014 to TODAY-016, PLACE-005, PLACE-009, REVIEW-003 and REVIEW-008,
+  with the selection and placement algorithm versions. Its "I already knew this" section says
+  what the button on a correctly answered word does.
 
   **Invariant — The rules page cannot drift from the code.** Its numbers are read from the
   constants the algorithms use, never typed into strings.
 - **WHY-007** Every screen here is read-only: nothing on it changes data.
+- **WHY-008** A trace (WHY-003) lists, for each register tag, the answered count *n*, the known
+  count *k* and the offset it had in the draw (SELECT-011), and each candidate's register
+  offset. When the chosen word's offset is above 0, "Why this word?" adds: "You already knew
+  *k* of the *n* *register* words you answered, so *register* words are aimed one level higher
+  for you (target *T_w*)." naming the register that gave the offset (the first by tag id when
+  several tie), and the level clause reads "at your target level for *register* words" (or
+  "one level above/below …"). Traces of a version without register familiarity (before 3, and
+  4) have no register data and read as before.
+
+  **Invariant — The register explanation is built only from what the trace stored.** It never
+  recomputes counts from today's history, so an old trace explains the draw it recorded.
 
 ## Build checklist
 
 - [x] Trace and rules text are built by pure functions from stored traces and the algorithm
       constants, unit tested (WHY-003, WHY-006 invariant; `WhyTextTest`).
+- [x] The register sentence and facts are unit tested from a stored trace, and the rules page
+      names "I already knew this" with numbers from `Rules` (WHY-008, WHY-006).
 - [x] Robolectric test: an unanswered day's trace cannot be opened; after answering it can
       (WHY-002 invariant; `WhyScreensTest`).
 - [x] The screens' ViewModels expose no write methods (WHY-007; `WhyViewModelsTest`).

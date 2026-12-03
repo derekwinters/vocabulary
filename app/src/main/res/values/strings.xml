@@ -79,6 +79,7 @@
     <string name="detail_review_heading">Review</string>
     <string name="detail_box">Box %1$d of %2$d · next review %3$s</string>
     <string name="detail_not_in_review">Not in review</string>
+    <string name="detail_skipped_review">Skipped review: you already knew this word</string>
     <string name="detail_no_reviews">Not reviewed yet</string>
     <string name="detail_review_answer">%1$s: %2$s</string>
 
@@ -103,6 +104,8 @@
     <string name="answer_correct">Correct</string>
     <string name="answer_wrong">Not quite</string>
     <string name="answer_dont_know">You didn\'t know this one</string>
+    <string name="card_knew_it">I already knew this</string>
+    <string name="card_knew_it_done">You already knew this</string>
     <!-- TODAY-004 -->
     <string name="card_also_means">Also means</string>
     <string name="card_examples">Examples</string>

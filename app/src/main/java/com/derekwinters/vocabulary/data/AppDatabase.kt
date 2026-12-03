@@ -12,10 +12,11 @@ import androidx.room.TypeConverters
  * foreign key from a user table to a dataset table (WORD-010 invariant). Its schema is exported to
  * `app/schemas/`.
  *
- * Version 1 holds every table the first release needs, so feature work does not change the schema
- * before it ships. Its exported schema, `app/schemas/com.derekwinters.vocabulary.data.AppDatabase/1.json`,
- * is written by the first build (CI uploads it as the `room-schemas` artifact) and committed from
- * there.
+ * Version 1 held every table the first release needed. Version 2 adds the columns of "I already
+ * knew this" and register familiarity (TODAY-014 to TODAY-016, SELECT-011), reached from 1 by
+ * [Migrations.MIGRATION_1_2]. Each version's exported schema,
+ * `app/schemas/com.derekwinters.vocabulary.data.AppDatabase/<version>.json`, is committed
+ * (CORE-SCHEMA-001).
  */
 @Database(
     entities = [
@@ -34,7 +35,7 @@ import androidx.room.TypeConverters
         SelectionTraceEntity::class,
         TraceCandidateEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -59,7 +60,9 @@ abstract class AppDatabase : RoomDatabase() {
         const val NAME = "vocabulary.db"
 
         fun build(context: Context): AppDatabase =
-            Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME).build()
+            Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, NAME)
+                .addMigrations(*Migrations.ALL)
+                .build()
 
         /** An in-memory database for tests. */
         fun inMemory(context: Context): AppDatabase =

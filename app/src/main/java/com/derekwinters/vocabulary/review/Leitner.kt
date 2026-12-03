@@ -28,6 +28,13 @@ object Leitner {
         return LeitnerState(newBox, date.plusDays(interval(newBox).toLong()))
     }
 
+    /**
+     * REVIEW-008: the state a word marked known keeps when it has review answers from an earlier
+     * meeting: the last box, due its interval after [date]. A word without any leaves review.
+     */
+    fun known(date: LocalDate): LeitnerState =
+        LeitnerState(Rules.LEITNER_LAST_BOX, date.plusDays(interval(Rules.LEITNER_LAST_BOX).toLong()))
+
     /** REVIEW-004: due when the due date is today or earlier. */
     fun isDue(due: LocalDate, today: LocalDate): Boolean = !due.isAfter(today)
 }

@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.data
 
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.selection.TagWeightUse
 import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.WordSnapshot
@@ -20,4 +21,5 @@ internal object ColumnJson {
     val snapshots: KSerializer<List<WordSnapshot>> = ListSerializer(WordSnapshot.serializer())
     val tagWeightUses: KSerializer<List<TagWeightUse>> = ListSerializer(TagWeightUse.serializer())
     val weights: KSerializer<Map<String, Double>> = MapSerializer(String.serializer(), Double.serializer())
+    val registerUses: KSerializer<List<RegisterUse>> = ListSerializer(RegisterUse.serializer())
 }

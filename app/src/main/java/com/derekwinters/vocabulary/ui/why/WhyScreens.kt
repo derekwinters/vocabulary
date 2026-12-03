@@ -218,7 +218,7 @@ private fun CandidateCard(c: TraceCandidateEntity, tagLabels: Map<String, String
                 )
                 Text(WhyNumbers.percent(c.probability), style = MaterialTheme.typography.titleMedium)
             }
-            Text("Level ${c.wordLevel} · ${c.pos}", style = MaterialTheme.typography.bodyMedium)
+            Text(TraceText.candidateLine(c), style = MaterialTheme.typography.bodyMedium)
             Text(TraceText.scoreLine(c), style = MaterialTheme.typography.bodySmall)
             if (expanded) {
                 if (c.tags.isEmpty()) {
