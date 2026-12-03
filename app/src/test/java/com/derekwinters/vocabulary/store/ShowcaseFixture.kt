@@ -575,13 +575,14 @@ object ShowcaseFixture {
 
     /** SETTINGS-009: the bundled word list's version, licence and attribution, as seeded. */
     val datasetInfo = DatasetInfoEntity(
-        datasetVersion = "2026.12.03",
+        datasetVersion = "2026.12.04",
         schemaVersion = 1,
         license = "CC BY-SA 4.0",
         attribution = listOf(
             "wordfreq · CC BY-SA 4.0 · Word frequencies (Zipf scale, wordfreq 3.1.1 by Robyn Speer) used to assign levels. · https://github.com/rspeer/wordfreq",
             "Open English WordNet 2024 · CC BY 4.0 · Definitions, parts of speech, synonyms, word forms and pronunciations; some definitions edited. · https://github.com/globalwordnet/english-wordnet",
             "Princeton WordNet 3.0 · WordNet 3.0 License · Open English WordNet is derived from Princeton WordNet. WordNet 3.0 Copyright 2006 by Princeton University. · https://wordnet.princeton.edu/",
+            "English Wiktionary · CC BY-SA 4.0 · Informal, colloquial and slang labels, extracted by Kaikki.org (wiktextract), used to move spoken words to easier levels. · https://en.wiktionary.org/",
         ),
     )
 

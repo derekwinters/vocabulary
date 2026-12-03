@@ -33,8 +33,9 @@ stored in Room (BACKUP-007) and applies at once; there is no Save button.
   (`versionName`); "Words: dataset *datasetVersion*, *license*" followed by each `attribution`
   line verbatim (WORD-001); the statement "Word frequencies from wordfreq 3.1 by Robyn Speer
   (CC BY-SA 4.0), which includes data derived from SUBTLEX and OpenSubtitles. Definitions from
-  Open English WordNet 2024 (CC BY 4.0), based on Princeton WordNet 3.0 (WordNet License). The
-  word list is shared under CC BY-SA 4.0."; the app's own licence (no open-source licence is
+  Open English WordNet 2024 (CC BY 4.0), based on Princeton WordNet 3.0 (WordNet License).
+  Informal, colloquial and slang labels from English Wiktionary (CC BY-SA 4.0), extracted by
+  Kaikki.org. The word list is shared under CC BY-SA 4.0."; the app's own licence (no open-source licence is
   granted for the app's own code, docs/licenses.md); and the licences of the bundled open-source libraries. Links
   open in the user's browser; the app itself makes no connection (PRIV-001).
 

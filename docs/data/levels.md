@@ -85,15 +85,62 @@ four levels above `level` (fewer than two only where level 1 stops it). About
 Rare words with no common base, such as *finagle* and *obsequious*, keep their
 level.
 
+## Easier than their frequency: spoken-register words
+
+Frequency also under-rates words people mostly hear rather than read. Written
+corpora dominate wordfreq, so a word that is common in conversation but rare in
+print looks harder than it is. So `select_candidates.py` (rule 9, WORD-015)
+uses the register labels of English Wiktionary:
+
+- **Which labels.** Only *informal*, *colloquial* and *slang* move a word.
+  The labels file also records *formal*, *literary*, *archaic* and *dated*;
+  they move nothing.
+- **Which sense.** The labels must belong to the word's primary sense: the
+  Wiktionary sense, of the word's primary part of speech, whose gloss matches
+  the word's primary WordNet definition (with its synonyms). A gloss matches
+  when it shares at least two content words with it, the Dice overlap is at
+  least 0.25, and no other gloss scores as high. When no gloss matches that
+  clearly, more than half of that part of speech's senses must carry such a
+  label (half is not enough). A matched sense without such a label means no
+  move, however many other senses have one.
+- **How far.** Two levels easier, never below level 1. It stacks with the
+  derivative rule, but the two together move a word at most four levels
+  (*gutless*: derivative of *gut* and informal, 8 → 4), so `frequencyLevel`
+  stays one to four above `level`.
+- **Never harder, never removed.** A label only ever lowers a level. A word
+  Wiktionary does not label, or does not have, keeps its other levels, and no
+  label adds or drops a candidate.
+
+The labels are a pinned input, `data/wiktionary-labels.tsv`, extracted from
+Kaikki.org's wiktextract dump of English Wiktionary (CC BY-SA 4.0); its
+header records the source URL, the download date and the SHA-256 of the
+extract (see [the pipeline](pipeline.md)). Each candidate row records why it
+moved: `derivedFrom` for the derivative rule and `registerLabel` (`labels`,
+`match` = `sense` or `majority`, and the matched `gloss`) for this one. The
+published `words.json` keeps only `frequencyLevel`.
+
+47 published words moved with the December 2026 extract, for example
+*pricey* and *freaky* (4 → 2), *faze* and *peeve* (6 → 4), *bamboozle* and
+*kibosh* (10 → 8), *copacetic* (12 → 10) and *mingy* (15 → 13). Wiktionary
+does not label every spoken word: *nitpick*, *scraggly*, *kibitz* and
+*finagle* carry no informal, colloquial or slang label in its primary sense
+(or none at all), so they keep their frequency level, as does *castigate*,
+which is labelled formal.
+
 ## Known limitations
 
 - Frequency counts spellings, not meanings. "August" (the month) inflates
   "august" (dignified). Such words carry a caveat in the candidate files and
   were reviewed by hand.
-- Frequency is not difficulty. Transparent derivatives are now demoted (see
-  above), but the check is deliberately conservative: a derivative it misses,
-  or a word whose meaning is easy for another reason, can still be easier
-  than its level suggests.
+- Frequency is not difficulty. Transparent derivatives and words Wiktionary
+  labels informal, colloquial or slang are now moved easier (see above), but
+  both checks are deliberately conservative: a derivative they miss, a spoken
+  word Wiktionary does not label (*nitpick*, *kibitz*), or a word whose
+  meaning is easy for another reason, can still be easier than its level
+  suggests.
+- The sense match is a word-overlap heuristic. It can pick the wrong
+  Wiktionary sense when glosses are short or worded very differently from
+  WordNet's; the majority fallback then decides.
 - Frequency counts a lemma's own spelling only. A word mostly met in an
   inflected form (*abash* beside the far more common *abashed*) looks rarer
   than it is; writers drop such words rather than the pipeline adjusting

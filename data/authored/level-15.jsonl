@@ -12,7 +12,6 @@
 {"word": "uncoerced", "keep": false}
 {"word": "glooming", "keep": false}
 {"word": "opprobrious", "keep": true, "examples": [{"text": "The opprobrious comments under her post were awful.", "contexts": ["tech"]}, {"text": "He received opprobrious letters after the vote.", "contexts": ["politics"]}, {"text": "The coach's opprobrious rant got him fined.", "contexts": ["sports"]}], "usageTip": "Use it for harsh, insulting criticism meant to shame someone.", "tags": ["communication", "social", "formal"]}
-{"word": "piffling", "keep": true, "examples": [{"text": "Don't stress over a piffling parking fine.", "contexts": ["money", "travel"]}, {"text": "They argued about some piffling detail of the menu.", "contexts": ["food"]}, {"text": "It's a piffling amount, I'll pay it.", "contexts": ["shopping"]}], "usageTip": "A breezy, British-sounding word for trivial and not worth worrying about.", "tags": ["everyday", "casual"]}
 {"word": "sopranino", "keep": false}
 {"word": "subaquatic", "keep": false}
 {"word": "apochromatic", "keep": false}
@@ -24,12 +23,10 @@
 {"word": "nonreturnable", "keep": true, "examples": [{"text": "Sale items are nonreturnable.", "contexts": ["shopping"]}, {"text": "The tickets are nonreturnable, so choose carefully.", "contexts": ["entertainment"]}, {"text": "I bought a nonreturnable sofa and regret it.", "contexts": ["home"]}], "usageTip": "Use it for items you can't take back to the store.", "tags": ["shopping", "casual"]}
 {"word": "putrescent", "keep": true, "examples": [{"text": "Something putrescent is hiding in the back of the fridge.", "contexts": ["food", "home"]}, {"text": "The putrescent seaweed on the beach smelled awful.", "contexts": ["nature", "travel"]}, {"text": "The gym bag reached a putrescent state over the holiday.", "contexts": ["sports"]}], "usageTip": "A vivid word for rotting and starting to stink.", "tags": ["food", "nature", "written"]}
 {"word": "rubicund", "keep": true, "examples": [{"text": "The rubicund fisherman sold us fresh crab.", "contexts": ["food"]}, {"text": "My grandpa's rubicund cheeks glow at Christmas.", "contexts": ["family"]}, {"text": "After the hike, we all looked rubicund.", "contexts": ["travel", "nature"]}], "usageTip": "A colorful word for a rosy, ruddy face, often from fresh air, laughter or drink.", "tags": ["body", "health", "written"]}
-{"word": "rumbustious", "keep": true, "examples": [{"text": "The rumbustious kids flattened the flower bed.", "contexts": ["family", "home"]}, {"text": "It was a rumbustious party with a brass band.", "contexts": ["social"]}, {"text": "Their rumbustious fans sing the whole match.", "contexts": ["sports"]}], "usageTip": "A British word for loud, boisterous and full of energy.", "tags": ["social", "family", "casual"]}
 {"word": "smatter", "keep": false}
 {"word": "stubbled", "keep": false}
 {"word": "unwonted", "keep": true, "examples": [{"text": "My boss was in an unwonted good mood today.", "contexts": ["work"]}, {"text": "The street had an unwonted silence.", "contexts": ["home"]}, {"text": "She spoke with unwonted sharpness.", "contexts": ["communication"]}], "usageTip": "A formal word for unusual or out of character for someone.", "tags": ["everyday", "written"]}
 {"word": "insatiate", "keep": false}
-{"word": "jiggered", "keep": false}
 {"word": "nutbrown", "keep": false}
 {"word": "pleonastic", "keep": false}
 {"word": "untilled", "keep": false}
@@ -208,7 +205,6 @@
 {"word": "idiographic", "keep": false}
 {"word": "justificatory", "keep": false}
 {"word": "lxxvii", "keep": false}
-{"word": "mingy", "keep": true, "examples": [{"text": "The cafe gave us a mingy bit of cream.", "contexts": ["food"]}, {"text": "He's too mingy to tip.", "contexts": ["money"]}, {"text": "That's a mingy raise for a year of overtime.", "contexts": ["work"]}], "usageTip": "British slang for stingy or mean with money or portions.", "tags": ["money", "slang"]}
 {"word": "taloned", "keep": false}
 {"word": "ulcerous", "keep": false}
 {"word": "uppish", "keep": true, "examples": [{"text": "She got a bit uppish after her promotion.", "contexts": ["work"]}, {"text": "The uppish waiter sighed at our order.", "contexts": ["food"]}, {"text": "Don't get uppish with me, young man.", "contexts": ["family"]}], "usageTip": "An old-fashioned casual word for snooty and above yourself.", "tags": ["social", "casual"]}
@@ -287,7 +283,6 @@
 {"word": "dextrorotatory", "keep": false}
 {"word": "fastigiate", "keep": false}
 {"word": "granulose", "keep": false}
-{"word": "hoopy", "keep": false}
 {"word": "inspiriting", "keep": true, "examples": [{"text": "Her inspiriting speech got everyone moving.", "contexts": ["work"]}, {"text": "The view from the summit was inspiriting.", "contexts": ["travel"]}, {"text": "It was inspiriting to see so many volunteers.", "contexts": ["social"]}], "usageTip": "Use it for something that lifts your spirits and encourages you.", "tags": ["emotions", "formal"]}
 {"word": "lxxv", "keep": false}
 {"word": "pettifog", "keep": false}
@@ -440,7 +435,6 @@
 {"word": "epiglottitis", "keep": false}
 {"word": "evildoing", "keep": true, "examples": [{"text": "The movie's villain plotted evildoing all day.", "contexts": ["entertainment"]}, {"text": "Kids pretend to fight evildoing at recess.", "contexts": ["school"]}, {"text": "The cat's evildoing includes knocking cups off tables.", "contexts": ["home"]}], "usageTip": "Use it for wicked or criminal acts, often a bit dramatically.", "tags": ["social", "law", "written"]}
 {"word": "fascicule", "keep": false}
-{"word": "foodgasm", "keep": false}
 {"word": "frequentative", "keep": false}
 {"word": "leucotomy", "keep": false}
 {"word": "logorrhea", "keep": true, "examples": [{"text": "His logorrhea made the meeting run an hour over.", "contexts": ["work"]}, {"text": "Coffee gives me logorrhea.", "contexts": ["food"]}, {"text": "The podcast host suffers from logorrhea.", "contexts": ["entertainment"]}], "usageTip": "A jokey, clinical-sounding word for talking way too much.", "tags": ["communication", "written"]}
@@ -556,7 +550,6 @@
 {"word": "dehisce", "keep": false}
 {"word": "cagily", "keep": true, "examples": [{"text": "He cagily avoided my question about his salary.", "contexts": ["money"]}, {"text": "She cagily said she 'might' come.", "contexts": ["social"]}, {"text": "They spoke cagily about the new project.", "contexts": ["work"]}], "usageTip": "Use it for answering in a guarded, secretive way.", "tags": ["communication", "social", "casual"]}
 {"word": "dehumidify", "keep": false}
-{"word": "deucedly", "keep": true, "examples": [{"text": "It's deucedly cold this morning.", "contexts": ["weather"]}, {"text": "That's a deucedly good sandwich.", "contexts": ["food"]}, {"text": "This puzzle is deucedly hard.", "contexts": ["entertainment"]}], "usageTip": "An old-fashioned British intensifier meaning 'extremely', used for fun.", "tags": ["everyday", "slang"]}
 {"word": "perfidiously", "keep": true, "examples": [{"text": "My friend perfidiously told everyone my secret.", "contexts": ["relationships"]}, {"text": "The cat perfidiously switched loyalty to the neighbor.", "contexts": ["home"]}, {"text": "He perfidiously took credit for my idea.", "contexts": ["work"]}], "usageTip": "A dramatic word for betraying someone deceitfully.", "tags": ["relationships", "written"]}
 {"word": "predicatively", "keep": false}
 {"word": "tendentiously", "keep": true, "examples": [{"text": "The article tendentiously left out key facts.", "contexts": ["politics"]}, {"text": "He tendentiously summarized the meeting.", "contexts": ["work"]}, {"text": "The documentary tendentiously edited interviews.", "contexts": ["entertainment"]}], "usageTip": "Use it for presenting things in a biased, slanted way.", "tags": ["communication", "politics", "formal"]}
@@ -657,7 +650,6 @@
 {"word": "venesection", "keep": false}
 {"word": "azotemia", "keep": false}
 {"word": "cholelithiasis", "keep": false}
-{"word": "dekko", "keep": true, "examples": [{"text": "Have a dekko at this photo.", "contexts": ["social", "tech"]}, {"text": "I'll take a dekko at the car later.", "contexts": ["travel"]}, {"text": "Give the menu a dekko before we order.", "contexts": ["food"]}], "usageTip": "Use it, in British slang, for a quick look.", "tags": ["social", "slang"]}
 {"word": "falanga", "keep": false}
 {"word": "giantism", "keep": false}
 {"word": "hemianopsia", "keep": false}
@@ -668,3 +660,11 @@
 {"word": "lymphangitis", "keep": false}
 {"word": "nooky", "keep": false}
 {"word": "clamorously", "keep": true, "examples": [{"text": "The kids clamorously demanded pancakes.", "contexts": ["family", "food"]}, {"text": "Fans clamorously called for an encore.", "contexts": ["entertainment", "arts"]}, {"text": "The crowd protested clamorously outside.", "contexts": ["politics"]}], "usageTip": "Use it for doing something noisily and insistently.", "tags": ["communication", "written"]}
+{"word": "osteodystrophy", "keep": false}
+{"word": "tritheism", "keep": false}
+{"word": "abaxially", "keep": false}
+{"word": "standdown", "keep": false}
+{"word": "prolepsis", "keep": true, "examples": [{"text": "Her prolepsis was smart: she answered my 'but it's expensive' before I could say it.", "contexts": ["shopping", "communication"]}, {"text": "Starting the pitch with prolepsis, he dealt with every objection up front.", "contexts": ["work"]}, {"text": "My kid's prolepsis is impressive: 'I know you'll say no, but hear me out.'", "contexts": ["family"]}], "usageTip": "Use it for the trick of answering an objection before anyone raises it, mostly when talking about arguments or speeches.", "tags": ["communication", "written"]}
+{"word": "pusillanimity", "keep": true, "examples": [{"text": "Skipping the karaoke because I was scared? Pure pusillanimity on my part.", "contexts": ["social", "entertainment"]}, {"text": "My pusillanimity kept me from asking for a raise again this year.", "contexts": ["work", "money"]}, {"text": "He blamed his pusillanimity for never texting her back.", "contexts": ["relationships"]}], "usageTip": "Use it, often self-mockingly, for a lack of nerve; it is a grand way of saying 'being a wimp'.", "tags": ["emotions", "written"]}
+{"word": "sprightliness", "keep": true, "examples": [{"text": "Grandpa's sprightliness at ninety puts the rest of us to shame.", "contexts": ["family", "health"]}, {"text": "The puppy's sprightliness wore out the kids before lunch.", "contexts": ["home"]}, {"text": "I love the sprightliness of that little café band on Sundays.", "contexts": ["entertainment", "food"]}], "usageTip": "Use it for lively, bouncy energy, especially in someone you would not expect it from.", "tags": ["emotions", "health", "written"]}
+{"word": "tawdriness", "keep": true, "examples": [{"text": "The tawdriness of that casino lobby, all fake gold and neon, was kind of fun.", "contexts": ["travel", "entertainment"]}, {"text": "She hated the tawdriness of the party decorations from the dollar store.", "contexts": ["shopping", "social"]}, {"text": "There's a certain tawdriness to reality shows that I secretly enjoy.", "contexts": ["entertainment"]}], "usageTip": "Use it for cheap, flashy showiness; it is harsher than 'tacky' and suggests something a bit sleazy.", "tags": ["arts", "shopping", "written"]}

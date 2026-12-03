@@ -11,6 +11,7 @@ connections, so everything it shows comes from this file.
 | [wordfreq](https://github.com/rspeer/wordfreq) 3.1.1 by Robyn Speer | Word frequency (Zipf scale), which sets each word's level | Code Apache 2.0, data [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Open English WordNet](https://en-word.net/) 2024 edition | Definitions, part of speech, pronunciation (IPA), synonyms, irregular forms, topic hints | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Princeton WordNet](https://wordnet.princeton.edu/) 3.0 (basis of Open English WordNet) | As above | [WordNet License](https://wordnet.princeton.edu/license-and-commercial-use) (permissive, attribution) |
+| [English Wiktionary](https://en.wiktionary.org/), via the [Kaikki.org](https://kaikki.org/) wiktextract extract (snapshot pinned in `data/wiktionary-labels.tsv`) | Informal, colloquial and slang labels that move spoken words to easier levels (WORD-015) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), Wiktionary contributors |
 | Original writing for this project | Casual example sentences, usage tips, tags, definition overrides | Part of the dataset, CC BY-SA 4.0 |
 
 wordfreq's data is built from Wikipedia, OpenSubtitles 2018, SUBTLEX
@@ -30,7 +31,9 @@ share-alike term applies to the dataset, not the code.
 
 - **WordNet example sentences** are kept in the candidate files for reference
   only. They are never shipped; every example in the app is original.
-- **Wiktionary** (CC BY-SA / GFDL) and commercial dictionaries are not used.
+- **Wiktionary** text is not shipped: only its register labels are used, to
+  set levels (its glosses stay in `data/wiktionary-labels.tsv` for matching
+  and are never shown in the app). Commercial dictionaries are not used.
 - **SUBTLEX** is not downloaded directly; it reaches us only through wordfreq,
   which has permission to redistribute it.
 - No text is copied from books, films, song lyrics or websites.
