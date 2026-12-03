@@ -1,6 +1,7 @@
 package com.derekwinters.vocabulary.data
 
 import androidx.room.TypeConverter
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.selection.TagWeightUse
 import com.derekwinters.vocabulary.words.Example
 import com.derekwinters.vocabulary.words.WordSnapshot
@@ -58,4 +59,10 @@ class Converters {
 
     @TypeConverter
     fun jsonToWeights(text: String): Map<String, Double> = ColumnJson.json.decodeFromString(ColumnJson.weights, text)
+
+    @TypeConverter
+    fun registerUsesToJson(list: List<RegisterUse>): String = ColumnJson.json.encodeToString(ColumnJson.registerUses, list)
+
+    @TypeConverter
+    fun jsonToRegisterUses(text: String): List<RegisterUse> = ColumnJson.json.decodeFromString(ColumnJson.registerUses, text)
 }

@@ -149,12 +149,25 @@ interface WordRecordDao {
     @Query("SELECT COUNT(*) FROM word_records WHERE date = :date AND kind = :kind")
     suspend fun countOn(date: LocalDate, kind: String): Int
 
-    /** TODAY-002: the answer is written once; returns 0 when the record was already answered. */
+    /**
+     * TODAY-002: the answer, with its *p* (TODAY-008, kept for TODAY-015), is written once;
+     * returns 0 when the record was already answered.
+     */
     @Query(
-        "UPDATE word_records SET answeredAt = :answeredAt, chosenOption = :chosenOption, correct = :correct " +
-            "WHERE id = :id AND answeredAt IS NULL",
+        "UPDATE word_records SET answeredAt = :answeredAt, chosenOption = :chosenOption, correct = :correct, " +
+            "expected = :expected WHERE id = :id AND answeredAt IS NULL",
     )
-    suspend fun setAnswer(id: Long, answeredAt: Instant, chosenOption: Int?, correct: Boolean): Int
+    suspend fun setAnswer(id: Long, answeredAt: Instant, chosenOption: Int?, correct: Boolean, expected: Double): Int
+
+    /**
+     * TODAY-014, TODAY-015 invariant: marks a correctly answered record known, once; returns 0 when
+     * it is not answered correctly, has no stored *p*, or is already marked.
+     */
+    @Query(
+        "UPDATE word_records SET knewItAt = :at WHERE id = :id AND answeredAt IS NOT NULL AND correct = 1 " +
+            "AND expected IS NOT NULL AND knewItAt IS NULL",
+    )
+    suspend fun setKnewIt(id: Long, at: Instant): Int
 
     @Query("SELECT * FROM word_records ORDER BY date, id")
     suspend fun all(): List<WordRecordEntity>
@@ -237,6 +250,10 @@ interface ReviewDao {
     @Query("SELECT COUNT(*) FROM review_answers WHERE wordId = :wordId")
     suspend fun answerCount(wordId: String): Int
 
+    /** REVIEW-008: a word marked known with no review answers leaves review. */
+    @Query("DELETE FROM review_states WHERE wordId = :wordId")
+    suspend fun deleteState(wordId: String)
+
     @Query("SELECT * FROM review_answers ORDER BY answeredAt, id")
     suspend fun answers(): List<ReviewAnswerEntity>
 
@@ -262,6 +279,10 @@ interface LevelEventDao {
 
     @Query("SELECT * FROM level_events ORDER BY at, id")
     suspend fun all(): List<LevelEventEntity>
+
+    /** TODAY-016: when the knew-it streak last lifted the weekly limit; null when it never did. */
+    @Query("SELECT MAX(at) FROM level_events WHERE weeklyLimitLifted = 1")
+    suspend fun lastLiftAt(): Instant?
 
     @Query("SELECT * FROM level_events ORDER BY at, id")
     fun observeAll(): Flow<List<LevelEventEntity>>

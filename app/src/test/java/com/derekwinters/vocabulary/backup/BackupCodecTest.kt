@@ -209,6 +209,32 @@ class BackupCodecTest {
         assertInvalid(root().editItem("placements", 0) { p -> p.editItem("questions", 0) { it.withField("correctOption", num(9)) } }.toString())
     }
 
+    // BACKUP-011: the v1 fixture has no knew-it or register fields; they read as their defaults.
+    @Test
+    fun olderFilesReadTheNewFieldsAsDefaults() {
+        val file = valid(fixture)
+        assertNull(file.days.single().expected)
+        assertNull(file.days.single().knewItAt)
+        assertTrue(file.levelEvents.none { it.knewIt || it.weeklyLimitLifted })
+        val trace = file.traces!!.single()
+        assertTrue(trace.registers.isEmpty())
+        assertTrue(trace.candidates.all { it.registerOffset == 0 })
+    }
+
+    // BACKUP-011: a knew-it mark parses and sits on a correct answer; p is within 0 to 1.
+    @Test
+    fun knewItFieldsAreChecked() {
+        val marked = root().editItem("days", 0) { it.withField("expected", num(0.5)).withField("knewItAt", str("2026-12-03T09:01:00-05:00")) }
+        val file = valid(marked.toString())
+        assertEquals("2026-12-03T09:01:00-05:00", file.days.single().knewItAt)
+        assertEquals(0.5, file.days.single().expected!!, 0.0)
+        assertInvalid(marked.editItem("days", 0) { it.withField("knewItAt", str("yesterday")) }.toString())
+        assertInvalid(marked.editItem("days", 0) { it.withField("correct", JsonPrimitive(false)).withField("chosenOption", num(0)) }.toString())
+        assertInvalid(marked.editItem("days", 0) { it.withField("expected", num(1.5)) }.toString())
+        // A practice word never answered cannot be marked.
+        assertInvalid(root().editItem("practice", 0) { it.withField("knewItAt", str("2026-12-03T09:01:00-05:00")) }.toString())
+    }
+
     // BACKUP-005: two entries the database keeps one of are refused before anything changes.
     @Test
     fun duplicatesAreRefused() {

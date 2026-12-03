@@ -12,6 +12,8 @@ import com.derekwinters.vocabulary.data.VoteEntity
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.answered
 import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.selection.RegisterFamiliarity
+import com.derekwinters.vocabulary.selection.SelectionEngine
 import com.derekwinters.vocabulary.steering.TagWeights
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -84,7 +86,10 @@ object TraceText {
     /** How far from 1 a tagFactor may be and still read "slightly" above or below average. */
     const val SLIGHT_BAND = 0.1
 
-    /** WHY-003: every trace value, labelled in plain words. */
+    /**
+     * WHY-003, WHY-008: every trace value, labelled in plain words, with one row per register
+     * (answered, known, offset) when the trace stored them.
+     */
     fun facts(trace: SelectionTraceEntity): List<Fact> = listOf(
         Fact("Your level (L)", trace.level.toString()),
         Fact("Your level score (s)", WhyNumbers.num(trace.levelScore)),
@@ -94,8 +99,20 @@ object TraceText {
         Fact("Seed", WhyNumbers.seed(trace.seed)),
         Fact("Random number (r)", WhyNumbers.num(trace.r, 6)),
         Fact("Score sum", WhyNumbers.num(trace.scoreSum, 4)),
-        Fact("Algorithm version", trace.algorithmVersion.toString()),
-    )
+    ) + trace.registers.map { r ->
+        Fact(
+            "Register ${r.tag}",
+            "knew ${r.known} of ${r.answered} · " +
+                if (r.offset > 0) "target +${r.offset}" else "no change",
+        )
+    } + Fact("Algorithm version", trace.algorithmVersion.toString())
+
+    /** WHY-008: a candidate's level and part of speech, with its register offset when above 0. */
+    fun candidateLine(c: TraceCandidateEntity): String =
+        "Level ${c.wordLevel} · ${c.pos}" + if (c.registerOffset > 0) " · register target +${c.registerOffset}" else ""
+
+    /** "one level", "2 levels". */
+    private fun levels(n: Int): String = if (n == 1) "one level" else "$n levels"
 
     /** "one level above your target", "at your target level", "2 levels below your target". */
     fun levelRelation(wordLevel: Int, targetLevel: Int): String {
@@ -126,8 +143,18 @@ object TraceText {
     fun sentence(trace: SelectionTraceEntity, chosen: TraceCandidateEntity): String {
         val sb = StringBuilder()
         sb.append("${chosen.word} was drawn with a ${WhyNumbers.percent(chosen.probability)} chance. ")
-        sb.append("It is ${levelRelation(chosen.wordLevel, trace.targetLevel)} (levelFit ${WhyNumbers.num(chosen.levelFit)})")
+        // WHY-008: a register offset compares the level with the word's own target, and says why.
+        val register = RegisterFamiliarity.register(chosen.tags.map { it.tag }, trace.registers, chosen.registerOffset)
+        val ownTarget = SelectionEngine.ownTarget(trace.targetLevel, if (register != null) chosen.registerOffset else 0)
+        val forRegister = if (register != null) " for ${register.tag} words" else ""
+        sb.append("It is ${levelRelation(chosen.wordLevel, ownTarget)}$forRegister (levelFit ${WhyNumbers.num(chosen.levelFit)})")
         sb.append(" and its tags ${tagRelation(chosen.tagFactor)} (tagFactor ${WhyNumbers.num(chosen.tagFactor)}).")
+        if (register != null) {
+            sb.append(
+                " You already knew ${register.known} of the ${register.answered} ${register.tag} words you answered, " +
+                    "so ${register.tag} words are aimed ${levels(chosen.registerOffset)} higher for you (target $ownTarget).",
+            )
+        }
         if (chosen.noveltyFactor < Rules.NOVELTY_NEW) {
             val why = if (trace.poolExhausted) {
                 "It came back from an exhausted pool"
@@ -178,12 +205,27 @@ object LevelEventText {
         return if (event.word != null) "$source · ${event.word} (level ${event.wordLevel})" else source
     }
 
+    /** WHY-005: a knew-it top-up (TODAY-015) and a lifted move (TODAY-016) say so. */
     fun facts(event: LevelEventEntity): List<Fact> = buildList {
-        event.outcome?.let { add(Fact("Outcome", if (it == 1) "Right" else "Wrong or I don't know")) }
+        event.outcome?.let {
+            val outcome = when {
+                event.knewIt -> "I already knew this"
+                it == 1 -> "Right"
+                else -> "Wrong or I don't know"
+            }
+            add(Fact("Outcome", outcome))
+        }
+        if (event.knewIt) {
+            val step = Rules.KNEW_IT_LEARNING_RATE - Rules.LEVEL_LEARNING_RATE
+            add(Fact("Step", "knew-it top-up: ${WhyNumbers.num(step, 3)} × (1 − p)"))
+        }
         event.expected?.let { add(Fact("Expected chance (p)", WhyNumbers.percent(it))) }
         add(Fact("Level score (s)", "${WhyNumbers.num(event.scoreBefore)} → ${WhyNumbers.num(event.scoreAfter)}"))
         add(Fact("Level (L)", "${event.levelBefore} → ${event.levelAfter}"))
         if (event.heldByWeeklyLimit) add(Fact("Note", "held by the weekly limit"))
+        if (event.weeklyLimitLifted) {
+            add(Fact("Note", "weekly limit lifted by ${Rules.KNEW_IT_STREAK_FOR_LIFT} knew-it answers in a row"))
+        }
     }
 }
 
@@ -257,8 +299,9 @@ object RulesText {
             "SELECT-004, SELECT-005",
             listOf(
                 "score = levelFit × tagFactor × noveltyFactor.",
-                "levelFit is ${n(Rules.LEVEL_FIT_ON_TARGET)} at the target level and " +
-                    "${n(Rules.LEVEL_FIT_OFF_TARGET)} one level off it.",
+                "levelFit is ${n(Rules.LEVEL_FIT_ON_TARGET)} at the target level, " +
+                    "${n(Rules.LEVEL_FIT_OFF_TARGET)} one level off it and ${n(Rules.LEVEL_FIT_FAR)} two levels off " +
+                    "(only for a familiar register's words).",
                 "tagFactor is the geometric mean of the weights of the word's tags; a tag with no counted " +
                     "votes weighs ${n(Rules.TAG_WEIGHT_NEUTRAL)}.",
                 "noveltyFactor is ${n(Rules.NOVELTY_NEW)} for a word never shown, " +
@@ -266,6 +309,19 @@ object RulesText {
                     "a placement test, and days since last shown ÷ ${n(Rules.NOVELTY_RECYCLE_DAYS)}, kept within " +
                     "${n(Rules.NOVELTY_FLOOR)} to ${n(Rules.NOVELTY_CAP)}, for a word back from an exhausted pool.",
                 "Every factor has a floor above zero, so every pool word can be drawn: tags steer, never exclude.",
+            ),
+        ),
+        RuleSection(
+            "Registers you already know",
+            "SELECT-011, SELECT-012",
+            listOf(
+                "For each register (casual, formal, written, slang), the words you answered with it are counted, " +
+                    "and how many of them you marked \"I already knew this\".",
+                "After at least ${Rules.REGISTER_MIN_ANSWERS} answered words, a register you knew at least " +
+                    "${Rules.REGISTER_FAMILIAR_NUMERATOR}/${Rules.REGISTER_FAMILIAR_DENOMINATOR} of is familiar: its words " +
+                    "are aimed ${Rules.REGISTER_OFFSET} level higher (their own target is T + ${Rules.REGISTER_OFFSET}), " +
+                    "and its words one level above the range join the pool.",
+                "No word ever leaves the pool: familiarity shifts the target, never excludes.",
             ),
         ),
         RuleSection(
@@ -306,6 +362,19 @@ object RulesText {
                 "When s rounds to a different level, L moves one step toward it, at most once every " +
                     "${Rules.LEVEL_CHANGE_HOLD_DAYS} days; otherwise the change is held by the weekly limit.",
                 "A placement test, retake or skip sets L and s = L at once.",
+            ),
+        ),
+        RuleSection(
+            "I already knew this",
+            "TODAY-014, TODAY-015, TODAY-016, REVIEW-008",
+            listOf(
+                "After a right answer, the card offers \"I already knew this\". Tap it when the word was not new to you.",
+                "It counts as double a right answer: s moves by ${n(Rules.KNEW_IT_LEARNING_RATE)} × (1 − p) in all, " +
+                    "the ${n(Rules.LEVEL_LEARNING_RATE)} × (1 − p) of the answer plus a top-up of " +
+                    "${n(Rules.KNEW_IT_LEARNING_RATE - Rules.LEVEL_LEARNING_RATE)} × (1 − p), never more.",
+                "The word skips review.",
+                "${Rules.KNEW_IT_STREAK_FOR_LIFT} knew-it answers in a row lift the weekly limit for one step up; " +
+                    "any other answer starts the count again, and so does the lifted step.",
             ),
         ),
         RuleSection(

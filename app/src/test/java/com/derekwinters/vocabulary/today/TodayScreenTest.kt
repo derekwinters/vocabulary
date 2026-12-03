@@ -146,6 +146,36 @@ class TodayScreenTest : ShowcaseComposeTest() {
         assertEquals(1, reminderCancels)
     }
 
+    // TODAY-014: "I already knew this" shows only under a correct answer; tapping it marks the word
+    // known once and the card says "You already knew this".
+    @Test
+    fun knewItShowsAfterACorrectAnswerOnly() {
+        show(newViewModel())
+        waitForQuiz()
+        val chosen = checkNotNull(record(today))
+        tap(WordTags.option(chosen.correctOption))
+        waitForCard()
+        waitFor(hasTestTag(WordTags.KNEW_IT))
+        composeRule.onAllNodesWithTag(WordTags.KNEW_IT_DONE).assertCountEquals(0)
+
+        tap(WordTags.KNEW_IT)
+        waitFor(hasTestTag(WordTags.KNEW_IT_DONE))
+        composeRule.onNodeWithText(context.getString(R.string.card_knew_it_done)).assertIsDisplayed()
+        composeRule.onAllNodesWithTag(WordTags.KNEW_IT).assertCountEquals(0)
+        assertTrue(checkNotNull(record(today)).knewItAt != null)
+
+        // Tomorrow's word answered wrong offers nothing.
+        clock.set(LocalDateTime.of(2026, 12, 5, 9, 0))
+        val vm = newViewModel()
+        show(vm)
+        waitForQuiz()
+        val next = checkNotNull(record(tomorrow))
+        tap(WordTags.option((next.correctOption + 1) % next.options.size))
+        waitForCard()
+        composeRule.onAllNodesWithTag(WordTags.KNEW_IT).assertCountEquals(0)
+        composeRule.onAllNodesWithTag(WordTags.KNEW_IT_DONE).assertCountEquals(0)
+    }
+
     // TODAY-003: "I don't know" answers at once and says so; nothing counts as chosen.
     @Test
     fun dontKnowAnswersAtOnce() {

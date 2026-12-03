@@ -98,6 +98,15 @@ class PracticeViewModel(private val repository: VocabularyRepository) : ViewMode
         job = viewModelScope.launch { repository.answerWord(quiz.quiz.recordId, option) }
     }
 
+    private var knewItJob: Job? = null
+
+    /** TODAY-014: "I already knew this" on the shown practice word; the repository applies it once. */
+    fun knewIt() {
+        val card = (state.value as? WordUiState.Revealed)?.card ?: return
+        if (card.knewIt != KnewItUi.OFFERED || knewItJob?.isActive == true) return
+        knewItJob = viewModelScope.launch { repository.knewIt(card.recordId) }
+    }
+
     companion object {
         fun factory(app: VocabularyApp): ViewModelProvider.Factory = viewModelFactory {
             initializer { PracticeViewModel(app.repository) }
@@ -118,6 +127,7 @@ fun PracticeContent(
     onAnother: () -> Unit,
     onDone: () -> Unit,
     voteRow: @Composable (WordCardUi) -> Unit = {},
+    onKnewIt: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -142,6 +152,7 @@ fun PracticeContent(
                 WordCard(
                     card = state.card,
                     onWhy = onWhy,
+                    onKnewIt = onKnewIt,
                     voteRow = { voteRow(state.card) },
                     actions = {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -170,6 +181,7 @@ fun PracticeScreen(viewModel: PracticeViewModel, onDone: () -> Unit, onWhy: (Lon
         onAnother = viewModel::another,
         onDone = onDone,
         voteRow = { card -> WordVoteRow(card.snapshot, viewModel.votes) },
+        onKnewIt = viewModel::knewIt,
     )
 }
 

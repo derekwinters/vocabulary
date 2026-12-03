@@ -2,6 +2,7 @@ package com.derekwinters.vocabulary.backup
 
 import com.derekwinters.vocabulary.data.OnboardingStep
 import com.derekwinters.vocabulary.data.WordRecordKind
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.words.WordFixtures
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -29,6 +30,31 @@ class BackupMapperTest {
         val tables = BackupMapper.toTables(fixture, WordFixtures.index)
         assertEquals(fixture, BackupMapper.toFile(tables, header, includeTraces = true))
         assertEquals(fixture.copy(traces = null), BackupMapper.toFile(tables, header, includeTraces = false))
+    }
+
+    // BACKUP-009 invariant, BACKUP-011: the knew-it and register fields go through rows and back.
+    @Test
+    fun knewItAndRegisterFieldsAreLossless() {
+        val trace = fixture.traces!!.single()
+        val file = fixture.copy(
+            days = fixture.days.map { it.copy(expected = 0.75, knewItAt = "2026-12-03T09:01:00-05:00") },
+            levelEvents = fixture.levelEvents + fixture.levelEvents.last().copy(
+                at = "2026-12-03T09:01:00-05:00", knewIt = true, weeklyLimitLifted = true,
+            ),
+            traces = listOf(
+                trace.copy(
+                    registers = listOf(RegisterUse("casual", 6, 1, 0), RegisterUse("formal", 5, 4, 1)),
+                    candidates = trace.candidates.map { it.copy(registerOffset = 1) },
+                ),
+            ),
+        )
+        val tables = BackupMapper.toTables(file, WordFixtures.index)
+        val record = tables.records.first { it.kind == WordRecordKind.DAILY }
+        assertEquals(0.75, record.expected!!, 0.0)
+        assertEquals(Instant.parse("2026-12-03T14:01:00Z"), record.knewItAt)
+        assertEquals(true, tables.levelEvents.last().weeklyLimitLifted)
+        assertEquals(2, tables.traces.single().first.registers.size)
+        assertEquals(file, BackupMapper.toFile(tables, header, includeTraces = true))
     }
 
     // BACKUP-007: settings and records become the profile and word records.

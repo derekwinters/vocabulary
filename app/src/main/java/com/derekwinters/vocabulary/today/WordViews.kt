@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,6 +41,8 @@ object WordTags {
     const val DONT_KNOW = "quiz-dont-know"
     const val CARD = "word-card"
     const val WHY = "card-why"
+    const val KNEW_IT = "card-knew-it"
+    const val KNEW_IT_DONE = "card-knew-it-done"
     const val PRACTICE = "card-practice"
     const val ANOTHER = "practice-another"
     const val DONE = "practice-done"
@@ -148,6 +151,32 @@ private fun AnswerBanner(answer: AnswerUi) {
     }
 }
 
+/**
+ * TODAY-014: "I already knew this" under a correct answer, offered only where [onKnewIt] is given
+ * (Today and practice, never the word detail); once tapped, the note "You already knew this".
+ */
+@Composable
+private fun KnewItRow(knewIt: KnewItUi, onKnewIt: (() -> Unit)?) {
+    when (knewIt) {
+        KnewItUi.NONE -> Unit
+        KnewItUi.OFFERED -> if (onKnewIt != null) {
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onKnewIt, modifier = Modifier.testTag(WordTags.KNEW_IT)) {
+                Text(stringResource(R.string.card_knew_it))
+            }
+        }
+        KnewItUi.KNOWN -> {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.card_knew_it_done),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag(WordTags.KNEW_IT_DONE),
+            )
+        }
+    }
+}
+
 @Composable
 private fun SectionTitle(text: String) {
     Text(
@@ -187,7 +216,9 @@ private fun ExampleRow(example: ExampleUi) {
 }
 
 /**
- * TODAY-003, TODAY-004: the revealed card, in order: the answer; the word; IPA; part of speech;
+ * TODAY-003, TODAY-004: the revealed card, in order: the answer, with "I already knew this" under
+ * a correct one where [onKnewIt] is given (TODAY-014; the note "You already knew this" once
+ * tapped, wherever the card shows); the word; IPA; part of speech;
  * level; definition; "Also means"; examples (TODAY-005); "Use it today"; synonyms; [voteRow]
  * (thumbs up and down, TAG-001); "Why this word?" (WHY-002, shown when the card has a trace);
  * then [actions] ("Practice another word" on Today, TODAY-012's buttons on practice).
@@ -197,11 +228,13 @@ fun WordCard(
     card: WordCardUi,
     onWhy: (Long) -> Unit,
     modifier: Modifier = Modifier,
+    onKnewIt: (() -> Unit)? = null,
     voteRow: @Composable () -> Unit = {},
     actions: @Composable () -> Unit = {},
 ) {
     Column(modifier.fillMaxWidth().testTag(WordTags.CARD)) {
         AnswerBanner(card.answer)
+        KnewItRow(card.knewIt, onKnewIt)
         Spacer(Modifier.height(SectionGap))
         HorizontalDivider()
         Spacer(Modifier.height(SectionGap))

@@ -1,5 +1,6 @@
 package com.derekwinters.vocabulary.backup
 
+import com.derekwinters.vocabulary.selection.RegisterUse
 import com.derekwinters.vocabulary.selection.TagWeightUse
 import kotlinx.serialization.Serializable
 
@@ -61,7 +62,7 @@ data class BackupLevel(
     val lastChangeDate: String? = null,
 )
 
-/** TODAY-010. */
+/** TODAY-010; [knewIt] and [weeklyLimitLifted] default to false in an older file (BACKUP-011). */
 @Serializable
 data class BackupLevelEvent(
     val at: String,
@@ -75,6 +76,8 @@ data class BackupLevelEvent(
     val levelBefore: Int,
     val levelAfter: Int,
     val heldByWeeklyLimit: Boolean,
+    val knewIt: Boolean = false,
+    val weeklyLimitLifted: Boolean = false,
 )
 
 /** PLACE-013. */
@@ -101,7 +104,11 @@ data class BackupPlacementQuestion(
     val correct: Boolean,
 )
 
-/** SELECT-008, TODAY-002: a word of the day. Answered when [answeredAt] is set. */
+/**
+ * SELECT-008, TODAY-002: a word of the day. Answered when [answeredAt] is set. [expected] is the
+ * answer's *p* (TODAY-008) and [knewItAt] when it was marked known (TODAY-014); both absent in an
+ * older file (BACKUP-011).
+ */
 @Serializable
 data class BackupDay(
     val date: String,
@@ -112,6 +119,8 @@ data class BackupDay(
     val answeredAt: String? = null,
     val chosenOption: Int? = null,
     val correct: Boolean? = null,
+    val expected: Double? = null,
+    val knewItAt: String? = null,
 )
 
 /** TODAY-012: a practice word, [purpose] `practice-<n>`. */
@@ -126,6 +135,8 @@ data class BackupPractice(
     val answeredAt: String? = null,
     val chosenOption: Int? = null,
     val correct: Boolean? = null,
+    val expected: Double? = null,
+    val knewItAt: String? = null,
 )
 
 /** TAG-004. */
@@ -163,7 +174,10 @@ data class BackupReviewAnswer(
     val dueAfter: String,
 )
 
-/** SELECT-009: a selection trace; linked to its word by [date] and [purpose]. */
+/**
+ * SELECT-009: a selection trace; linked to its word by [date] and [purpose]. [registers] is empty
+ * in an older file or trace (SELECT-011, BACKUP-011).
+ */
 @Serializable
 data class BackupTrace(
     val date: String,
@@ -183,9 +197,10 @@ data class BackupTrace(
     val tagWeights: Map<String, Double>,
     val chosen: BackupWordRef,
     val candidates: List<BackupCandidate>,
+    val registers: List<RegisterUse> = emptyList(),
 )
 
-/** SELECT-009: one candidate row of a trace. */
+/** SELECT-009: one candidate row of a trace; [registerOffset] is 0 in an older file (BACKUP-011). */
 @Serializable
 data class BackupCandidate(
     val poolRank: Int,
@@ -197,4 +212,5 @@ data class BackupCandidate(
     val score: Double,
     val probability: Double,
     val chosen: Boolean,
+    val registerOffset: Int = 0,
 )

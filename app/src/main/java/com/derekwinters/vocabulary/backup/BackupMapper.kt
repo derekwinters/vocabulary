@@ -100,6 +100,8 @@ object BackupMapper {
                     levelBefore = e.levelBefore,
                     levelAfter = e.levelAfter,
                     heldByWeeklyLimit = e.heldByWeeklyLimit,
+                    knewIt = e.knewIt,
+                    weeklyLimitLifted = e.weeklyLimitLifted,
                 )
             },
             placements = tables.placements.map { (p, questions) ->
@@ -133,6 +135,8 @@ object BackupMapper {
                     answeredAt = atOrNull(r.answeredAt),
                     chosenOption = r.chosenOption,
                     correct = r.correct,
+                    expected = r.expected,
+                    knewItAt = atOrNull(r.knewItAt),
                 )
             },
             practice = tables.records.filter { it.kind == WordRecordKind.PRACTICE }.map { r ->
@@ -146,6 +150,8 @@ object BackupMapper {
                     answeredAt = atOrNull(r.answeredAt),
                     chosenOption = r.chosenOption,
                     correct = r.correct,
+                    expected = r.expected,
+                    knewItAt = atOrNull(r.knewItAt),
                 )
             },
             votes = tables.votes.map { v ->
@@ -211,8 +217,10 @@ object BackupMapper {
                                 score = c.score,
                                 probability = c.probability,
                                 chosen = c.chosen,
+                                registerOffset = c.registerOffset,
                             )
                         },
+                        registers = t.registers,
                     )
                 }
             },
@@ -298,6 +306,8 @@ object BackupMapper {
                 levelBefore = e.levelBefore,
                 levelAfter = e.levelAfter,
                 heldByWeeklyLimit = e.heldByWeeklyLimit,
+                knewIt = e.knewIt,
+                weeklyLimitLifted = e.weeklyLimitLifted,
             )
         }
 
@@ -351,6 +361,7 @@ object BackupMapper {
                 chosenPos = chosen.pos,
                 chosenLevel = chosen.level,
                 chosenDefinition = chosen.definition,
+                registers = t.registers,
             ) to t.candidates.map { c ->
                 val w = snapshot(c.word)
                 TraceCandidateEntity(
@@ -368,6 +379,7 @@ object BackupMapper {
                     score = c.score,
                     probability = c.probability,
                     chosen = c.chosen,
+                    registerOffset = c.registerOffset,
                 )
             }
         }
@@ -383,6 +395,8 @@ object BackupMapper {
             answeredAt: String?,
             chosenOption: Int?,
             correct: Boolean?,
+            expected: Double?,
+            knewItAt: String?,
         ): WordRecordEntity {
             val w = snapshot(ref)
             return WordRecordEntity(
@@ -401,13 +415,15 @@ object BackupMapper {
                 answeredAt = atOrNull(answeredAt),
                 chosenOption = chosenOption,
                 correct = correct,
+                expected = expected,
+                knewItAt = atOrNull(knewItAt),
             )
         }
 
         val records = file.days.map { d ->
-            record(WordRecordKind.DAILY, Rules.PURPOSE_DAILY, d.date, d.word, d.options, d.correctOption, d.chosenAt, d.answeredAt, d.chosenOption, d.correct)
+            record(WordRecordKind.DAILY, Rules.PURPOSE_DAILY, d.date, d.word, d.options, d.correctOption, d.chosenAt, d.answeredAt, d.chosenOption, d.correct, d.expected, d.knewItAt)
         } + file.practice.map { p ->
-            record(WordRecordKind.PRACTICE, p.purpose, p.date, p.word, p.options, p.correctOption, p.chosenAt, p.answeredAt, p.chosenOption, p.correct)
+            record(WordRecordKind.PRACTICE, p.purpose, p.date, p.word, p.options, p.correctOption, p.chosenAt, p.answeredAt, p.chosenOption, p.correct, p.expected, p.knewItAt)
         }
 
         val reviewStates = ArrayList<ReviewStateEntity>()

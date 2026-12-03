@@ -19,8 +19,11 @@ object Rules {
 
     // --- Selection (SELECT-001 to SELECT-010) ----------------------------------------------------
 
-    /** SELECT-009, SELECT-010: stored with every trace. 2: levels run 1 to 12 (was 1 to 10). */
-    const val SELECTION_ALGORITHM_VERSION = 2
+    /**
+     * SELECT-009, SELECT-010: stored with every trace. 2: levels run 1 to 12 (was 1 to 10).
+     * 3: register familiarity (SELECT-011, SELECT-012) and [LEVEL_FIT_FAR].
+     */
+    const val SELECTION_ALGORITHM_VERSION = 3
 
     /** SELECT-001: the target level is the user's level plus this. */
     const val TARGET_LEVEL_OFFSET = 1
@@ -33,6 +36,21 @@ object Rules {
 
     /** SELECT-004: levelFit for a word one level off the target. */
     const val LEVEL_FIT_OFF_TARGET = 0.5
+
+    /** SELECT-004, SELECT-012: levelFit for a word two levels off its own target. */
+    const val LEVEL_FIT_FAR = 0.25
+
+    // --- Register familiarity (SELECT-011, SELECT-012) --------------------------------------------
+
+    /** SELECT-011: a register needs at least this many answered words before it can be familiar. */
+    const val REGISTER_MIN_ANSWERS = 5
+
+    /** SELECT-011: ... and a knew-it rate of at least this fraction (compared exactly). */
+    const val REGISTER_FAMILIAR_NUMERATOR = 1
+    const val REGISTER_FAMILIAR_DENOMINATOR = 2
+
+    /** SELECT-011, SELECT-012: a familiar register's offset to the target level, and the bound of every offset. */
+    const val REGISTER_OFFSET = 1
 
     /** SELECT-003: how many least recently shown words an exhausted pool falls back to. */
     const val EXHAUSTED_POOL_SIZE = 20
@@ -87,6 +105,14 @@ object Rules {
 
     /** TODAY-009: at most one adaptive change of L per this many days. */
     const val LEVEL_CHANGE_HOLD_DAYS = 7L
+
+    // --- I already knew this (TODAY-014 to TODAY-016) ---------------------------------------------
+
+    /** TODAY-015: a knew-it answer's whole step; the tap adds this minus [LEVEL_LEARNING_RATE]. */
+    const val KNEW_IT_LEARNING_RATE = 0.6
+
+    /** TODAY-016: knew-it answers in a row that lift the weekly limit for one move. */
+    const val KNEW_IT_STREAK_FOR_LIFT = 3
 
     // --- Examples (TODAY-005) ---------------------------------------------------------------------
 

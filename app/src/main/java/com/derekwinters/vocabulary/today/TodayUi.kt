@@ -7,6 +7,8 @@ import com.derekwinters.vocabulary.data.VocabularyRepository
 import com.derekwinters.vocabulary.data.WordRecordEntity
 import com.derekwinters.vocabulary.data.answered
 import com.derekwinters.vocabulary.data.isPractice
+import com.derekwinters.vocabulary.data.knewIt
+import com.derekwinters.vocabulary.data.knewItOffered
 import com.derekwinters.vocabulary.data.snapshot
 import com.derekwinters.vocabulary.words.LevelInfo
 import com.derekwinters.vocabulary.words.TagInfo
@@ -41,6 +43,9 @@ data class AnswerUi(
     val rightDefinition: String,
 )
 
+/** TODAY-014: "I already knew this" on the card: not offered, offered, or tapped. */
+enum class KnewItUi { NONE, OFFERED, KNOWN }
+
 /**
  * TODAY-005: a shown example. [highlight] is the headword's occurrence (WORD-004), null if the
  * text has none; [matchedContexts] are the labels of the user's contexts it matched.
@@ -72,6 +77,8 @@ data class WordCardUi(
     val traceId: Long?,
     /** The word as stored, for the vote controls (TAG-001). */
     val snapshot: WordSnapshot,
+    /** TODAY-014: whether "I already knew this" is offered, or was tapped. */
+    val knewIt: KnewItUi = KnewItUi.NONE,
 )
 
 /** TODAY-001, TODAY-007, TODAY-012: what the Today and practice screens show. */
@@ -140,6 +147,13 @@ object TodayCards {
         )
     }
 
+    /** TODAY-014: offered after a correct answer with its *p* stored, until tapped. */
+    fun knewIt(record: WordRecordEntity): KnewItUi = when {
+        record.knewIt -> KnewItUi.KNOWN
+        record.knewItOffered -> KnewItUi.OFFERED
+        else -> KnewItUi.NONE
+    }
+
     /**
      * TODAY-003, TODAY-004: the revealed card of an answered [record]. [word] is the current word
      * it refers to (WORD-011), or null to show the snapshot only.
@@ -165,6 +179,7 @@ object TodayCards {
         synonyms = word?.synonyms.orEmpty(),
         traceId = record.traceId,
         snapshot = record.snapshot,
+        knewIt = knewIt(record),
     )
 }
 
