@@ -32,8 +32,8 @@ edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window scr
 
 - **STORE-SHOT-001** The Today tab (HOME-001), light: the word of the day "exuberant" (level 7,
   the target level of a user at level 6, SELECT-001) revealed after a correct answer (TODAY-003,
-  TODAY-004), its examples ranked for the contexts Family, Social and Entertainment (TODAY-005),
-  with a thumbs up (TAG-001).
+  TODAY-004), offering "I already knew this" (TODAY-014), its examples ranked for the contexts
+  Family, Social and Entertainment (TODAY-005), with a thumbs up (TAG-001).
 - **STORE-SHOT-002** The Today tab, dark: the same word as a quiz, before it is answered: its
   four definitions and "I don't know" (TODAY-002).
 - **STORE-SHOT-003** The placement test, light: question 8 of 20, "conspicuous", with its four

@@ -85,7 +85,7 @@ The word of the day as a question (TODAY-002).
 
 ### Today: revealed
 
-The answer and the word's card (TODAY-003, TODAY-004).
+The answer, with "I already knew this" under it, and the word's card (TODAY-003, TODAY-004, TODAY-014).
 
 | Light | Dark |
 | --- | --- |

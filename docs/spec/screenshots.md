@@ -20,7 +20,7 @@ Google Play listing.
     dialog over a question, PLACE-008), `placement-result` (PLACE-009), `onboarding-reminder`
     (NOTIF-002).
   - **Today and practice:** `today-quiz` (TODAY-002), `today-revealed` and `today-revealed-end`
-    (TODAY-003, TODAY-004, with the thumbs, TAG-001), `today-unavailable` (TODAY-007),
+    (TODAY-003, TODAY-004, with "I already knew this", TODAY-014, and the thumbs, TAG-001), `today-unavailable` (TODAY-007),
     `practice-quiz`, `practice-revealed` and `practice-revealed-end` (TODAY-012, a wrong answer
     with a thumbs down and "Not for me"), `practice-tag-picker` (the TAG-002 sheet over the
     card).

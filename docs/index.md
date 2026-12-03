@@ -13,6 +13,10 @@ own everyday conversation. Everything stays on your phone.
 - **Settings**: the daily reminder and its time, your daily contexts, retaking the placement
   test, resetting tag preferences, backup and restore, and About with the word list's credits and
   every licence ([settings specification](spec/settings.md)).
+- **I already knew this**: after a correct answer, one tap says you knew the word already. It
+  counts double towards your level, skips review, three in a row can lift the weekly limit on
+  level changes once, and a register you keep knowing (casual, formal, written or slang) is
+  aimed a level higher ([Today specification](spec/today.md), [selection](spec/selection.md)).
 - **How it works**: a read-only look at every decision the app makes: why each word was chosen
   (with the full draw and its top candidates), the tag weights and the votes behind them, every
   level change, every placement question, and the rules with the numbers the code uses. A word's

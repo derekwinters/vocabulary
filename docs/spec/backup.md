@@ -39,13 +39,13 @@ device backup and phone-to-phone transfer also carry the app's data.
   | top level | also `createdAt`, the date-time the install was first made |
   | `settings` | `reminderEnabled`, `reminderTime` (`HH:mm`), `contexts` (tag ids), `onboardingDone`, `tagResetAt` |
   | `level` | `level` (*L*), `score` (*s*), `lastChangeDate` |
-  | `levelEvents[]` | `at`, `date`, `source`, `word`, `outcome`, `expected`, `scoreBefore`, `scoreAfter`, `levelBefore`, `levelAfter`, `heldByWeeklyLimit` |
+  | `levelEvents[]` | `at`, `date`, `source`, `word`, `outcome`, `expected`, `scoreBefore`, `scoreAfter`, `levelBefore`, `levelAfter`, `heldByWeeklyLimit`, `knewIt` (a TODAY-015 top-up), `weeklyLimitLifted` (TODAY-016) |
   | `placements[]` | `at`, `date`, `source`, `algorithmVersion`, `placedLevel`, `rule`, `questions[]`: `number`, `word`, `askedLevel`, `options`, `correctOption`, `chosenOption`, `correct` |
-  | `days[]` | `date`, `word`, `options`, `correctOption`, `chosenAt`, `answeredAt`, `chosenOption`, `correct` |
+  | `days[]` | `date`, `word`, `options`, `correctOption`, `chosenAt`, `answeredAt`, `chosenOption`, `correct`, `expected` (the answer's *p*, TODAY-008), `knewItAt` (TODAY-014) |
   | `practice[]` | `date`, `purpose` (`practice-<n>`), then as `days[]` |
   | `votes[]` | `word`, `up`, `notRelevantTags`, `firstCastAt`, `lastChangedAt`, `source` |
   | `review[]` | `word`, `box`, `dueDate`, `enteredDate`, `answers[]`: `date`, `answeredAt`, `options`, `correctOption`, `chosenOption`, `correct`, `boxBefore`, `boxAfter`, `dueAfter` |
-  | `traces[]` | `date`, `purpose`, `at`, `algorithmVersion`, `level`, `levelScore`, `targetLevel`, `rangeMin`, `rangeMax`, `poolSize`, `poolExhausted`, `seed`, `r`, `scoreSum`, `tagWeights` (tag id to weight), `chosen`, `candidates[]`: `poolRank`, `word`, `levelFit`, `tags` (`tag`, `weight`), `tagFactor`, `noveltyFactor`, `score`, `probability`, `chosen` |
+  | `traces[]` | `date`, `purpose`, `at`, `algorithmVersion`, `level`, `levelScore`, `targetLevel`, `rangeMin`, `rangeMax`, `poolSize`, `poolExhausted`, `seed`, `r`, `scoreSum`, `tagWeights` (tag id to weight), `chosen`, `candidates[]`: `poolRank`, `word`, `levelFit`, `tags` (`tag`, `weight`), `tagFactor`, `noveltyFactor`, `score`, `probability`, `chosen`, `registerOffset`; then `registers[]`: `tag`, `answered`, `known`, `offset` (SELECT-011) |
 
   `word`, `chosen` (in a trace) and each entry of `options` are word references. `chosenOption`
   is the index into `options`, left out for "I don't know"; an answer is `answeredAt` present. A
@@ -56,6 +56,15 @@ device backup and phone-to-phone transfer also carry the app's data.
   an older one. `formatVersion` is raised only for a change an older reader would misread, and
   a file with a higher `formatVersion` is refused with "This backup was made by a newer version
   of Simple Vocabulary. Update the app, then try again."
+
+- **BACKUP-011** The fields TODAY-014 to TODAY-016 and SELECT-011 added (`expected`, `knewItAt`,
+  `knewIt`, `weeklyLimitLifted`, `registerOffset`, `registers`) keep `formatVersion` 1: an older
+  app ignores them (BACKUP-002) and misreads nothing it uses. A file without them restores as
+  before they existed: no record marked known and no stored *p* (so "I already knew this" is
+  not offered for those records, TODAY-014), no event a top-up or lifted, every candidate's
+  register offset 0, and no register rows. The full check (BACKUP-005) also refuses a
+  `knewItAt` that does not parse or that is on a record not answered correctly, and an
+  `expected` outside 0 to 1.
 
 ## Export
 
@@ -126,7 +135,10 @@ device backup and phone-to-phone transfer also carry the app's data.
 
 - [x] Serializer and validator are pure Kotlin, unit tested with fixtures: unknown fields, a
       higher `formatVersion`, missing fields, an unmatched word (BACKUP-002, BACKUP-005).
-- [x] Round-trip test (BACKUP-009 invariant).
+- [x] Round-trip test (BACKUP-009 invariant), with a record marked known, a top-up and a lifted
+      event, and a trace with register rows.
+- [x] The v1 fixture without the knew-it and register fields restores with their defaults; a
+      `knewItAt` on a wrong answer is refused (BACKUP-011).
 - [x] A test makes the restore fail midway (e.g. a constraint violation in the last table) and
       finds every table unchanged (BACKUP-007 invariant).
 - [x] No storage permission in the manifest; SAF only (PRIV-003).
