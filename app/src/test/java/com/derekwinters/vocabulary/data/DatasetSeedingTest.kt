@@ -38,10 +38,10 @@ class DatasetSeedingTest {
         val repo = RepositoryTestSupport.repository(db)
         val state = repo.prepare()
         assertTrue(state is DatasetState.Ready)
-        assertEquals(120, db.datasetDao().wordCount())
-        assertEquals(12, db.datasetDao().levels().size)
+        assertEquals(150, db.datasetDao().wordCount())
+        assertEquals(15, db.datasetDao().levels().size)
         assertEquals(WordFixtures.dataset.datasetVersion, db.datasetDao().info()?.datasetVersion)
-        assertEquals(listOf("became"), db.datasetDao().word("become")?.forms)
+        assertEquals(listOf("abetted", "abetting"), db.datasetDao().word("abet")?.forms)
         val profile = repo.currentProfile()
         assertEquals("install-1", profile.installId)
         assertEquals(4, profile.level)
@@ -78,7 +78,7 @@ class DatasetSeedingTest {
     fun reseedKeepsUserData() = runBlocking<Unit> {
         RepositoryTestSupport.repository(db).prepare()
         val help = WordFixtures.word("able").snapshot()
-        val busy = WordFixtures.word("angry").snapshot()
+        val busy = WordFixtures.word("admire").snapshot()
         writeHistory(help, busy)
         val before = userTables()
 
@@ -89,7 +89,7 @@ class DatasetSeedingTest {
                     .filter { it.jsonObject["id"] != JsonPrimitive("able") }
                     .map {
                         val o = it.jsonObject
-                        if (o["id"] == JsonPrimitive("angry")) {
+                        if (o["id"] == JsonPrimitive("admire")) {
                             kotlinx.serialization.json.JsonObject(
                                 o + mapOf(
                                     "definition" to JsonPrimitive("with plenty to do"),
@@ -106,11 +106,60 @@ class DatasetSeedingTest {
         val state = RepositoryTestSupport.repository(db, json = versionB, limits = DatasetLimits(1, 1)).prepare()
         assertEquals("B", (state as DatasetState.Ready).datasetVersion)
         assertNull(db.datasetDao().word("able"))
-        assertEquals("with plenty to do", db.datasetDao().word("angry")?.definition)
-        assertEquals(1, db.datasetDao().word("angry")?.level)
+        assertEquals("with plenty to do", db.datasetDao().word("admire")?.definition)
+        assertEquals(1, db.datasetDao().word("admire")?.level)
         assertEquals(2, busy.level)
-        assertEquals(119, db.datasetDao().wordCount())
+        assertEquals(149, db.datasetDao().wordCount())
         assertEquals(before, userTables())
+    }
+
+    // WORD-014: a re-seed that replaces the old 12-level list with the 15-level one remaps the
+    // profile's L and s and every level event's L and s; every other user row is unchanged.
+    // WORD-014 invariant: a later re-seed (15 levels to 15) remaps nothing again.
+    @Test
+    fun reseedFromTheTwelveLevelScaleRemapsOnce() = runBlocking<Unit> {
+        RepositoryTestSupport.repository(db).prepare()
+        val help = WordFixtures.word("able").snapshot()
+        val busy = WordFixtures.word("admire").snapshot()
+        writeHistory(help, busy)
+        // The stored list is the old 12-level one (a re-seed from 15 to 12 levels remaps nothing).
+        val dao = db.datasetDao()
+        dao.seed(
+            info = dao.info()!!.copy(datasetVersion = "old"),
+            levels = (1..12).map { LevelEntity(it, "Old $it", "X", 0.0, 1.0) },
+            tags = dao.tags(),
+            words = dao.words(),
+        )
+        assertEquals(12, dao.levelCount())
+        db.profileDao().update(db.profileDao().get()!!.copy(level = 8, levelScore = 8.4))
+        val at = Instant.parse("2026-12-02T14:00:00Z")
+        db.levelEventDao().insert(
+            LevelEventEntity(at = at, date = LocalDate.of(2026, 12, 2), source = LevelEventSource.DAILY, wordId = busy.id, word = busy.word, pos = busy.pos, wordLevel = busy.level, definition = busy.definition, outcome = 1, expected = 0.5, scoreBefore = 7.4, scoreAfter = 7.6, levelBefore = 7, levelAfter = 8),
+        )
+        val untouched = userTables().filterIndexed { i, _ -> i != PROFILE && i != LEVEL_EVENTS }
+
+        RepositoryTestSupport.repository(db).prepare()
+
+        assertEquals(15, dao.levelCount())
+        val profile = db.profileDao().get()!!
+        assertEquals(8, profile.level)
+        assertEquals(8.8, profile.levelScore, 1e-9)
+        val events = db.levelEventDao().all()
+        // Old 1 -> 1; s 1.0 and 1.03 both map to 1.0.
+        assertEquals(listOf(1, 1, 1.0, 1.0), events[0].let { listOf(it.levelBefore, it.levelAfter, it.scoreBefore, it.scoreAfter) })
+        // Old 7 -> 6 and 8 -> 8; s 7.4 -> 6.8, s 7.6 -> 7.2.
+        assertEquals(6, events[1].levelBefore)
+        assertEquals(8, events[1].levelAfter)
+        assertEquals(6.8, events[1].scoreBefore, 1e-9)
+        assertEquals(7.2, events[1].scoreAfter, 1e-9)
+        // The word snapshot keeps the level it was written with (WORD-010).
+        assertEquals(busy.level, events[1].wordLevel)
+        assertEquals(untouched, userTables().filterIndexed { i, _ -> i != PROFILE && i != LEVEL_EVENTS })
+
+        val remapped = userTables()
+        val versionC = WordFixtures.mutate { root -> root["datasetVersion"] = JsonPrimitive("C") }
+        RepositoryTestSupport.repository(db, json = versionC).prepare()
+        assertEquals(remapped, userTables())
     }
 
     private suspend fun writeHistory(help: WordSnapshot, busy: WordSnapshot) {
@@ -156,6 +205,11 @@ class DatasetSeedingTest {
         db.placementDao().insertQuestions(
             listOf(PlacementQuestionEntity(placementId = placementId, number = 1, wordId = busy.id, word = busy.word, pos = busy.pos, wordLevel = busy.level, definition = busy.definition, askedLevel = 2, options = listOf(busy, help, help, help), correctOption = 0, chosenOption = 1, correct = false)),
         )
+    }
+
+    private companion object {
+        const val PROFILE = 0
+        const val LEVEL_EVENTS = 5
     }
 
     private suspend fun userTables(): List<Any?> = listOf(

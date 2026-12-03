@@ -60,13 +60,13 @@ class DatasetParserTest {
         assertEquals(1, d.schemaVersion)
         assertEquals("CC BY-SA 4.0", d.license)
         assertTrue(d.attribution.isNotEmpty())
-        assertEquals((1..12).toList(), d.levels.map { it.level })
-        assertEquals(120, d.words.size)
+        assertEquals((1..15).toList(), d.levels.map { it.level })
+        assertEquals(150, d.words.size)
         assertTrue(d.tags.any { it.id == "casual" && it.group == TagGroup.REGISTER })
-        val become = WordFixtures.word("become")
-        assertEquals(listOf("became"), become.forms)
-        assertEquals(PartsOfSpeech.VERB, become.pos)
-        assertEquals(listOf("health", "emotions"), become.examples[0].contexts)
+        val abet = WordFixtures.word("abet")
+        assertEquals(listOf("abetted", "abetting"), abet.forms)
+        assertEquals(PartsOfSpeech.VERB, abet.pos)
+        assertEquals(listOf("food", "family"), abet.examples[0].contexts)
         assertTrue(WordFixtures.word("able").forms.isEmpty())
     }
 
@@ -105,9 +105,9 @@ class DatasetParserTest {
     @Test
     fun malformedJsonFails() = assertFileFails("{ not json", "WORD-001")
 
-    // WORD-002: exactly twelve levels.
+    // WORD-002: exactly fifteen levels.
     @Test
-    fun elevenLevelsFail() = assertFileFails(
+    fun fourteenLevelsFail() = assertFileFails(
         WordFixtures.mutate { root -> root["levels"] = JsonArray(root.getValue("levels").jsonArray.drop(1)) },
         "WORD-002",
     )
@@ -126,41 +126,44 @@ class DatasetParserTest {
         "WORD-002",
     )
 
-    // WORD-002: expected bands, level 1's upper bound is the cap.
+    // WORD-002: expected bands. Level 1 is Zipf 4.2 up to the cap, levels 2 and 3 are 0.4 wide,
+    // levels 4 to 15 are 0.2 wide down to wordfreq's floor of 1.0.
     @Test
     fun expectedBands() {
-        assertEquals(5.0 to 8.0, DatasetParser.expectedBand(1))
-        val (min6, max6) = DatasetParser.expectedBand(6)
-        assertEquals(3.0, min6, 1e-9)
-        assertEquals(3.4, max6, 1e-9)
-        val (min10, max10) = DatasetParser.expectedBand(10)
-        assertEquals(1.4, min10, 1e-9)
-        assertEquals(1.8, max10, 1e-9)
-        // Levels 11 and 12 split the last 0.4 of wordfreq's list, down to its floor of 1.0.
-        val (min11, max11) = DatasetParser.expectedBand(11)
-        assertEquals(1.2, min11, 1e-9)
-        assertEquals(1.4, max11, 1e-9)
-        val (min12, max12) = DatasetParser.expectedBand(12)
-        assertEquals(1.0, min12, 1e-9)
-        assertEquals(1.2, max12, 1e-9)
-        assertEquals(DatasetParser.ZIPF_MIN, min12, 1e-9)
+        fun assertBand(level: Int, min: Double, max: Double) {
+            val (lo, hi) = DatasetParser.expectedBand(level)
+            assertEquals("level $level min", min, lo, 1e-9)
+            assertEquals("level $level max", max, hi, 1e-9)
+        }
+        assertBand(1, 4.2, 8.0)
+        assertBand(2, 3.8, 4.2)
+        assertBand(3, 3.4, 3.8)
+        assertBand(4, 3.2, 3.4)
+        assertBand(6, 2.8, 3.0)
+        assertBand(10, 2.0, 2.2)
+        assertBand(14, 1.2, 1.4)
+        assertBand(15, 1.0, 1.2)
+        assertEquals(DatasetParser.ZIPF_MIN, DatasetParser.expectedBand(15).first, 1e-9)
+        for (level in 2..15) {
+            assertEquals(DatasetParser.expectedBand(level - 1).first, DatasetParser.expectedBand(level).second, 1e-9)
+        }
     }
 
     // WORD-002: the fixture carries the dataset's names for the two rarest levels.
     @Test
     fun rarestLevelsHaveNames() {
         val byLevel = WordFixtures.dataset.levels.associateBy { it.level }
-        assertEquals("Scholarly", byLevel.getValue(11).name)
-        assertEquals("Lexicographer", byLevel.getValue(12).name)
-        assertEquals("C2+", byLevel.getValue(12).cefr)
+        assertEquals("Scholarly", byLevel.getValue(14).name)
+        assertEquals("Lexicographer", byLevel.getValue(15).name)
+        assertEquals("C2+", byLevel.getValue(15).cefr)
     }
 
-    // WORD-004: a demoted transparent derivative ("amateurish", Zipf in level 8's band, placed at
-    // level 7) loads, its zipf checked against its frequencyLevel's band.
+    // WORD-004, WORD-013: a demoted transparent derivative ("amateurish", Zipf in level 8's band,
+    // placed two levels easier at level 6) loads, its zipf checked against its frequencyLevel's band.
     @Test
     fun demotedDerivativeLoads() {
         val word = WordFixtures.word("amateurish")
-        assertEquals(7, word.level)
+        assertEquals(6, word.level)
         val (min8, max8) = DatasetParser.expectedBand(8)
         assertTrue(word.zipf >= min8 && word.zipf < max8)
     }
@@ -170,12 +173,12 @@ class DatasetParserTest {
     fun demotedDerivativeWithoutFrequencyLevelIsDropped() =
         assertDropped(WordFixtures.mutateWord("amateurish") { it.remove("frequencyLevel") }, "amateurish")
 
-    // WORD-004, WORD-013 invariant: frequencyLevel is 1 or 2 levels above the word's level,
-    // never the same or below.
+    // WORD-004, WORD-013 invariant: frequencyLevel is 1 to 4 levels above the word's level,
+    // never the same or below, never five.
     @Test
     fun frequencyLevelOutOfRangeIsDropped() {
-        assertDropped(WordFixtures.mutateWord("amateurish") { it["frequencyLevel"] = JsonPrimitive(10) }, "amateurish")
-        assertDropped(WordFixtures.mutateWord("amateurish") { it["frequencyLevel"] = JsonPrimitive(7) }, "amateurish")
+        assertDropped(WordFixtures.mutateWord("amateurish") { it["frequencyLevel"] = JsonPrimitive(11) }, "amateurish")
+        assertDropped(WordFixtures.mutateWord("amateurish") { it["frequencyLevel"] = JsonPrimitive(6) }, "amateurish")
         assertDropped(WordFixtures.mutateWord("amateurish") { it["frequencyLevel"] = JsonPrimitive("8") }, "amateurish")
     }
 
@@ -219,7 +222,7 @@ class DatasetParserTest {
     // WORD-004: the definition never contains the headword (whole word, any case).
     @Test
     fun definitionWithHeadwordIsDropped() =
-        assertDropped(WordFixtures.mutateWord("angry") { it["definition"] = JsonPrimitive("feeling or showing anger; Angry all day") }, "angry")
+        assertDropped(WordFixtures.mutateWord("admire") { it["definition"] = JsonPrimitive("think highly of; Admire it all day") }, "admire")
 
     // WORD-004: a headword inside a longer word is not a whole-word match.
     @Test
@@ -238,13 +241,13 @@ class DatasetParserTest {
         "able",
     )
 
-    // WORD-004: irregular forms count as the word ("became" for become), only when listed.
+    // WORD-004: irregular forms count as the word ("backbit" for backbite), only when listed.
     @Test
     fun irregularFormsCount() {
-        val onlyForm = JsonArray(listOf(JsonObject(mapOf("text" to JsonPrimitive("She became quiet."), "contexts" to JsonArray(emptyList())))))
-        val withForms = WordFixtures.mutateWord("become") { it["examples"] = onlyForm }
+        val onlyForm = JsonArray(listOf(JsonObject(mapOf("text" to JsonPrimitive("He backbit his whole team."), "contexts" to JsonArray(emptyList())))))
+        val withForms = WordFixtures.mutateWord("backbite") { it["examples"] = onlyForm }
         assertTrue((lenient(withForms) as DatasetLoad.Loaded).dropped.isEmpty())
-        assertDropped(WordFixtures.mutateWord("become") { it["examples"] = onlyForm; it.remove("forms") }, "become")
+        assertDropped(WordFixtures.mutateWord("backbite") { it["examples"] = onlyForm; it.remove("forms") }, "backbite")
     }
 
     // WORD-004: forms is optional, but must be an array of strings when present.
@@ -294,7 +297,7 @@ class DatasetParserTest {
 
     // WORD-004: the zipf value lies in its level's band.
     @Test
-    fun zipfOutsideItsBandIsDropped() = assertDropped(WordFixtures.mutateWord("able") { it["zipf"] = JsonPrimitive(4.9) }, "able")
+    fun zipfOutsideItsBandIsDropped() = assertDropped(WordFixtures.mutateWord("able") { it["zipf"] = JsonPrimitive(4.1) }, "able")
 
     @Test
     fun zipfAtTheCapIsDropped() = assertDropped(WordFixtures.mutateWord("able") { it["zipf"] = JsonPrimitive(8.0) }, "able")
@@ -359,16 +362,16 @@ class DatasetParserTest {
                     val o = w.jsonObject
                     when (o["id"]) {
                         JsonPrimitive("able") -> JsonObject(o + ("pos" to JsonPrimitive("x")))
-                        JsonPrimitive("angry") -> JsonObject(o + ("tags" to JsonArray(emptyList())))
+                        JsonPrimitive("admire") -> JsonObject(o + ("tags" to JsonArray(emptyList())))
                         else -> o
                     }
                 },
             )
         }
         val e = strictFailure(json)
-        assertEquals(setOf("able", "angry"), e.issues.mapNotNull { it.wordId }.toSet())
+        assertEquals(setOf("able", "admire"), e.issues.mapNotNull { it.wordId }.toSet())
         assertTrue(e.message!!.contains("able: WORD-004"))
-        assertTrue(e.message!!.contains("angry: WORD-004"))
+        assertTrue(e.message!!.contains("admire: WORD-004"))
     }
 
     // WORD-001: attribution lines are strings, or {name, license, note, url} objects shown as one line.
@@ -399,7 +402,7 @@ class DatasetParserTest {
             DatasetParser.load(WordFixtures.text, strict = true, limits = tight)
             fail("expected a DatasetValidationException")
         } catch (e: DatasetValidationException) {
-            assertEquals(12, e.issues.size)
+            assertEquals(15, e.issues.size)
         }
     }
 
@@ -422,10 +425,10 @@ class DatasetParserTest {
         assertTrue(issues.any { it.wordId == "able" })
     }
 
-    // WORD-006: the spec's own minimums are 100 and 30.
+    // WORD-005: the spec's own minimums are 150 and 30.
     @Test
     fun specLimits() {
-        assertEquals(100, DatasetLimits.SPEC.minWordsPerLevel)
+        assertEquals(150, DatasetLimits.SPEC.minWordsPerLevel)
         assertEquals(30, DatasetLimits.SPEC.minPlacementEligiblePerLevel)
         assertFalse(DatasetParser.load(WordFixtures.text, strict = false) is DatasetLoad.Loaded)
     }

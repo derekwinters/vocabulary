@@ -47,7 +47,7 @@ and retaken from Settings.
 
 - **PLACE-005** The test has exactly 20 questions. The first is at level 4. After a correct
   answer the next question is one level up, after a wrong answer or "I don't know" one level
-  down, bounded to 1..12 (a correct answer at 12 stays at 12, a wrong one at 1 stays at 1).
+  down, bounded to 1..15 (a correct answer at 15 stays at 15, a wrong one at 1 stays at 1).
 - **PLACE-006** The word for a question at level *L* is drawn uniformly from placement-eligible
   words at *L* not yet asked in this test, preferring words never asked in an earlier
   placement test (falling back to any unasked word at *L*). The random source is injected, so
@@ -71,7 +71,7 @@ and retaken from Settings.
   1. For each level *L*, *n(L)* = questions asked at *L*, *c(L)* = correct ones.
   2. **Placed level** = the highest *L* with *n(L)* ≥ 2 and *c(L)* / *n(L)* ≥ 2/3.
   3. If no level qualifies, the placed level is the mean of the levels the **last 12**
-     questions were asked at, rounded half up, clamped to 1..12.
+     questions were asked at, rounded half up, clamped to 1..15.
 
   Example: asked at 4✓ 5✓ 6✓ 7✗ 6✓ 7✓ 8✗ 7✗ 6✓ 7✓ 8✗ 7✓ 8✓ 9✗ 8✗ 7✓ 8✗ 7✓ 8✗ 7✓ gives
   level 7 (6/8 at 7; 1/6 at 8; 0/1 at 9). The result screen shows: "Level *n*" with its CEFR label and
@@ -83,7 +83,9 @@ and retaken from Settings.
   answers always give the same level; the estimator is shown in words on the transparency
   screen (WHY-006) and changing it bumps the placement algorithm version stored with each
   record. Version 2 widened the bounds from 1..10 to 1..12 when the word list gained levels 11
-  and 12 (WORD-002); records made under version 1 keep their version and placed level.
+  and 12; version 3 runs on the 15-level scale (WORD-002) with the same start (level 4) and
+  rules. Records keep the version and levels they were made with, each read on its own scale
+  (version 2: the 12-level scale of WORD-014), and are never remapped.
 - **PLACE-010** Skipping the test places the user at level 4. It is recorded as a placement
   record with no questions and source "skipped".
 - **PLACE-011** Completing or skipping the test sets the user's level *L* and level score
@@ -113,7 +115,7 @@ and retaken from Settings.
 - [x] Distractor choice is a pure function of the word list, the word and an injected random
       source, unit tested for every rule and each fallback step (PLACE-004).
 - [x] The staircase and the estimator are pure and unit tested, including the PLACE-009 example,
-      the bounds at 1 and 12, and the fallback (PLACE-005, PLACE-009 invariant).
+      the bounds at 1 and 15, and the fallback (PLACE-005, PLACE-009 invariant).
 - [x] A test of a 20-question run asserts no repeated word (PLACE-006 invariant).
 - [x] A test asserts a finished placement writes no history, review or vote rows (PLACE-011
       invariant).

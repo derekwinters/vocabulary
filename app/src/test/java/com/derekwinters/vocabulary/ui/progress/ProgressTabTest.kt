@@ -44,8 +44,8 @@ class ProgressTabTest : ShowcaseComposeTest() {
     fun levelCard() {
         show(ShowcaseFixture.progress)
         composeRule.onNodeWithTag(LEVEL_CARD_TAG)
-            .assert(hasAnyDescendant(hasText("Level 6 · B2 · Articulate")))
-            .assert(hasAnyDescendant(hasText("score 6.3")))
+            .assert(hasAnyDescendant(hasText("Level 5 · B2 · Expressive")))
+            .assert(hasAnyDescendant(hasText("score 5.3")))
     }
 
     // PROG-002: "Level can change from date" while the weekly limit holds.
@@ -63,7 +63,7 @@ class ProgressTabTest : ShowcaseComposeTest() {
         show(ShowcaseFixture.progress)
         composeRule.onNodeWithTag(LEVEL_CHART_TAG).assert(
             hasContentDescription(
-                "Level chart: level 5 on Oct 5, 2026, placement test; level 6 on Nov 11, 2026; level 6 on Dec 4, 2026",
+                "Level chart: level 4 on Oct 5, 2026, placement test; level 5 on Nov 11, 2026; level 5 on Dec 4, 2026",
             ),
         )
         composeRule.onNodeWithTag(rangeTag(ChartRange.DAYS_90)).assertIsSelected()
@@ -73,7 +73,7 @@ class ProgressTabTest : ShowcaseComposeTest() {
     fun chartRange30CarriesTheLevelIn() {
         show(ShowcaseFixture.progress, range = ChartRange.DAYS_30)
         composeRule.onNodeWithTag(LEVEL_CHART_TAG).assert(
-            hasContentDescription("Level chart: level 5 on Nov 4, 2026; level 6 on Nov 11, 2026; level 6 on Dec 4, 2026"),
+            hasContentDescription("Level chart: level 4 on Nov 4, 2026; level 5 on Nov 11, 2026; level 5 on Dec 4, 2026"),
         )
     }
 
@@ -91,12 +91,12 @@ class ProgressTabTest : ShowcaseComposeTest() {
     fun startOfHistory() {
         val today = ShowcaseFixture.today
         val start = ShowcaseFixture.progress.let {
-            it.copy(stats = it.stats.copy(level = 5, levelPoints = listOf(LevelPoint(today, 5, true), LevelPoint(today, 5, false))))
+            it.copy(stats = it.stats.copy(level = 3, levelPoints = listOf(LevelPoint(today, 3, true), LevelPoint(today, 3, false))))
         }
         show(start)
         composeRule.onNodeWithTag(CHART_CARD_TAG)
             .assert(hasAnyDescendant(hasText("Your level history starts here.")))
-            .assert(hasAnyDescendant(hasText("Level 5 · B2 · Confident")))
+            .assert(hasAnyDescendant(hasText("Level 3 · B2 · Confident")))
     }
 
     // PROG-004, PROG-005, PROG-008: streak, longest streak and the counts.
@@ -126,10 +126,10 @@ class ProgressTabTest : ShowcaseComposeTest() {
     @Test
     fun accuracyRows() {
         show(ShowcaseFixture.progress)
-        composeRule.onNodeWithTag(accuracyRowTag(5)).performScrollTo()
-            .assert(hasText("Level 5 · B2 · Confident"))
+        composeRule.onNodeWithTag(accuracyRowTag(4)).performScrollTo()
+            .assert(hasText("Level 4 · B2 · Articulate"))
             .assert(hasText("13 of 14 · 93%"))
-        composeRule.onNodeWithTag(accuracyRowTag(7)).performScrollTo().assert(hasText("5 of 9 · 56%"))
+        composeRule.onNodeWithTag(accuracyRowTag(6)).performScrollTo().assert(hasText("5 of 9 · 56%"))
     }
 
     @Test

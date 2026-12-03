@@ -69,10 +69,10 @@ data class Selection(
 /** SELECT-001 to SELECT-009: choosing a word of the day or practice word. Pure. */
 object SelectionEngine {
 
-    /** SELECT-001: *T* = clamp(*L* + 1, 1, 12). */
+    /** SELECT-001: *T* = clamp(*L* + 1, 1, 15). */
     fun targetLevel(level: Int): Int = Rules.clampLevel(level + Rules.TARGET_LEVEL_OFFSET)
 
-    /** SELECT-001: *T* − 1 to *T* + 1, limited to 1..12. */
+    /** SELECT-001: *T* − 1 to *T* + 1, limited to 1..15. */
     fun levelRange(target: Int): IntRange =
         Rules.clampLevel(target - Rules.LEVEL_RANGE_RADIUS)..Rules.clampLevel(target + Rules.LEVEL_RANGE_RADIUS)
 

@@ -30,16 +30,18 @@ class SelectionEngineTest {
         words = list, lastShown = lastShown, placementCorrect = placementCorrect, tagWeights = tagWeights,
     )
 
-    // SELECT-001: T = clamp(L + 1, 1, 12); the range is T ± 1 within 1..12.
+    // SELECT-001: T = clamp(L + 1, 1, 15); the range is T ± 1 within 1..15.
     @Test
     fun targetAndRange() {
         assertEquals(5, SelectionEngine.targetLevel(4))
         assertEquals(11, SelectionEngine.targetLevel(10))
-        assertEquals(12, SelectionEngine.targetLevel(12))
+        assertEquals(13, SelectionEngine.targetLevel(12))
+        assertEquals(15, SelectionEngine.targetLevel(15))
         assertEquals(2, SelectionEngine.targetLevel(1))
         assertEquals(4..6, SelectionEngine.levelRange(5))
         assertEquals(9..11, SelectionEngine.levelRange(10))
-        assertEquals(11..12, SelectionEngine.levelRange(12))
+        assertEquals(11..13, SelectionEngine.levelRange(12))
+        assertEquals(14..15, SelectionEngine.levelRange(15))
         assertEquals(1..3, SelectionEngine.levelRange(2))
     }
 

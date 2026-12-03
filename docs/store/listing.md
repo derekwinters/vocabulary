@@ -40,7 +40,7 @@ Learn one new word a day at your level. Offline and private.
 
 Simple Vocabulary teaches you one new English word a day, at your level, and keeps everything you do in it on your phone. <!-- TODAY-001, PLACE-009, PRIV-002 -->
 
-- Start with a short placement test of 20 questions that finds your level on a 12-level scale built from how often words are used. You can skip it, and retake it any time from Settings. <!-- PLACE-005, PLACE-010, PLACE-012, WORD-002 -->
+- Start with a short placement test of 20 questions that finds your level on a 15-level scale built from how often words are used. You can skip it, and retake it any time from Settings. <!-- PLACE-005, PLACE-010, PLACE-012, WORD-002 -->
 - Each day, guess the meaning of your word from four definitions, then see the answer with other meanings, synonyms and a tip on using it. <!-- TODAY-002, TODAY-003, TODAY-004 -->
 - Want more? Practice extra words any time; practice never changes your word of the day. <!-- TODAY-012 -->
 - Examples come from the everyday situations you choose, like work, family or food, so the words fit your own conversations. <!-- PLACE-002, TODAY-005 -->

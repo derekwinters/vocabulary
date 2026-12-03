@@ -18,28 +18,29 @@ without ever touching the user's history.
   | `datasetVersion` | string | Non-empty. Any change means "re-seed" (WORD-010); it is compared for equality, never ordered. |
   | `license` | string | The dataset's licence, `CC BY-SA 4.0`. |
   | `attribution` | (string or object)[] | At least one entry, each a line of text or an object `{name, license, note, url}` (only `name` required). Shown in About (SETTINGS-009): a string verbatim, an object as one line "name · license · note · url" with absent parts left out. |
-  | `levels` | object[] | Exactly 12, see WORD-002. |
+  | `levels` | object[] | Exactly 15, see WORD-002. |
   | `tags` | object[] | `{id, label, group}`, see WORD-003. |
   | `words` | object[] | See WORD-004. |
 
-- **WORD-002** `levels` holds levels 1 to 12, each `{level, name, cefr, zipfMin, zipfMax}`.
-  `level` is 1..12, each once. Bands are on the Zipf scale (log10 of frequency per billion
+- **WORD-002** `levels` holds levels 1 to 15, each `{level, name, cefr, zipfMin, zipfMax}`.
+  `level` is 1..15, each once. Bands are on the Zipf scale (log10 of frequency per billion
   words, as published by wordfreq), `zipfMin` inclusive and `zipfMax` exclusive, and
-  contiguous (`zipfMax` of level *n*+1 = `zipfMin` of level *n*). Levels 2 to 10 are 0.4
-  wide; levels 11 and 12 are 0.2 wide, because wordfreq lists nothing below Zipf 1.0:
+  contiguous (`zipfMax` of level *n*+1 = `zipfMin` of level *n*). The scale is for adult native
+  speakers: level 1 is everything from Zipf 4.2 up, levels 2 and 3 are 0.4 wide, and levels 4
+  to 15 are 0.2 wide, because the rare end is where adults differ and wordfreq lists nothing
+  below Zipf 1.0:
 
-  | Level | Zipf band | | Level | Zipf band |
-  | --- | --- | --- | --- | --- |
-  | 1 | 5.0 – 8.0 | | 7 | 2.6 – 3.0 |
-  | 2 | 4.6 – 5.0 | | 8 | 2.2 – 2.6 |
-  | 3 | 4.2 – 4.6 | | 9 | 1.8 – 2.2 |
-  | 4 | 3.8 – 4.2 | | 10 | 1.4 – 1.8 |
-  | 5 | 3.4 – 3.8 | | 11 | 1.2 – 1.4 |
-  | 6 | 3.0 – 3.4 | | 12 | 1.0 – 1.2 |
+  | Level | Zipf band | | Level | Zipf band | | Level | Zipf band |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 1 | 4.2 – 8.0 | | 6 | 2.8 – 3.0 | | 11 | 1.8 – 2.0 |
+  | 2 | 3.8 – 4.2 | | 7 | 2.6 – 2.8 | | 12 | 1.6 – 1.8 |
+  | 3 | 3.4 – 3.8 | | 8 | 2.4 – 2.6 | | 13 | 1.4 – 1.6 |
+  | 4 | 3.2 – 3.4 | | 9 | 2.2 – 2.4 | | 14 | 1.2 – 1.4 |
+  | 5 | 3.0 – 3.2 | | 10 | 2.0 – 2.2 | | 15 | 1.0 – 1.2 |
 
   Level 1's upper bound is the cap 8.0 (above any real word). `name` (e.g. "Everyday") and
-  `cefr` (a CEFR-style label such as "A1" or "C2") are display text chosen by the dataset; the
-  app shows them as given and never hard-codes them. Level 1 is the most common words, level 12
+  `cefr` (a CEFR-style label such as "B2" or "C2+") are display text chosen by the dataset; the
+  app shows them as given and never hard-codes them. Level 1 is the most common words, level 15
   the rarest. The app's level bound (`Rules.MAX_LEVEL`) is the level count, and a file with any
   other number of levels is a load failure.
 - **WORD-003** Each tag is `{id, label, group}`: `id` matches `[a-z][a-z0-9-]*` and is unique;
@@ -52,8 +53,8 @@ without ever touching the user's history.
   | --- | --- |
   | `id` | Unique, stable string (e.g. `ubiquitous-adj`). Kept across dataset versions even if the word's level, text casing or definition changes. |
   | `word` | Non-empty headword. `word` + `pos` is unique (case-insensitive). |
-  | `level` | 1..12, and `zipf` lies in the band of `frequencyLevel` if present, otherwise of `level`. |
-  | `frequencyLevel` | Optional; omitted (or `null`) or an integer 1 or 2 above `level`: the level the word's Zipf value alone gives it, kept when the dataset demotes a transparent derivative (WORD-013). |
+  | `level` | 1..15, and `zipf` lies in the band of `frequencyLevel` if present, otherwise of `level`. |
+  | `frequencyLevel` | Optional; omitted (or `null`) or an integer 1 to 4 above `level`: the level the word's Zipf value alone gives it, kept when the dataset demotes a transparent derivative (WORD-013). |
   | `zipf` | Number, 1.0 ≤ zipf < 8.0. |
   | `pos` | `noun`, `verb`, `adjective` or `adverb`. |
   | `ipa` | Optional; omitted (or `null`) or a non-empty string. |
@@ -66,18 +67,20 @@ without ever touching the user's history.
   | `tags` | 1 or more tag ids. |
   | `placementEligible` | Boolean; true for words clear enough to test without context (one dominant sense). |
 
-- **WORD-005** Every level has at least 100 words and at least 30 placement-eligible words
-  (enough for 20 placement questions at one level, PLACE-005, with room to spare).
+- **WORD-005** Every level has at least 150 words and at least 30 placement-eligible words
+  (enough for 20 placement questions at one level, PLACE-005, with room to spare), so a learner
+  who stays on one level for months still meets new words.
 
 - **WORD-013** A **transparent derivative** is a word built from a much more common English
   word by a covered affix (prefixes dis-, un-, re-, mis-, over-, under-, out-, en-/em-;
   suffixes -ness, -less, -ful, -ish, -ly, -ment, -able, -ity, -ize, -er, -en) or by joining two
-  common words. The dataset places it one level easier than its Zipf value gives, or two when
-  the base is very common (Zipf ≥ 4.5), and records the Zipf level as `frequencyLevel`
-  (docs/data/levels.md has the exact checks).
+  common words. The dataset places it two levels easier than its Zipf value gives (0.4 Zipf in
+  levels 4 to 15), or four when the base is very common (Zipf ≥ 4.5), never below level 1, and
+  records the Zipf level as `frequencyLevel` (docs/data/levels.md has the exact checks).
 
-  **Invariant — Demotion only ever makes a word easier, by one or two levels, and only when the
-  base is a real word much more common than the derivative**, so an opaque rare word
+  **Invariant — Demotion only ever makes a word easier, by two or four levels (fewer only where
+  level 1 stops it), and only when the base is a real word much more common than the
+  derivative**, so an opaque rare word
   (*finagle*, *obsequious*) keeps the level its frequency gives it.
 
 ## Loading and validation
@@ -104,7 +107,8 @@ without ever touching the user's history.
   longer in the file are deleted from the dataset tables, levels and tags are replaced, and the
   new version is stored.
 
-  **Invariant — Re-seeding never deletes or rewrites user data.** History, the word of the day,
+  **Invariant — Re-seeding never deletes or rewrites user data,** except the one level-scale
+  remap of WORD-014. History, the word of the day,
   votes, review state, placement records, selection traces and level events reference words by
   `id` plus a snapshot of `word`, `pos`, `level` and `definition` taken when they were written,
   with no foreign key to the dataset tables, so a word removed or changed by a new dataset still
@@ -117,6 +121,33 @@ without ever touching the user's history.
   (REVIEW-006).
 - **WORD-012** A level is shown everywhere as "Level *n*" with its CEFR label and name, e.g.
   "Level 6 · B2 · Advanced".
+
+## Level scale change
+
+- **WORD-014** Until dataset 2026.12.03 the list had 12 levels (old bands: 1 = Zipf 5.0 up, then
+  0.4 wide down to level 10 at 1.4 – 1.8, then 11 and 12 at 0.2 wide). An old level *k* maps to
+  a new level *m*(*k*):
+
+  | Old *k* | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | New *m*(*k*) | 1 | 1 | 1 | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 14 | 15 |
+
+  Old levels 6 to 10 were each split in two and map to the easier half (*m*(*k*) = 2*k* − 8).
+  A level score *s* maps by the same rule: piecewise linear between those points (*s* = 7.5 →
+  7.0, *s* = 4.5 → 2.5, *s* = 2.0 → 1.0), then clamped to [max(1, *L*′ − 1), min(15, *L*′ + 1)]
+  for the mapped level *L*′, so the TODAY-008 band still holds.
+
+  When the dataset tables hold 12 levels and the bundled file 15, the re-seed (WORD-010)
+  remaps, in the same transaction: the profile's *L* and *s*, and every level event's *L*
+  before and after and *s* before and after (so the level chart, PROG-003, stays on one
+  scale). Nothing else changes: word snapshots keep the level they were written with, and
+  placement records and selection traces keep theirs, read on the scale their algorithm version
+  names (PLACE-009, SELECT-009). A backup of `formatVersion` 1 is remapped the same way on
+  restore (BACKUP-012).
+
+  **Invariant — The remap runs exactly once per install.** It is keyed on the stored level
+  count, not a flag: the re-seed that stores 15 levels is the same transaction that remaps, so a
+  crash leaves either both or neither, and no later start remaps again.
 
 ## Build checklist
 
@@ -131,6 +162,10 @@ without ever touching the user's history.
       with *dishearten*, *cheerless* and *fearfulness* demoted and *finagle*, *obsequious* and
       *pusillanimous* not (WORD-013 invariant).
 - [x] A re-seed that changes a word's level keeps every snapshot's level (WORD-010).
+- [ ] The level map and score map are pure functions, unit tested with every old level, a
+      score between levels, and the clamp (WORD-014).
+- [ ] A re-seed from a 12-level dataset to the 15-level one remaps the profile and level events
+      and nothing else; a second start does not remap again (WORD-014 invariant).
 - [x] Id → text+pos → text matching is a pure, unit-tested function (WORD-011).
 - [ ] The dataset's licence and attribution are shown in About (SETTINGS-009).
 - [ ] Store listing reviewed: every claim in `docs/store/listing.md` that cites this page is

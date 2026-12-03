@@ -30,8 +30,8 @@ due count (REVIEW-005); at the frame's size the bar falls in the part of the scr
 edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window screen has no bar
 (HOME-004). The shots alternate light and dark, starting light.
 
-- **STORE-SHOT-001** The Today tab (HOME-001), light: the word of the day "exuberant" (level 7,
-  the target level of a user at level 6, SELECT-001) revealed after a correct answer (TODAY-003,
+- **STORE-SHOT-001** The Today tab (HOME-001), light: the word of the day "exuberant" (level 6,
+  the target level of a user at level 5, SELECT-001) revealed after a correct answer (TODAY-003,
   TODAY-004), its examples ranked for the contexts Family, Social and Entertainment (TODAY-005),
   with a thumbs up (TAG-001).
 - **STORE-SHOT-002** The Today tab, dark: the same word as a quiz, before it is answered: its
@@ -42,9 +42,9 @@ edge cuts off (STORE-SHOT-013), so it does not show. A shot of a full-window scr
   (REVIEW-001) over a history of four days: today's practice word answered wrong with a thumbs
   down and today's word of the day answered right with a thumbs up, then earlier words answered
   right or "I don't know", with no vote.
-- **STORE-SHOT-005** The Progress tab (HOME-001), light. Level 6 (score 6.3) after a placement
-  at level 5 two months earlier and one step up since, a 12-day streak (longest 21), 48 words
-  learned, and accuracy rows for levels 5 to 7 (PROG-001 to PROG-006).
+- **STORE-SHOT-005** The Progress tab (HOME-001), light. Level 5 (score 5.3) after a placement
+  at level 4 two months earlier and one step up since, a 12-day streak (longest 21), 48 words
+  learned, and accuracy rows for levels 4 to 6 (PROG-001 to PROG-006).
 - **STORE-SHOT-017** "Why this word?", dark: today's trace from "How it works" (WHY-003): why
   "exuberant" was drawn, with the trace's facts and its top candidates, each tag weighted by
   the showcase user's votes (TAG-003). A full-window screen, with no bar. (Shot 6; its ID

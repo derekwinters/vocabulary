@@ -7,6 +7,8 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
+import com.derekwinters.vocabulary.rules.Rules
+import com.derekwinters.vocabulary.words.LevelScale
 import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 import java.time.LocalDate
@@ -65,10 +67,30 @@ abstract class DatasetDao {
     @Insert
     abstract suspend fun insertTags(tags: List<TagEntity>)
 
+    @Query("SELECT COUNT(*) FROM levels")
+    abstract suspend fun levelCount(): Int
+
+    /** WORD-014: the profile row, read only by the level-scale remap. */
+    @Query("SELECT * FROM profile WHERE id = 1")
+    abstract suspend fun profileToRemap(): ProfileEntity?
+
+    @Update
+    abstract suspend fun updateRemappedProfile(profile: ProfileEntity)
+
+    /** WORD-014: every level event, read only by the level-scale remap. */
+    @Query("SELECT * FROM level_events")
+    abstract suspend fun levelEventsToRemap(): List<LevelEventEntity>
+
+    @Update
+    abstract suspend fun updateRemappedLevelEvents(events: List<LevelEventEntity>)
+
     /**
      * WORD-009, WORD-010: (re-)seeds the dataset tables in one transaction. Words are upserted by
      * id, words no longer in the list are deleted, levels and tags are replaced, and the version
-     * is stored. Only dataset tables are written (WORD-010 invariant).
+     * is stored. Only dataset tables are written (WORD-010 invariant), except that a re-seed
+     * replacing the old 12-level list with the 15-level one also remaps the user's level and the
+     * level events in the same transaction (WORD-014), keyed on the stored level count so it
+     * happens exactly once.
      */
     @Transaction
     open suspend fun seed(
@@ -77,6 +99,7 @@ abstract class DatasetDao {
         tags: List<TagEntity>,
         words: List<WordEntity>,
     ) {
+        val remapLevelScale = levelCount() == LevelScale.OLD_LEVEL_COUNT && levels.size == Rules.MAX_LEVEL
         val keep = words.mapTo(HashSet()) { it.id }
         // One statement per id: a list parameter could meet the List<String> type converter.
         wordIds().filter { it !in keep }.forEach { deleteWord(it) }
@@ -86,6 +109,30 @@ abstract class DatasetDao {
         deleteTags()
         insertTags(tags)
         upsertInfo(info)
+        if (remapLevelScale) remapUserLevels()
+    }
+
+    /** WORD-014: the profile's L and s and every level event's L and s, before and after. */
+    private suspend fun remapUserLevels() {
+        profileToRemap()?.let { p ->
+            val level = LevelScale.level(p.level)
+            updateRemappedProfile(p.copy(level = level, levelScore = LevelScale.score(p.levelScore, level)))
+        }
+        val events = levelEventsToRemap()
+        if (events.isNotEmpty()) {
+            updateRemappedLevelEvents(
+                events.map { e ->
+                    val before = LevelScale.level(e.levelBefore)
+                    val after = LevelScale.level(e.levelAfter)
+                    e.copy(
+                        levelBefore = before,
+                        levelAfter = after,
+                        scoreBefore = LevelScale.score(e.scoreBefore, before),
+                        scoreAfter = LevelScale.score(e.scoreAfter, after),
+                    )
+                },
+            )
+        }
     }
 }
 

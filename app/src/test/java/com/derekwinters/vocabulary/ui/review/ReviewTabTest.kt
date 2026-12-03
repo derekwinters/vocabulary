@@ -74,12 +74,12 @@ class ReviewTabTest : ShowcaseComposeTest() {
 
         val exuberant = item("exuberant")
         row(exuberant).assert(hasText("exuberant"))
-            .assert(hasText("Level 7 · C1 · Eloquent"))
+            .assert(hasText("Level 6 · C1 · Eloquent"))
             .assert(hasContentDescription(right))
             .assert(hasContentDescription(up))
 
         val lackluster = item("lackluster")
-        row(lackluster).assert(hasText("Level 7 · C1 · Eloquent · Practice"))
+        row(lackluster).assert(hasText("Level 6 · C1 · Eloquent · Practice"))
             .assert(hasContentDescription(wrong))
             .assert(hasContentDescription(down))
 
