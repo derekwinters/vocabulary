@@ -43,7 +43,8 @@ the day is drawn from the levels around the learner's placement.
 
 Each level has thousands of possible words, and every level publishes at least
 150 (WORD-005). The hard levels are being grown to about 300 published words
-each, a few levels at a time: levels 4 to 7 now publish 307, 304, 293 and 297.
+each, a few levels at a time: levels 4 to 7 now publish 307, 304, 293 and 297,
+and levels 8 to 11 publish 305, 307, 297 and 302.
 The generator ranks them by
 conversational usefulness (adjectives, verbs, adverbs and abstract nouns score
 higher than plant, animal or chemical names) and reserves a mix of parts of
@@ -82,7 +83,7 @@ is rare in print, yet anyone who knows *heart* and *dis-* can work it out. So
 A demoted word keeps its Zipf value and carries `frequencyLevel`, the level
 that value alone gives, so the band check (WORD-004) still holds: it is one to
 four levels above `level` (fewer than two only where level 1 stops it). About
-450 published words are demoted, for example *dishearten* and *fearfulness*
+560 published words are demoted, for example *dishearten* and *fearfulness*
 (12 → 8), *cheerless* and *filthiness* (12 → 10) and *unexciting* (10 → 6).
 Rare words with no common base, such as *finagle* and *obsequious*, keep their
 level.
@@ -121,7 +122,7 @@ moved: `derivedFrom` for the derivative rule and `registerLabel` (`labels`,
 `match` = `sense` or `majority`, and the matched `gloss`) for this one. The
 published `words.json` keeps only `frequencyLevel`.
 
-48 published words moved with the December 2026 extract, for example
+50 published words moved with the December 2026 extract, for example
 *pricey* and *freaky* (4 → 2), *faze* and *peeve* (6 → 4), *bamboozle* and
 *kibosh* (10 → 8), *copacetic* (12 → 10) and *mingy* (15 → 13). Wiktionary
 does not label every spoken word: *nitpick*, *scraggly*, *kibitz* and
