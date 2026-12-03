@@ -85,7 +85,7 @@ class DatasetParserTest {
             )
         }
         val load = DatasetParser.load(json, strict = true, limits = limits) as DatasetLoad.Loaded
-        assertEquals(120, load.dataset.words.size)
+        assertEquals(150, load.dataset.words.size)
         assertTrue(load.dropped.isEmpty())
     }
 
@@ -331,11 +331,11 @@ class DatasetParserTest {
     fun duplicateIdIsDropped() {
         val json = WordFixtures.mutate { root ->
             val words = root.getValue("words").jsonArray
-            val copy = JsonObject(words[1].jsonObject + ("id" to JsonPrimitive("able")))
+            val copy = JsonObject(words[2].jsonObject + ("id" to JsonPrimitive("able")))
             root["words"] = JsonArray(words + copy)
         }
         val load = lenient(json, dropLimits) as DatasetLoad.Loaded
-        assertEquals(120, load.dataset.words.size)
+        assertEquals(150, load.dataset.words.size)
         assertEquals("able", load.dataset.words.first { it.id == "able" }.word)
         assertEquals(listOf("able"), load.dropped.map { it.wordId }.distinct())
         assertTrue(load.dropped.any { it.message == "id is not unique" })
@@ -346,7 +346,7 @@ class DatasetParserTest {
     fun duplicateWordAndPosIsDropped() {
         val json = WordFixtures.mutate { root ->
             val words = root.getValue("words").jsonArray
-            val copy = JsonObject(words[0].jsonObject + mapOf("id" to JsonPrimitive("able-2"), "word" to JsonPrimitive("ABLE")))
+            val copy = JsonObject(words[1].jsonObject + mapOf("id" to JsonPrimitive("able-2"), "word" to JsonPrimitive("ABLE")))
             root["words"] = JsonArray(words + copy)
         }
         val load = lenient(json, dropLimits) as DatasetLoad.Loaded

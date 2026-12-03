@@ -67,7 +67,7 @@ class SelectionEngineTest {
     // SELECT-002, SELECT-009: the pool is the unshown words in range; the trace says so.
     @Test
     fun poolAndTrace() {
-        val shown = mapOf("abroad" to date.minusDays(1), "able" to date.minusDays(2))
+        val shown = mapOf("abnormal" to date.minusDays(1), "able" to date.minusDays(2))
         val s = SelectionEngine.select(input(level = 2, lastShown = shown))!!
         val t = s.trace
         assertEquals(3, t.targetLevel)
@@ -80,7 +80,7 @@ class SelectionEngineTest {
         assertEquals(2.2, t.levelScore, 0.0)
         assertTrue(s.quiz.word.id !in shown)
         assertTrue(s.quiz.word.level in 2..4)
-        // Sum: 9 at the target (1.0 each, abroad shown) and 20 off by one (0.5 each).
+        // Sum: 9 at the target (1.0 each, abnormal shown; able is level 1, outside the range) and 20 off by one (0.5 each).
         assertEquals(19.0, t.scoreSum, 1e-9)
     }
 
@@ -117,9 +117,10 @@ class SelectionEngineTest {
         assertEquals(a, b)
         // Regression vector (unchanged since algorithm version 1) on the fixture: r = 0.02928… and the sum is
         // 20, so the draw takes the first word by id whose running total passes 0.586: the
-        // first id, abnormal, is at the target level and scores 1.0.
+        // first id, aback (level 6), scores 0.5; the second, abbreviated, is at the target level
+        // and takes the total to 1.5.
         assertEquals(0.029280485929241595, a.trace.r, 0.0)
-        assertEquals("abnormal", a.quiz.word.id)
+        assertEquals("abbreviated", a.quiz.word.id)
         val practice = SelectionEngine.select(input(purpose = "practice-1"))!!
         assertTrue(practice.trace.seed != a.trace.seed)
     }
@@ -144,11 +145,11 @@ class SelectionEngineTest {
     // SELECT-005: a word answered right in placement has novelty 0.5.
     @Test
     fun placementCorrectHalvesNovelty() {
-        val t = SelectionEngine.select(input(placementCorrect = setOf("abnormal")))!!.trace
-        val vague = t.candidates.firstOrNull { it.word.id == "abnormal" }
+        val t = SelectionEngine.select(input(placementCorrect = setOf("abbreviated")))!!.trace
+        val vague = t.candidates.firstOrNull { it.word.id == "abbreviated" }
         val all = t.candidates.associateBy { it.word.id }
         if (vague != null) assertEquals(0.5, vague.noveltyFactor, 0.0)
-        assertTrue(all.values.filter { it.word.id != "abnormal" }.all { it.noveltyFactor == 1.0 })
+        assertTrue(all.values.filter { it.word.id != "abbreviated" }.all { it.noveltyFactor == 1.0 })
         assertEquals(19.5, t.scoreSum, 1e-9)
     }
 
@@ -171,9 +172,9 @@ class SelectionEngineTest {
     // SELECT-009: probabilities over the whole pool sum to 1 (a pool of ten is listed whole).
     @Test
     fun probabilitiesSumToOne() {
-        val small = words.filter { it.level == 12 }
-        val t = SelectionEngine.select(input(level = 11, list = small))!!.trace
-        assertEquals(11..12, t.rangeMin..t.rangeMax)
+        val small = words.filter { it.level == 15 }
+        val t = SelectionEngine.select(input(level = 14, list = small))!!.trace
+        assertEquals(14..15, t.rangeMin..t.rangeMax)
         assertEquals(10, t.poolSize)
         assertEquals(10, t.candidates.size)
         assertEquals(1.0, t.candidates.sumOf { it.probability }, 1e-12)
@@ -196,13 +197,13 @@ class SelectionEngineTest {
     // SELECT-004: tag weights steer: a heavier tag raises its words' scores.
     @Test
     fun tagWeightsAreUsed() {
-        val t = SelectionEngine.select(input(tagWeights = mapOf("nature" to 1.5)))!!.trace
-        // abundant (level 5, the target) carries nature and formal.
-        val abundant = t.candidates.first { it.word.id == "abundant" }
-        assertEquals(1.5, abundant.tags.first { it.tag == "nature" }.weight, 0.0)
-        assertEquals(Math.sqrt(1.5), abundant.tagFactor, 1e-12)
-        assertEquals(1, abundant.poolRank)
-        assertEquals(1.5, t.tagWeights["nature"]!!, 0.0)
+        val t = SelectionEngine.select(input(tagWeights = mapOf("law" to 1.5)))!!.trace
+        // alibi (level 5, the target) carries law and casual.
+        val alibi = t.candidates.first { it.word.id == "alibi" }
+        assertEquals(1.5, alibi.tags.first { it.tag == "law" }.weight, 0.0)
+        assertEquals(Math.sqrt(1.5), alibi.tagFactor, 1e-12)
+        assertEquals(1, alibi.poolRank)
+        assertEquals(1.5, t.tagWeights["law"]!!, 0.0)
         assertEquals(1.0, t.tagWeights["casual"]!!, 0.0)
     }
 
